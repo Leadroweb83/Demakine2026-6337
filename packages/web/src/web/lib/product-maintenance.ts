@@ -8,8 +8,9 @@ export type ProductMaintenance = {
   intro: string;
   plan: MaintenanceGroup[];
   always: string[];
-  source: string;
-  checklistPdf: string;
+  /** manual de onde veio o roteiro (sem manual, fica em branco) */
+  source?: string;
+  checklistPdf?: string;
 };
 
 const GRAXA_MENSAL = "Lubrificar os rolamentos pelas graxeiras dos mancais, com graxa comum";
