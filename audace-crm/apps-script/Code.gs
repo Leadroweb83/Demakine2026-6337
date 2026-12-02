@@ -2,38 +2,78 @@
  * Audace CRM | API da planilha (Google Apps Script)
  *
  * A planilha do Google é o banco de dados. Este script publica uma URL (App da Web)
- * que o painel do CRM (crm.audacegalvanica.com.br) e o formulário da landing page usam.
+ * que o painel do CRM (crm.audacegalvanica.com.br) e o formulário da landing page usam,
+ * e roda as automações (e-mails, alertas, relatório mensal).
  *
  * Abas criadas pelo setup():
  *   Leads      um lead por linha
- *   Historico  notas, ligações, mudanças de etapa (linha do tempo de cada lead)
- *   Usuarios   equipe com acesso ao CRM (senha guardada só como hash)
+ *   Historico  linha do tempo de cada lead (notas, ligações, etapas)
+ *   Pedidos    pedidos de banho dos clientes
+ *   Anexos     arquivos guardados no Google Drive
+ *   Modelos    mensagens prontas de WhatsApp
+ *   Usuarios   equipe com acesso (senha guardada só como hash)
+ *   Config     ajustes do CRM (editáveis pela tela Configurações)
  *
  * Instalação: veja o README.md da pasta audace-crm.
  */
 
-var VERSAO = '1.0.0';
+var VERSAO = '2.0.0';
+var TZ = 'America/Sao_Paulo';
 
 var ETAPAS = ['Novo', 'Em contato', 'Orçamento enviado', 'Negociação', 'Fechado', 'Perdido'];
 var ETAPAS_FINAIS = ['Fechado', 'Perdido'];
-var CANAIS = ['Landing page', 'WhatsApp', 'Instagram', 'Indicação', 'Telefone', 'Google', 'Feira / evento', 'Outro'];
+var CANAIS = ['Landing page', 'WhatsApp', 'Instagram', 'Indicação', 'Telefone', 'Google', 'Feira / evento', 'Importação', 'Outro'];
 var TIPOS_NOTA = ['Nota', 'Ligação', 'WhatsApp', 'E-mail', 'Reunião', 'Visita'];
+var TIPOS_CONTATO = ['Ligação', 'WhatsApp', 'E-mail', 'Reunião', 'Visita'];
+var BANHOS = ['Ouro', 'Ouro rosé', 'Prata', 'Ródio branco', 'Ródio negro', 'Níquel', 'Verniz', 'Outro'];
+var GATILHOS = ['primeiro_contato', 'orcamento', 'cobrar_orcamento', 'amostra', 'acompanhamento', 'pos_venda', 'reativacao', 'avaliacao', 'geral'];
 
 var COLS = {
   Leads: ['id', 'criado_em', 'atualizado_em', 'nome', 'whatsapp', 'email', 'empresa', 'cidade',
     'momento', 'volume', 'necessidade', 'canal', 'origem', 'utm_source', 'utm_medium', 'utm_campaign',
     'etapa', 'responsavel', 'valor_estimado', 'proxima_acao', 'proxima_data', 'motivo_perda',
-    'fechado_em', 'observacoes'],
+    'fechado_em', 'observacoes', 'etiquetas', 'primeiro_contato_em', 'alerta_enviado', 'avaliacao_pedida_em'],
   Historico: ['id', 'lead_id', 'data', 'usuario', 'tipo', 'texto'],
-  Usuarios: ['email', 'nome', 'perfil', 'ativo', 'senha_hash', 'salt', 'criado_em']
+  Pedidos: ['id', 'lead_id', 'data', 'banho', 'camada', 'quilos', 'valor', 'observacao', 'usuario', 'criado_em'],
+  Anexos: ['id', 'lead_id', 'nome', 'tipo', 'tamanho', 'arquivo_id', 'data', 'usuario'],
+  Modelos: ['id', 'nome', 'gatilho', 'texto', 'ordem'],
+  Usuarios: ['email', 'nome', 'perfil', 'ativo', 'senha_hash', 'salt', 'criado_em', 'recebe_leads', 'resumo_diario'],
+  Config: ['chave', 'valor', 'descricao']
 };
+
+var CONFIG_PADRAO = {
+  distribuicao: ['manual', 'Como os leads do site ganham responsável: manual ou rodizio'],
+  aviso_email: ['Sim', 'Enviar e-mail na hora em que chega lead pelo site'],
+  alerta_horas: ['2', 'Horas sem contato até avisar que um lead novo foi esquecido'],
+  resumo_diario: ['Sim', 'Enviar o resumo do dia às 8h para quem marcou essa opção'],
+  relatorio_mensal: ['Sim', 'Enviar o relatório do mês em PDF no dia 1'],
+  recompra_dias: ['30', 'Intervalo padrão de recompra (dias) para clientes com um só pedido'],
+  link_avaliacao: ['', 'Link do Google para o cliente deixar avaliação'],
+  url_crm: ['https://crm.audacegalvanica.com.br', 'Endereço do CRM usado nos e-mails'],
+  wa_api_ativo: ['Não', 'Enviar boas-vindas automáticas pela API oficial do WhatsApp'],
+  wa_modelo_boas_vindas: ['', 'Nome do modelo aprovado na Meta para as boas-vindas'],
+  wa_idioma: ['pt_BR', 'Idioma do modelo aprovado na Meta']
+};
+
+var MODELOS_PADRAO = [
+  ['Primeiro contato (site)', 'primeiro_contato', 'Olá, {nome}! Tudo bem? Aqui é {vendedor}, da Audace Galvânica. Recebemos seu pedido de consultoria sobre banhos para semijoias{para_empresa}. Podemos conversar agora?'],
+  ['Primeiro contato (geral)', 'geral', 'Olá, {nome}! Tudo bem? Aqui é {vendedor}, da Audace Galvânica, especialista em banhos para semijoias. Como posso te ajudar?'],
+  ['Envio de orçamento', 'orcamento', '{nome}, segue o orçamento que combinamos{para_empresa}. Qualquer dúvida sobre camada, prazo ou acabamento, é só me chamar por aqui.'],
+  ['Cobrar retorno do orçamento', 'cobrar_orcamento', 'Oi, {nome}! Conseguiu ver o orçamento que te enviei? Se quiser, ajusto quantidades ou camada para caber melhor no seu momento.'],
+  ['Lembrete de amostra', 'amostra', 'Oi, {nome}! Como ficaram as peças de amostra? Quero saber o que você achou do acabamento e da cor.'],
+  ['Acompanhamento', 'acompanhamento', 'Oi, {nome}, tudo bem? Passando para saber se ficou alguma dúvida sobre os banhos. Posso te ajudar em algo?'],
+  ['Pós-venda', 'pos_venda', 'Oi, {nome}! As peças chegaram bem? Conta pra mim o que você achou do banho. Seu retorno é muito importante para nós.'],
+  ['Reativação (recompra)', 'reativacao', 'Oi, {nome}, tudo bem? Já faz {dias_ultimo_pedido} dias do seu último banho com a gente. Tem coleção nova para banhar? Posso reservar sua produção desta semana.'],
+  ['Pedido de avaliação no Google', 'avaliacao', '{nome}, que bom que você gostou do resultado! Pode deixar uma avaliação rapidinha no Google? Ajuda muito a Audace: {link_avaliacao}']
+];
 
 /* Campos que a equipe pode editar pelo painel */
 var EDITAVEIS = ['nome', 'whatsapp', 'email', 'empresa', 'cidade', 'momento', 'volume', 'necessidade',
-  'canal', 'responsavel', 'valor_estimado', 'proxima_acao', 'proxima_data', 'observacoes'];
+  'canal', 'responsavel', 'valor_estimado', 'proxima_acao', 'proxima_data', 'observacoes', 'etiquetas'];
 
 var SESSAO_DIAS = 30;
 var HASH_VOLTAS = 500;
+var ANEXO_MAX_MB = 10;
 
 /* ==================== Entrada HTTP ==================== */
 
@@ -64,15 +104,31 @@ function rotear_(b) {
 
   var user = autenticar_(b.token);
   switch (acao) {
-    case 'iniciar':        return iniciar_(user);
-    case 'leads':          return { ok: true, leads: listarLeads_(), agora: new Date().toISOString() };
-    case 'historico':      return { ok: true, itens: historico_(b.lead_id) };
-    case 'salvar_lead':    return salvarLead_(user, b.lead || {});
-    case 'mover_lead':     return moverLead_(user, b.id, b.etapa, b.motivo);
-    case 'nota':           return adicionarNota_(user, b.lead_id, b.tipo, b.texto);
-    case 'excluir_lead':   return excluirLead_(user, b.id);
-    case 'salvar_usuario': return salvarUsuario_(user, b.usuario || {});
-    case 'trocar_senha':   return trocarSenha_(user, b.atual, b.nova);
+    case 'iniciar':            return iniciar_(user);
+    case 'leads':              return { ok: true, leads: listarLeads_(), pedidos: listarPedidos_(), agora: new Date().toISOString() };
+    case 'historico':          return { ok: true, itens: historico_(b.lead_id) };
+    case 'salvar_lead':        return salvarLead_(user, b.lead || {});
+    case 'mover_lead':         return moverLead_(user, b.id, b.etapa, b.motivo);
+    case 'nota':               return adicionarNota_(user, b.lead_id, b.tipo, b.texto);
+    case 'excluir_lead':       return excluirLead_(user, b.id);
+    case 'pedir_avaliacao':    return pedirAvaliacao_(user, b.id);
+    case 'salvar_pedido':      return salvarPedido_(user, b.pedido || {});
+    case 'excluir_pedido':     return excluirPedido_(user, b.id);
+    case 'anexos':             return { ok: true, itens: listarAnexos_(b.lead_id) };
+    case 'anexar':             return anexar_(user, b);
+    case 'baixar_anexo':       return baixarAnexo_(b.id);
+    case 'excluir_anexo':      return excluirAnexo_(user, b.id);
+    case 'salvar_modelo':      return salvarModelo_(user, b.modelo || {});
+    case 'excluir_modelo':     return excluirModelo_(user, b.id);
+    case 'salvar_config':      return salvarConfig_(user, b.config || {});
+    case 'importar':           return importar_(user, b);
+    case 'status_automacoes':  exigirAdmin_(user); return statusAutomacoes_();
+    case 'instalar_automacoes': exigirAdmin_(user); instalarAutomacoes(); return statusAutomacoes_();
+    case 'enviar_relatorio':   return enviarRelatorioAgora_(user, b.mes);
+    case 'testar_email':       return testarEmail_(user);
+    case 'salvar_usuario':     return salvarUsuario_(user, b.usuario || {});
+    case 'salvar_preferencias': return salvarPreferencias_(user, b.preferencias || {});
+    case 'trocar_senha':       return trocarSenha_(user, b.atual, b.nova);
     default: throw erro_('Ação desconhecida.');
   }
 }
@@ -92,6 +148,7 @@ function leadSite_(b) {
   if (cache.get(chave)) return { ok: true, repetido: true };
   cache.put(chave, '1', 60);
 
+  var novoLead = null, existente = null;
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -113,7 +170,6 @@ function leadSite_(b) {
     };
 
     // Já existe um lead em aberto com esse WhatsApp? Atualiza em vez de duplicar.
-    var existente = null;
     t.linhas.forEach(function (r) {
       if (soDigitos_(r.obj.whatsapp) === soDigitos_(zap) && ETAPAS_FINAIS.indexOf(r.obj.etapa) < 0) existente = r;
     });
@@ -134,16 +190,36 @@ function leadSite_(b) {
     lead.atualizado_em = agora;
     lead.etapa = 'Novo';
     lead.canal = 'Landing page';
+    var cfg = config_();
+    if (cfg.distribuicao === 'rodizio') lead.responsavel = proximoDoRodizio_() || '';
     t.inserir(lead);
-    registrar_(lead.id, 'Site', 'Entrada', 'Lead criado pelo formulário da landing page. ' + resumoSite_(campos));
-    return { ok: true };
+    registrar_(lead.id, 'Site', 'Entrada', 'Lead criado pelo formulário da landing page. ' + resumoSite_(campos) +
+      (lead.responsavel ? ' Responsável pelo rodízio: ' + nomeDe_(lead.responsavel) + '.' : ''));
+    novoLead = lead;
   } finally {
     lock.releaseLock();
   }
+
+  // Avisos fora da trava, para não segurar outras gravações
+  try { avisarNovoLead_(novoLead); } catch (err) { console.error('aviso e-mail: ' + err); }
+  try { whatsappBoasVindas_(novoLead); } catch (err) { console.error('whatsapp api: ' + err); }
+  return { ok: true };
 }
 
 function resumoSite_(c) {
   return [c.momento, c.volume && ('Volume: ' + c.volume), c.necessidade].filter(Boolean).join(' | ');
+}
+
+/* Rodízio entre quem está marcado para receber leads */
+function proximoDoRodizio_() {
+  var lista = tabela_('Usuarios').linhas.map(function (r) { return r.obj; })
+    .filter(function (u) { return ativo_(u) && sim_(u.recebe_leads); })
+    .map(function (u) { return u.email; }).sort();
+  if (!lista.length) return '';
+  var props = PropertiesService.getScriptProperties();
+  var i = (Number(props.getProperty('RODIZIO_IDX')) || 0) % lista.length;
+  props.setProperty('RODIZIO_IDX', String(i + 1));
+  return lista[i];
 }
 
 /* ==================== Login e sessão ==================== */
@@ -214,14 +290,21 @@ function erroSessao_() {
 /* ==================== Leitura ==================== */
 
 function iniciar_(user) {
+  var cfg = config_();
   return {
     ok: true,
     usuario: publicoUsuario_(user),
     equipe: tabela_('Usuarios').linhas.map(function (r) { return publicoUsuario_(r.obj); }),
     leads: listarLeads_(),
+    pedidos: listarPedidos_(),
+    modelos: listarModelos_(),
+    config: cfg,
+    whatsapp_api: credenciaisWhatsapp_() ? true : false,
     etapas: ETAPAS,
     canais: CANAIS,
     tipos_nota: TIPOS_NOTA,
+    banhos: BANHOS,
+    gatilhos: GATILHOS,
     planilha: SpreadsheetApp.getActive().getUrl(),
     agora: new Date().toISOString(),
     versao: VERSAO
@@ -234,18 +317,31 @@ function listarLeads_() {
     .map(function (r) { return saidaLead_(r.obj); });
 }
 
+function listarPedidos_() {
+  return tabela_('Pedidos').linhas
+    .filter(function (r) { return r.obj.id; })
+    .map(function (r) { return saidaPedido_(r.obj); });
+}
+
+function listarModelos_() {
+  return tabela_('Modelos').linhas
+    .filter(function (r) { return r.obj.id; })
+    .map(function (r) { var o = r.obj; return { id: o.id, nome: valorTexto_(o.nome), gatilho: o.gatilho, texto: valorTexto_(o.texto), ordem: Number(o.ordem) || 0 }; })
+    .sort(function (a, b) { return a.ordem - b.ordem; });
+}
+
 function historico_(leadId) {
   if (!leadId) throw erro_('Lead não informado.');
   return tabela_('Historico').linhas
     .filter(function (r) { return r.obj.lead_id === leadId; })
     .map(function (r) {
       var o = r.obj;
-      return { id: o.id, data: iso_(o.data), usuario: o.usuario, tipo: o.tipo, texto: o.texto };
+      return { id: o.id, data: iso_(o.data), usuario: o.usuario, tipo: o.tipo, texto: valorTexto_(o.texto) };
     })
     .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
 }
 
-/* ==================== Escrita ==================== */
+/* ==================== Escrita de leads ==================== */
 
 function salvarLead_(user, entrada) {
   var lock = LockService.getScriptLock();
@@ -278,6 +374,9 @@ function salvarLead_(user, entrada) {
             (o.proxima_data ? ' em ' + dataBr_(o.proxima_data) : ''));
         }
       }
+      if (mudou.indexOf('etiquetas') >= 0) {
+        registrar_(o.id, user.nome, 'Etiquetas', o.etiquetas ? 'Etiquetas: ' + o.etiquetas : 'Etiquetas removidas');
+      }
     } else {
       o.id = novoId_();
       o.criado_em = agora;
@@ -304,23 +403,29 @@ function moverLead_(user, id, etapa, motivo) {
     var o = r.obj;
     var de = o.etapa;
     if (de === etapa) return { ok: true, lead: saidaLead_(o) };
-    o.etapa = etapa;
-    o.atualizado_em = new Date();
-    if (etapa === 'Perdido') o.motivo_perda = limpar_(motivo, 200) || 'Não informado';
-    if (ETAPAS_FINAIS.indexOf(etapa) >= 0) {
-      o.fechado_em = new Date();
-      o.proxima_acao = '';
-      o.proxima_data = '';
-    } else {
-      o.fechado_em = '';
-      o.motivo_perda = '';
-    }
+    aplicarEtapa_(o, etapa, motivo);
     if (!o.responsavel) o.responsavel = user.email;
     t.gravar(r.linha, o);
     registrar_(o.id, user.nome, 'Etapa', de + ' → ' + etapa + (etapa === 'Perdido' ? ' (motivo: ' + o.motivo_perda + ')' : ''));
     return { ok: true, lead: saidaLead_(o) };
   } finally {
     lock.releaseLock();
+  }
+}
+
+function aplicarEtapa_(o, etapa, motivo) {
+  var de = o.etapa;
+  o.etapa = etapa;
+  o.atualizado_em = new Date();
+  if (de === 'Novo' && !o.primeiro_contato_em) o.primeiro_contato_em = new Date();
+  if (etapa === 'Perdido') o.motivo_perda = limpar_(motivo, 200) || 'Não informado';
+  if (ETAPAS_FINAIS.indexOf(etapa) >= 0) {
+    o.fechado_em = new Date();
+    o.proxima_acao = '';
+    o.proxima_data = '';
+  } else {
+    o.fechado_em = '';
+    o.motivo_perda = '';
   }
 }
 
@@ -335,8 +440,26 @@ function adicionarNota_(user, leadId, tipo, texto) {
     var r = t.acharPor('id', leadId);
     if (!r) throw erro_('Esse lead não existe mais. Atualize a página.');
     r.obj.atualizado_em = new Date();
+    if (TIPOS_CONTATO.indexOf(tipo) >= 0 && !r.obj.primeiro_contato_em) r.obj.primeiro_contato_em = new Date();
     t.gravar(r.linha, r.obj);
     var item = registrar_(leadId, user.nome, tipo, texto);
+    return { ok: true, item: item, lead: saidaLead_(r.obj) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function pedirAvaliacao_(user, id) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var t = tabela_('Leads');
+    var r = t.acharPor('id', id);
+    if (!r) throw erro_('Esse lead não existe mais. Atualize a página.');
+    r.obj.avaliacao_pedida_em = new Date();
+    r.obj.atualizado_em = new Date();
+    t.gravar(r.linha, r.obj);
+    var item = registrar_(id, user.nome, 'WhatsApp', 'Pediu avaliação no Google.');
     return { ok: true, item: item, lead: saidaLead_(r.obj) };
   } finally {
     lock.releaseLock();
@@ -352,13 +475,257 @@ function excluirLead_(user, id) {
     var r = t.acharPor('id', id);
     if (!r) return { ok: true };
     t.aba.deleteRow(r.linha);
-    // Histórico apagado de baixo para cima, para as linhas não mudarem de lugar
-    var h = tabela_('Historico');
-    h.linhas.filter(function (x) { return x.obj.lead_id === id; })
-      .map(function (x) { return x.linha; })
-      .sort(function (a, b) { return b - a; })
-      .forEach(function (linha) { h.aba.deleteRow(linha); });
+    ['Historico', 'Pedidos', 'Anexos'].forEach(function (nome) {
+      var h = tabela_(nome);
+      h.linhas.filter(function (x) { return x.obj.lead_id === id; })
+        .map(function (x) { return x; })
+        .sort(function (a, b) { return b.linha - a.linha; })   // de baixo para cima
+        .forEach(function (x) {
+          if (nome === 'Anexos') { try { DriveApp.getFileById(x.obj.arquivo_id).setTrashed(true); } catch (err) { /* já removido */ } }
+          h.aba.deleteRow(x.linha);
+        });
+    });
     return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ==================== Pedidos ==================== */
+
+function salvarPedido_(user, p) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var leads = tabela_('Leads');
+    var rl = leads.acharPor('id', p.lead_id);
+    if (!rl) throw erro_('Esse lead não existe mais. Atualize a página.');
+    var t = tabela_('Pedidos');
+    var r = p.id ? t.acharPor('id', p.id) : null;
+    if (p.id && !r) throw erro_('Esse pedido não existe mais.');
+    var o = r ? r.obj : vazio_('Pedidos');
+    o.lead_id = p.lead_id;
+    o.data = normalizarCampo_('proxima_data', p.data) || new Date();
+    o.banho = BANHOS.indexOf(p.banho) >= 0 ? p.banho : 'Outro';
+    o.camada = limpar_(p.camada, 40);
+    o.quilos = numero_(p.quilos);
+    o.valor = numero_(p.valor);
+    o.observacao = limpar_(p.observacao, 400);
+    var lead = rl.obj;
+    var texto = 'Pedido: ' + (o.quilos ? String(o.quilos).replace('.', ',') + ' kg de ' : '') + o.banho.toLowerCase() +
+      (o.camada ? ' (' + o.camada + ')' : '') + (o.valor ? ', R$ ' + String(o.valor).replace('.', ',') : '') + ' em ' + dataBr_(o.data) + '.';
+    if (r) {
+      t.gravar(r.linha, o);
+      registrar_(lead.id, user.nome, 'Pedido', 'Pedido alterado. ' + texto);
+    } else {
+      o.id = novoId_();
+      o.usuario = user.nome;
+      o.criado_em = new Date();
+      t.inserir(o);
+      registrar_(lead.id, user.nome, 'Pedido', texto);
+      // Quem compra vira cliente: o lead vai para "Fechado"
+      if (lead.etapa !== 'Fechado') {
+        var de = lead.etapa;
+        aplicarEtapa_(lead, 'Fechado');
+        if (!lead.responsavel) lead.responsavel = user.email;
+        registrar_(lead.id, user.nome, 'Etapa', de + ' → Fechado (pedido registrado)');
+      }
+    }
+    lead.atualizado_em = new Date();
+    leads.gravar(rl.linha, lead);
+    return { ok: true, pedido: saidaPedido_(o), lead: saidaLead_(lead) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function excluirPedido_(user, id) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var t = tabela_('Pedidos');
+    var r = t.acharPor('id', id);
+    if (!r) return { ok: true };
+    if (user.perfil !== 'Administrador' && r.obj.usuario !== user.nome) throw erro_('Só quem registrou o pedido ou um administrador pode excluir.');
+    t.aba.deleteRow(r.linha);
+    registrar_(r.obj.lead_id, user.nome, 'Pedido', 'Pedido de ' + dataBr_(r.obj.data) + ' excluído.');
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function saidaPedido_(o) {
+  return {
+    id: o.id, lead_id: o.lead_id, data: dataIso_(o.data), banho: o.banho, camada: valorTexto_(o.camada),
+    quilos: Number(o.quilos) || 0, valor: Number(o.valor) || 0, observacao: valorTexto_(o.observacao), usuario: o.usuario
+  };
+}
+
+/* ==================== Anexos (Google Drive) ==================== */
+
+function pastaAnexos_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('PASTA_ANEXOS');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (err) { /* pasta apagada: cria outra */ } }
+  var pasta = DriveApp.createFolder('Audace CRM - Arquivos dos leads');
+  props.setProperty('PASTA_ANEXOS', pasta.getId());
+  return pasta;
+}
+
+function listarAnexos_(leadId) {
+  return tabela_('Anexos').linhas
+    .filter(function (r) { return r.obj.lead_id === leadId; })
+    .map(function (r) { var o = r.obj; return { id: o.id, nome: valorTexto_(o.nome), tipo: o.tipo, tamanho: Number(o.tamanho) || 0, data: iso_(o.data), usuario: o.usuario }; })
+    .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
+}
+
+function anexar_(user, b) {
+  var leads = tabela_('Leads');
+  var rl = leads.acharPor('id', b.lead_id);
+  if (!rl) throw erro_('Esse lead não existe mais. Atualize a página.');
+  var dados = String(b.dados || '');
+  var tamanho = Math.floor(dados.length * 3 / 4);
+  if (!dados) throw erro_('Arquivo vazio.');
+  if (tamanho > ANEXO_MAX_MB * 1048576) throw erro_('Arquivo maior que ' + ANEXO_MAX_MB + ' MB.');
+  var nome = limpar_(b.nome, 120).replace(/^'/, '') || 'arquivo';
+  var tipo = /^[\w.+-]+\/[\w.+-]+$/.test(String(b.tipo || '')) ? b.tipo : 'application/octet-stream';
+  var arquivo = pastaAnexos_().createFile(Utilities.newBlob(Utilities.base64Decode(dados), tipo, valorTexto_(rl.obj.nome) + ' - ' + nome));
+  var o = { id: novoId_(), lead_id: b.lead_id, nome: nome, tipo: tipo, tamanho: tamanho, arquivo_id: arquivo.getId(), data: new Date(), usuario: user.nome };
+  acrescentar_('Anexos', o);
+  registrar_(b.lead_id, user.nome, 'Arquivo', 'Arquivo anexado: ' + nome);
+  return { ok: true, anexo: { id: o.id, nome: nome, tipo: tipo, tamanho: tamanho, data: o.data.toISOString(), usuario: user.nome } };
+}
+
+function baixarAnexo_(id) {
+  var r = tabela_('Anexos').acharPor('id', id);
+  if (!r) throw erro_('Arquivo não encontrado.');
+  var blob = DriveApp.getFileById(r.obj.arquivo_id).getBlob();
+  return { ok: true, nome: valorTexto_(r.obj.nome), tipo: r.obj.tipo, dados: Utilities.base64Encode(blob.getBytes()) };
+}
+
+function excluirAnexo_(user, id) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var t = tabela_('Anexos');
+    var r = t.acharPor('id', id);
+    if (!r) return { ok: true };
+    if (user.perfil !== 'Administrador' && r.obj.usuario !== user.nome) throw erro_('Só quem enviou o arquivo ou um administrador pode excluir.');
+    try { DriveApp.getFileById(r.obj.arquivo_id).setTrashed(true); } catch (err) { /* já removido do Drive */ }
+    t.aba.deleteRow(r.linha);
+    registrar_(r.obj.lead_id, user.nome, 'Arquivo', 'Arquivo excluído: ' + valorTexto_(r.obj.nome));
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ==================== Modelos de mensagem ==================== */
+
+function salvarModelo_(user, m) {
+  exigirAdmin_(user);
+  var nome = limpar_(m.nome, 80), texto = limpar_(m.texto, 1500);
+  if (!nome || !texto) throw erro_('Preencha o nome e o texto do modelo.');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var t = tabela_('Modelos');
+    var r = m.id ? t.acharPor('id', m.id) : null;
+    var o = r ? r.obj : vazio_('Modelos');
+    o.nome = nome;
+    o.texto = texto;
+    o.gatilho = GATILHOS.indexOf(m.gatilho) >= 0 ? m.gatilho : 'geral';
+    if (r) t.gravar(r.linha, o);
+    else { o.id = novoId_(); o.ordem = t.linhas.length + 1; t.inserir(o); }
+    return { ok: true, modelos: listarModelos_() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function excluirModelo_(user, id) {
+  exigirAdmin_(user);
+  var t = tabela_('Modelos');
+  var r = t.acharPor('id', id);
+  if (r) t.aba.deleteRow(r.linha);
+  return { ok: true, modelos: listarModelos_() };
+}
+
+/* ==================== Configurações ==================== */
+
+function config_() {
+  var cfg = {};
+  Object.keys(CONFIG_PADRAO).forEach(function (k) { cfg[k] = CONFIG_PADRAO[k][0]; });
+  var aba = SpreadsheetApp.getActive().getSheetByName('Config');
+  if (aba) tabela_('Config').linhas.forEach(function (r) { if (r.obj.chave in cfg) cfg[r.obj.chave] = valorTexto_(r.obj.valor); });
+  return cfg;
+}
+
+function salvarConfig_(user, novo) {
+  exigirAdmin_(user);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var t = tabela_('Config');
+    Object.keys(novo).forEach(function (k) {
+      if (!(k in CONFIG_PADRAO)) return;
+      var v = limpar_(novo[k], 400);
+      if (k === 'distribuicao') v = v === 'rodizio' ? 'rodizio' : 'manual';
+      if (k === 'alerta_horas' || k === 'recompra_dias') v = String(Math.max(1, Math.min(365, Math.round(Number(v) || Number(CONFIG_PADRAO[k][0])))));
+      if (['aviso_email', 'resumo_diario', 'relatorio_mensal', 'wa_api_ativo'].indexOf(k) >= 0) v = sim_(v) ? 'Sim' : 'Não';
+      if ((k === 'link_avaliacao' || k === 'url_crm') && v && !/^https:\/\//.test(v)) throw erro_('Os links precisam começar com https://');
+      var r = t.acharPor('chave', k);
+      if (r) { r.obj.valor = v; t.gravar(r.linha, r.obj); }
+      else t.inserir({ chave: k, valor: v, descricao: CONFIG_PADRAO[k][1] });
+    });
+    return { ok: true, config: config_() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ==================== Importação ==================== */
+
+function importar_(user, b) {
+  exigirAdmin_(user);
+  var lista = Array.isArray(b.leads) ? b.leads.slice(0, 500) : [];
+  if (!lista.length) throw erro_('Nenhum contato para importar.');
+  var canal = CANAIS.indexOf(b.canal) >= 0 ? b.canal : 'Importação';
+  var resp = String(b.responsavel || '').toLowerCase();
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var t = tabela_('Leads');
+    var vistos = {};
+    t.linhas.forEach(function (r) { var d = soDigitos_(r.obj.whatsapp); if (d) vistos[d.slice(-11)] = true; });
+    var agora = new Date(), novos = [], hist = [], ignorados = 0, invalidos = 0;
+    lista.forEach(function (e) {
+      var nome = limpar_(e.nome, 120);
+      if (!nome) { invalidos++; return; }
+      var zap = formatarFone_(e.whatsapp);
+      var dig = soDigitos_(zap).slice(-11);
+      if (dig && vistos[dig]) { ignorados++; return; }
+      if (dig) vistos[dig] = true;
+      var o = vazio_('Leads');
+      o.id = novoId_();
+      o.criado_em = agora; o.atualizado_em = agora;
+      o.nome = nome; o.whatsapp = zap;
+      o.email = normalizarCampo_('email', e.email);
+      o.empresa = limpar_(e.empresa, 120);
+      o.cidade = limpar_(e.cidade, 80);
+      o.observacoes = limpar_(e.observacoes, 4000);
+      o.etiquetas = normalizarCampo_('etiquetas', e.etiquetas);
+      o.valor_estimado = normalizarCampo_('valor_estimado', e.valor_estimado);
+      o.etapa = ETAPAS.indexOf(e.etapa) >= 0 ? e.etapa : 'Novo';
+      o.canal = CANAIS.indexOf(e.canal) >= 0 ? e.canal : canal;
+      o.responsavel = resp;
+      novos.push(o);
+      hist.push({ id: novoId_(), lead_id: o.id, data: agora, usuario: user.nome, tipo: 'Entrada', texto: 'Contato importado por ' + user.nome + '.' });
+    });
+    t.inserirVarios(novos);
+    if (hist.length) tabela_('Historico').inserirVarios(hist);
+    return { ok: true, criados: novos.length, ignorados: ignorados, invalidos: invalidos };
   } finally {
     lock.releaseLock();
   }
@@ -380,6 +747,8 @@ function salvarUsuario_(user, u) {
     o.nome = limpar_(u.nome, 80) || o.nome || email.split('@')[0];
     o.perfil = u.perfil === 'Administrador' ? 'Administrador' : 'Vendedor';
     o.ativo = u.ativo === false ? 'Não' : 'Sim';
+    if ('recebe_leads' in u || !r) o.recebe_leads = u.recebe_leads === false ? 'Não' : 'Sim';
+    if ('resumo_diario' in u || !r) o.resumo_diario = u.resumo_diario === false ? 'Não' : 'Sim';
 
     // Não deixa o CRM ficar sem nenhum administrador ativo
     if (r && (o.perfil !== 'Administrador' || o.ativo !== 'Sim')) {
@@ -407,6 +776,15 @@ function salvarUsuario_(user, u) {
   }
 }
 
+/* Cada pessoa escolhe se recebe o resumo diário por e-mail */
+function salvarPreferencias_(user, p) {
+  var t = tabela_('Usuarios');
+  var r = t.acharPor('email', user.email);
+  if ('resumo_diario' in p) r.obj.resumo_diario = p.resumo_diario ? 'Sim' : 'Não';
+  t.gravar(r.linha, r.obj);
+  return { ok: true, usuario: publicoUsuario_(r.obj) };
+}
+
 function trocarSenha_(user, atual, nova) {
   nova = String(nova || '');
   if (hash_(String(atual || ''), user.salt) !== user.senha_hash) throw erro_('A senha atual está incorreta.');
@@ -430,10 +808,14 @@ function exigirAdmin_(user) {
 }
 
 function publicoUsuario_(u) {
-  return { email: u.email, nome: u.nome, perfil: u.perfil, ativo: ativo_(u) };
+  return {
+    email: u.email, nome: valorTexto_(u.nome), perfil: u.perfil, ativo: ativo_(u),
+    recebe_leads: sim_(u.recebe_leads), resumo_diario: u.resumo_diario === '' || u.resumo_diario === undefined ? true : sim_(u.resumo_diario)
+  };
 }
 
-function ativo_(u) { return String(u.ativo).toLowerCase() !== 'não' && String(u.ativo).toLowerCase() !== 'nao' && u.ativo !== false; }
+function ativo_(u) { var a = String(u.ativo).toLowerCase(); return a !== 'não' && a !== 'nao' && u.ativo !== false; }
+function sim_(v) { return v === true || /^(sim|s|true|1|yes)$/i.test(String(v || '').trim()); }
 
 function acharUsuario_(email) {
   return tabela_('Usuarios').acharPor('email', String(email || '').trim().toLowerCase());
@@ -441,7 +823,12 @@ function acharUsuario_(email) {
 
 function nomeDe_(email) {
   var u = email && acharUsuario_(email);
-  return u ? u.obj.nome : email;
+  return u ? valorTexto_(u.obj.nome) : email;
+}
+
+function admins_() {
+  return tabela_('Usuarios').linhas.map(function (r) { return r.obj; })
+    .filter(function (u) { return u.perfil === 'Administrador' && ativo_(u); });
 }
 
 function hash_(senha, salt) {
@@ -458,6 +845,319 @@ function senhaAleatoria_() {
   var s = '';
   for (var i = 0; i < 10; i++) s += letras.charAt((bytes[i] + 128) % letras.length);
   return s;
+}
+
+/* ==================== E-mails e automações ==================== */
+
+function enviarEmail_(para, assunto, html, anexos) {
+  if (!para) return;
+  var opcoes = { to: para, subject: assunto, htmlBody: html, name: 'Audace CRM' };
+  if (anexos) opcoes.attachments = anexos;
+  MailApp.sendEmail(opcoes);
+}
+
+function emailHtml_(titulo, corpo) {
+  var cfg = config_();
+  return '<div style="font-family:Arial,Helvetica,sans-serif;background:#F1F3F6;padding:24px">' +
+    '<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #E3E6EB">' +
+    '<div style="background:#0A0A0A;padding:18px 24px;color:#C3AA68;font-size:13px;letter-spacing:.12em;text-transform:uppercase">Audace Galvânica · CRM</div>' +
+    '<div style="padding:24px;color:#17181A;font-size:15px;line-height:1.5"><h1 style="font-size:20px;margin:0 0 16px">' + esc_(titulo) + '</h1>' + corpo + '</div>' +
+    '<div style="padding:14px 24px;background:#F8F9FB;color:#6B6F76;font-size:12px">Enviado pelo Audace CRM · <a href="' + esc_(cfg.url_crm) + '" style="color:#193D89">Abrir o CRM</a></div>' +
+    '</div></div>';
+}
+
+function linkLead_(id) { return config_().url_crm.replace(/\/$/, '') + '/#lead-' + id; }
+
+function linkZap_(fone, texto) {
+  var d = soDigitos_(fone);
+  if (!d) return '';
+  if (d.length <= 11) d = '55' + d;
+  return 'https://wa.me/' + d + (texto ? '?text=' + encodeURIComponent(texto) : '');
+}
+
+function botao_(href, texto, cor) {
+  return '<a href="' + esc_(href) + '" style="display:inline-block;margin:4px 8px 4px 0;padding:10px 16px;border-radius:8px;background:' + (cor || '#193D89') +
+    ';color:#fff;text-decoration:none;font-weight:bold;font-size:14px">' + esc_(texto) + '</a>';
+}
+
+function tabelaLeads_(lista, extra) {
+  if (!lista.length) return '';
+  return '<table style="width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 18px">' + lista.map(function (l) {
+    return '<tr><td style="padding:8px 0;border-top:1px solid #EEF0F3"><a href="' + esc_(linkLead_(l.id)) + '" style="color:#17181A;font-weight:bold;text-decoration:none">' + esc_(valorTexto_(l.nome)) + '</a>' +
+      '<div style="color:#6B6F76;font-size:13px">' + esc_([valorTexto_(l.empresa), valorTexto_(l.cidade), extra ? extra(l) : valorTexto_(l.proxima_acao)].filter(Boolean).join(' · ')) + '</div></td>' +
+      '<td style="padding:8px 0;border-top:1px solid #EEF0F3;text-align:right;white-space:nowrap">' +
+      (l.whatsapp ? '<a href="' + esc_(linkZap_(l.whatsapp)) + '" style="color:#1F9D55;font-weight:bold;text-decoration:none">WhatsApp</a>' : '') + '</td></tr>';
+  }).join('') + '</table>';
+}
+
+/* 1. Aviso de lead novo */
+function avisarNovoLead_(lead) {
+  if (!lead) return;
+  var cfg = config_();
+  if (!sim_(cfg.aviso_email)) return;
+  var para = lead.responsavel ? [lead.responsavel] : admins_().map(function (u) { return u.email; });
+  var texto = textoModelo_('primeiro_contato', lead, nomeDe_(lead.responsavel) || 'Audace Galvânica');
+  var corpo = '<p style="margin:0 0 12px">Chegou um lead pela landing page' + (lead.responsavel ? ' para <b>' + esc_(nomeDe_(lead.responsavel)) + '</b>' : ' e ele ainda está <b>sem responsável</b>') + '. Responder rápido aumenta muito a chance de venda.</p>' +
+    '<table style="font-size:14px;margin:0 0 16px">' +
+    [['Nome', lead.nome], ['WhatsApp', lead.whatsapp], ['Marca', lead.empresa], ['Cidade', lead.cidade], ['Momento', lead.momento], ['Volume', lead.volume], ['Necessidade', lead.necessidade], ['Campanha', lead.utm_campaign]]
+      .filter(function (x) { return x[1]; })
+      .map(function (x) { return '<tr><td style="color:#6B6F76;padding:3px 16px 3px 0">' + x[0] + '</td><td><b>' + esc_(valorTexto_(x[1])) + '</b></td></tr>'; }).join('') +
+    '</table>' + botao_(linkZap_(lead.whatsapp, texto), 'Responder no WhatsApp', '#1F9D55') + botao_(linkLead_(lead.id), 'Abrir no CRM');
+  enviarEmail_(para.join(','), 'Novo lead: ' + valorTexto_(lead.nome) + (lead.empresa ? ' (' + valorTexto_(lead.empresa) + ')' : ''), emailHtml_('Novo lead pelo site', corpo));
+}
+
+/* 2. Resumo do dia (gatilho diário às 8h) */
+function resumoDiario() {
+  if (new Date().getDay() === 0) return;                       // domingo sem e-mail
+  var cfg = config_();
+  if (!sim_(cfg.resumo_diario)) return;
+  var hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  var leads = tabela_('Leads').linhas.map(function (r) { return r.obj; }).filter(function (l) { return l.id; });
+  var pedidos = listarPedidos_();
+  var recompra = clientesParaReativar_(leads, pedidos, Number(cfg.recompra_dias) || 30);
+  tabela_('Usuarios').linhas.map(function (r) { return r.obj; }).forEach(function (u) {
+    if (!ativo_(u) || (u.resumo_diario !== '' && !sim_(u.resumo_diario))) return;
+    var admin = u.perfil === 'Administrador';
+    var meus = leads.filter(function (l) { return l.responsavel === u.email || (admin && !l.responsavel); })
+      .filter(function (l) { return ETAPAS_FINAIS.indexOf(l.etapa) < 0; });
+    var vencidos = meus.filter(function (l) { var d = dataIso_(l.proxima_data); return d && d <= hoje; });
+    var novos = meus.filter(function (l) { return l.etapa === 'Novo' && !l.primeiro_contato_em; });
+    var semPasso = meus.filter(function (l) { return l.etapa !== 'Novo' && !dataIso_(l.proxima_data); });
+    var reativar = recompra.filter(function (x) { return x.lead.responsavel === u.email || (admin && !x.lead.responsavel); });
+    var total = vencidos.length + novos.length + semPasso.length + reativar.length;
+    if (!total) return;
+    var corpo = '<p style="margin:0 0 16px">Bom dia, ' + esc_(primeiroNome_(u.nome)) + '! Estas são as prioridades de hoje.</p>' +
+      (vencidos.length ? '<h3 style="font-size:15px;margin:0">Retornos de hoje e atrasados (' + vencidos.length + ')</h3>' + tabelaLeads_(vencidos, function (l) { return (l.proxima_acao ? valorTexto_(l.proxima_acao) + ' · ' : '') + dataBr_(l.proxima_data); }) : '') +
+      (novos.length ? '<h3 style="font-size:15px;margin:0">Leads novos sem contato (' + novos.length + ')</h3>' + tabelaLeads_(novos, function (l) { return 'chegou em ' + dataBr_(l.criado_em); }) : '') +
+      (reativar.length ? '<h3 style="font-size:15px;margin:0">Clientes para reativar (' + reativar.length + ')</h3>' + tabelaLeads_(reativar.map(function (x) { return x.lead; }), function (l) {
+        var x = reativar.filter(function (y) { return y.lead.id === l.id; })[0]; return 'último pedido há ' + x.dias + ' dias'; }) : '') +
+      (semPasso.length ? '<h3 style="font-size:15px;margin:0">Sem próximo passo (' + semPasso.length + ')</h3>' + tabelaLeads_(semPasso, function (l) { return l.etapa; }) : '') +
+      botao_(cfg.url_crm, 'Abrir o CRM');
+    try { enviarEmail_(u.email, 'Seu dia no CRM: ' + total + ' prioridade(s)', emailHtml_('Resumo de hoje', corpo)); } catch (err) { console.error(err); }
+  });
+}
+
+/* 4. Lead esquecido (gatilho de hora em hora) */
+function verificarEsquecidos() {
+  var agora = new Date();
+  var hora = Number(Utilities.formatDate(agora, TZ, 'H'));
+  if (agora.getDay() === 0 || hora < 7 || hora > 20) return;
+  var cfg = config_();
+  var limite = (Number(cfg.alerta_horas) || 2) * 36e5;
+  var t = tabela_('Leads');
+  var esquecidos = t.linhas.filter(function (r) {
+    var l = r.obj;
+    return l.id && l.etapa === 'Novo' && !l.primeiro_contato_em && !l.alerta_enviado &&
+      l.criado_em && (agora - new Date(l.criado_em)) > limite;
+  });
+  if (!esquecidos.length) return;
+  var adm = admins_().map(function (u) { return u.email; });
+  esquecidos.forEach(function (r) {
+    var l = r.obj;
+    var para = adm.slice();
+    if (l.responsavel && para.indexOf(l.responsavel) < 0) para.push(l.responsavel);
+    var horas = Math.round((agora - new Date(l.criado_em)) / 36e5);
+    var corpo = '<p style="margin:0 0 12px"><b>' + esc_(valorTexto_(l.nome)) + '</b> chegou há ' + horas + ' hora(s) e ainda não recebeu contato' +
+      (l.responsavel ? ' (responsável: ' + esc_(nomeDe_(l.responsavel)) + ')' : ' e está sem responsável') + '.</p>' +
+      botao_(linkZap_(l.whatsapp, textoModelo_('primeiro_contato', l, nomeDe_(l.responsavel) || 'Audace Galvânica')), 'Responder agora', '#1F9D55') + botao_(linkLead_(l.id), 'Abrir no CRM');
+    try { enviarEmail_(para.join(','), 'Lead esperando contato há ' + horas + ' h: ' + valorTexto_(l.nome), emailHtml_('Lead esquecido', corpo)); } catch (err) { console.error(err); }
+    l.alerta_enviado = agora;
+    t.gravar(r.linha, l);
+  });
+}
+
+/* 20. Relatório mensal em PDF (gatilho no dia 1) */
+function relatorioMensal() {
+  var cfg = config_();
+  if (!sim_(cfg.relatorio_mensal)) return;
+  var hoje = new Date();
+  var mes = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1);
+  var rel = gerarRelatorio_(mes.getFullYear(), mes.getMonth());
+  var para = admins_().map(function (u) { return u.email; }).join(',');
+  enviarEmail_(para, 'Relatório de ' + rel.titulo + ' | Audace CRM', emailHtml_('Relatório de ' + rel.titulo, rel.resumoHtml + '<p>O relatório completo está em PDF, anexo.</p>'), [rel.pdf]);
+}
+
+function enviarRelatorioAgora_(user, mes) {
+  exigirAdmin_(user);
+  var m = String(mes || '').match(/^(\d{4})-(\d{2})$/);
+  var d = m ? new Date(Number(m[1]), Number(m[2]) - 1, 1) : new Date();
+  var rel = gerarRelatorio_(d.getFullYear(), d.getMonth());
+  enviarEmail_(user.email, 'Relatório de ' + rel.titulo + ' | Audace CRM', emailHtml_('Relatório de ' + rel.titulo, rel.resumoHtml + '<p>O relatório completo está em PDF, anexo.</p>'), [rel.pdf]);
+  return { ok: true, enviado_para: user.email };
+}
+
+function gerarRelatorio_(ano, mes) {
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var ini = new Date(ano, mes, 1), fim = new Date(ano, mes + 1, 1);
+  var dentro = function (v) { if (!v) return false; var d = new Date(v); return d >= ini && d < fim; };
+  var leads = tabela_('Leads').linhas.map(function (r) { return r.obj; }).filter(function (l) { return l.id; });
+  var pedidos = listarPedidos_().filter(function (p) { return p.data && dentro(p.data + 'T12:00:00'); });
+  var entraram = leads.filter(function (l) { return dentro(l.criado_em); });
+  var ganhos = leads.filter(function (l) { return l.etapa === 'Fechado' && dentro(l.fechado_em); });
+  var perdidos = leads.filter(function (l) { return l.etapa === 'Perdido' && dentro(l.fechado_em); });
+  var conv = ganhos.length + perdidos.length ? Math.round(ganhos.length / (ganhos.length + perdidos.length) * 100) : 0;
+  var fat = pedidos.reduce(function (s, p) { return s + p.valor; }, 0);
+  var kg = pedidos.reduce(function (s, p) { return s + p.quilos; }, 0);
+  var resp = entraram.filter(function (l) { return l.primeiro_contato_em; }).map(function (l) { return (new Date(l.primeiro_contato_em) - new Date(l.criado_em)) / 36e5; });
+  var tResp = resp.length ? resp.reduce(function (a, b) { return a + b; }, 0) / resp.length : 0;
+  var conta = function (lista, f) {
+    var m = {}; lista.forEach(function (x) { var k = f(x) || 'Não informado'; m[k] = (m[k] || 0) + 1; });
+    return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+  };
+  var porVendedor = {};
+  ganhos.forEach(function (l) { var k = nomeDe_(l.responsavel) || 'Sem responsável'; porVendedor[k] = (porVendedor[k] || 0) + 1; });
+  var titulo = MESES[mes] + ' de ' + ano;
+  var kpi = function (rot, val) { return '<td style="padding:12px;border:1px solid #E3E6EB;border-radius:8px;width:25%"><div style="font-size:11px;color:#6B6F76;text-transform:uppercase;letter-spacing:.05em">' + rot + '</div><div style="font-size:22px;font-weight:bold;margin-top:4px">' + val + '</div></td>'; };
+  var lista = function (tit, linhas) {
+    if (!linhas.length) return '';
+    var max = linhas[0][1] || 1;
+    return '<h3 style="font-size:14px;margin:18px 0 6px">' + tit + '</h3><table style="width:100%;border-collapse:collapse;font-size:12px">' + linhas.slice(0, 10).map(function (x) {
+      return '<tr><td style="padding:4px 8px 4px 0;width:38%">' + esc_(String(x[0])) + '</td><td><div style="background:#2F5BB7;height:10px;border-radius:0 3px 3px 0;width:' + Math.max(2, Math.round(x[1] / max * 100)) + '%"></div></td><td style="width:40px;text-align:right;font-weight:bold">' + x[1] + '</td></tr>';
+    }).join('') + '</table>';
+  };
+  var reais = function (n) { return 'R$ ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var resumoHtml = '<table style="width:100%;border-spacing:8px;margin:0 -8px"><tr>' +
+    kpi('Leads recebidos', entraram.length) + kpi('Vendas fechadas', ganhos.length) + kpi('Conversão', conv + '%') + kpi('Faturado em pedidos', reais(fat)) +
+    '</tr></table>';
+  var html = '<html><body style="font-family:Arial,Helvetica,sans-serif;color:#17181A;padding:24px">' +
+    '<div style="background:#0A0A0A;color:#C3AA68;padding:16px 20px;border-radius:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Audace Galvânica · Relatório mensal do CRM</div>' +
+    '<h1 style="font-size:24px;margin:18px 0 4px">' + titulo.charAt(0).toUpperCase() + titulo.slice(1) + '</h1>' +
+    '<p style="color:#6B6F76;margin:0 0 12px">Gerado em ' + Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy HH:mm') + '</p>' + resumoHtml +
+    '<table style="width:100%;border-spacing:8px;margin:0 -8px"><tr>' +
+    kpi('Pedidos no mês', pedidos.length) + kpi('Quilos banhados', String(Math.round(kg * 10) / 10).replace('.', ',') + ' kg') +
+    kpi('Leads perdidos', perdidos.length) + kpi('1ª resposta (média)', tResp ? (tResp < 1 ? Math.round(tResp * 60) + ' min' : (Math.round(tResp * 10) / 10).toString().replace('.', ',') + ' h') : '-') +
+    '</tr></table>' +
+    lista('Leads por canal', conta(entraram, function (l) { return l.canal; })) +
+    lista('Leads por campanha', conta(entraram.filter(function (l) { return l.utm_campaign; }), function (l) { return l.utm_campaign; })) +
+    lista('Leads por estado', conta(entraram, function (l) { return ufDe_(l); })) +
+    lista('Vendas por vendedor', Object.keys(porVendedor).map(function (k) { return [k, porVendedor[k]]; }).sort(function (a, b) { return b[1] - a[1]; })) +
+    lista('Motivos de perda', conta(perdidos, function (l) { return valorTexto_(l.motivo_perda); })) +
+    lista('Pedidos por tipo de banho', conta(pedidos, function (p) { return p.banho; })) +
+    '</body></html>';
+  var pdf = Utilities.newBlob(html, 'text/html', 'relatorio.html').getAs('application/pdf').setName('Relatorio Audace CRM ' + (mes + 1 < 10 ? '0' : '') + (mes + 1) + '-' + ano + '.pdf');
+  return { titulo: titulo, resumoHtml: resumoHtml, pdf: pdf, html: html };
+}
+
+function testarEmail_(user) {
+  enviarEmail_(user.email, 'Teste de e-mail | Audace CRM', emailHtml_('Os e-mails do CRM estão funcionando', '<p>Se você recebeu esta mensagem, os avisos de lead novo, o resumo do dia e o relatório mensal vão chegar normalmente.</p>'));
+  return { ok: true, enviado_para: user.email };
+}
+
+/* Gatilhos de tempo: resumo diário, lead esquecido e relatório mensal */
+function instalarAutomacoes() {
+  var nomes = ['resumoDiario', 'verificarEsquecidos', 'relatorioMensal'];
+  ScriptApp.getProjectTriggers().forEach(function (g) { if (nomes.indexOf(g.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(g); });
+  ScriptApp.newTrigger('resumoDiario').timeBased().atHour(8).everyDays(1).inTimezone(TZ).create();
+  ScriptApp.newTrigger('verificarEsquecidos').timeBased().everyHours(1).create();
+  ScriptApp.newTrigger('relatorioMensal').timeBased().onMonthDay(1).atHour(7).inTimezone(TZ).create();
+}
+
+function statusAutomacoes_() {
+  var ativos = ScriptApp.getProjectTriggers().map(function (g) { return g.getHandlerFunction(); });
+  return {
+    ok: true,
+    automacoes: {
+      resumoDiario: ativos.indexOf('resumoDiario') >= 0,
+      verificarEsquecidos: ativos.indexOf('verificarEsquecidos') >= 0,
+      relatorioMensal: ativos.indexOf('relatorioMensal') >= 0
+    },
+    whatsapp_api: credenciaisWhatsapp_() ? true : false,
+    emails_restantes: MailApp.getRemainingDailyQuota()
+  };
+}
+
+/* ==================== 8. WhatsApp oficial (API da Meta) ==================== */
+/* Credenciais em Configurações do projeto > Propriedades do script: WA_TOKEN e WA_PHONE_ID */
+
+function credenciaisWhatsapp_() {
+  var p = PropertiesService.getScriptProperties();
+  var token = p.getProperty('WA_TOKEN'), fone = p.getProperty('WA_PHONE_ID');
+  return token && fone ? { token: token, fone: fone } : null;
+}
+
+function whatsappBoasVindas_(lead) {
+  if (!lead) return;
+  var cfg = config_();
+  var cred = credenciaisWhatsapp_();
+  if (!sim_(cfg.wa_api_ativo) || !cfg.wa_modelo_boas_vindas || !cred) return;
+  var d = soDigitos_(lead.whatsapp);
+  if (d.length < 10) return;
+  var resp = UrlFetchApp.fetch('https://graph.facebook.com/v21.0/' + encodeURIComponent(cred.fone) + '/messages', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + cred.token },
+    muteHttpExceptions: true,
+    payload: JSON.stringify({
+      messaging_product: 'whatsapp',
+      to: (d.length <= 11 ? '55' : '') + d,
+      type: 'template',
+      template: {
+        name: cfg.wa_modelo_boas_vindas,
+        language: { code: cfg.wa_idioma || 'pt_BR' },
+        components: [{ type: 'body', parameters: [{ type: 'text', text: primeiroNome_(lead.nome) }] }]
+      }
+    })
+  });
+  var ok = resp.getResponseCode() < 300;
+  registrar_(lead.id, 'Automação', 'WhatsApp', ok ? 'Boas-vindas automáticas enviadas pela API oficial do WhatsApp.' :
+    'Falha ao enviar boas-vindas pela API oficial (' + resp.getResponseCode() + '). Responda manualmente.');
+}
+
+/* ==================== Modelos: texto com variáveis ==================== */
+
+function textoModelo_(gatilho, lead, vendedor) {
+  var m = listarModelos_().filter(function (x) { return x.gatilho === gatilho; })[0];
+  if (!m) return '';
+  var empresa = valorTexto_(lead.empresa);
+  return m.texto
+    .replace(/\{nome\}/g, primeiroNome_(lead.nome))
+    .replace(/\{nome_completo\}/g, valorTexto_(lead.nome))
+    .replace(/\{empresa\}/g, empresa)
+    .replace(/\{para_empresa\}/g, empresa ? ' para a ' + empresa : '')
+    .replace(/\{vendedor\}/g, primeiroNome_(vendedor))
+    .replace(/\{cidade\}/g, valorTexto_(lead.cidade))
+    .replace(/\{link_avaliacao\}/g, config_().link_avaliacao || '')
+    .replace(/\{[a-z_]+\}/g, '');
+}
+
+/* ==================== 15. Recompra ==================== */
+
+function clientesParaReativar_(leads, pedidos, padrao) {
+  var porLead = {};
+  pedidos.forEach(function (p) { (porLead[p.lead_id] = porLead[p.lead_id] || []).push(p); });
+  var hoje = new Date(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd') + 'T12:00:00');
+  var out = [];
+  leads.forEach(function (l) {
+    var ps = (porLead[l.id] || []).map(function (p) { return p.data; }).filter(Boolean).sort();
+    if (!ps.length || l.etapa === 'Perdido') return;
+    var datas = ps.map(function (d) { return new Date(d + 'T12:00:00'); });
+    var intervalo = padrao;
+    if (datas.length >= 2) {
+      var soma = 0;
+      for (var i = 1; i < datas.length; i++) soma += (datas[i] - datas[i - 1]) / 864e5;
+      intervalo = Math.max(7, Math.round(soma / (datas.length - 1)));
+    }
+    var dias = Math.round((hoje - datas[datas.length - 1]) / 864e5);
+    if (dias > intervalo + 3) out.push({ lead: l, dias: dias, intervalo: intervalo });
+  });
+  return out.sort(function (a, b) { return (b.dias - b.intervalo) - (a.dias - a.intervalo); });
+}
+
+/* ==================== 21. Estado (UF) pelo texto da cidade ou pelo DDD ==================== */
+
+var UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
+var DDD_UF = { 11: 'SP', 12: 'SP', 13: 'SP', 14: 'SP', 15: 'SP', 16: 'SP', 17: 'SP', 18: 'SP', 19: 'SP', 21: 'RJ', 22: 'RJ', 24: 'RJ', 27: 'ES', 28: 'ES',
+  31: 'MG', 32: 'MG', 33: 'MG', 34: 'MG', 35: 'MG', 37: 'MG', 38: 'MG', 41: 'PR', 42: 'PR', 43: 'PR', 44: 'PR', 45: 'PR', 46: 'PR', 47: 'SC', 48: 'SC', 49: 'SC',
+  51: 'RS', 53: 'RS', 54: 'RS', 55: 'RS', 61: 'DF', 62: 'GO', 64: 'GO', 63: 'TO', 65: 'MT', 66: 'MT', 67: 'MS', 68: 'AC', 69: 'RO', 71: 'BA', 73: 'BA', 74: 'BA',
+  75: 'BA', 77: 'BA', 79: 'SE', 81: 'PE', 87: 'PE', 82: 'AL', 83: 'PB', 84: 'RN', 85: 'CE', 88: 'CE', 86: 'PI', 89: 'PI', 91: 'PA', 93: 'PA', 94: 'PA',
+  92: 'AM', 97: 'AM', 95: 'RR', 96: 'AP', 98: 'MA', 99: 'MA' };
+
+function ufDe_(l) {
+  var m = String(valorTexto_(l.cidade)).toUpperCase().match(/(?:^|[\s\-\/,(])([A-Z]{2})\)?\s*$/);
+  if (m && UFS.indexOf(m[1]) >= 0) return m[1];
+  var d = soDigitos_(l.whatsapp);
+  if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+  return DDD_UF[Number(d.slice(0, 2))] || '';
 }
 
 /* ==================== Planilha como tabela ==================== */
@@ -490,14 +1190,26 @@ function tabela_(nome) {
     },
     inserir: function (obj) {
       aba.appendRow(cab.map(function (h) { return celula_(obj[h]); }));
+    },
+    inserirVarios: function (lista) {
+      if (!lista.length) return;
+      aba.getRange(aba.getLastRow() + 1, 1, lista.length, cab.length)
+        .setValues(lista.map(function (obj) { return cab.map(function (h) { return celula_(obj[h]); }); }));
     }
   };
 }
 
+/* Acrescenta uma linha lendo só o cabeçalho (rápido em abas grandes, como o Histórico) */
+function acrescentar_(nome, obj) {
+  var aba = SpreadsheetApp.getActive().getSheetByName(nome);
+  var cab = aba.getRange(1, 1, 1, aba.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
+  aba.appendRow(cab.map(function (h) { return celula_(obj[h]); }));
+}
+
 function registrar_(leadId, usuario, tipo, texto) {
   var item = { id: novoId_(), lead_id: leadId, data: new Date(), usuario: usuario, tipo: tipo, texto: limpar_(texto, 2000) };
-  tabela_('Historico').inserir(item);
-  return { id: item.id, data: item.data.toISOString(), usuario: usuario, tipo: tipo, texto: item.texto };
+  acrescentar_('Historico', item);
+  return { id: item.id, data: item.data.toISOString(), usuario: usuario, tipo: tipo, texto: valorTexto_(item.texto) };
 }
 
 function vazio_(aba) {
@@ -514,21 +1226,36 @@ function saidaLead_(o) {
   s.criado_em = iso_(o.criado_em);
   s.atualizado_em = iso_(o.atualizado_em);
   s.fechado_em = iso_(o.fechado_em);
+  s.primeiro_contato_em = iso_(o.primeiro_contato_em);
+  s.avaliacao_pedida_em = iso_(o.avaliacao_pedida_em);
+  s.alerta_enviado = iso_(o.alerta_enviado);
   s.proxima_data = dataIso_(o.proxima_data);
   s.valor_estimado = Number(o.valor_estimado) || 0;
   return s;
 }
 
+function numero_(v) {
+  if (typeof v === 'number') return isFinite(v) && v > 0 ? Math.round(v * 1000) / 1000 : '';
+  var s = String(v || '').replace(/[^\d,.-]/g, '');
+  if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  var n = Number(s);
+  return isFinite(n) && n > 0 ? Math.round(n * 1000) / 1000 : '';
+}
+
 function normalizarCampo_(k, v) {
   if (k === 'whatsapp') return formatarFone_(v);
   if (k === 'email' || k === 'responsavel') return String(v || '').trim().toLowerCase().slice(0, 160);
-  if (k === 'valor_estimado') {
-    var n = Number(String(v).replace(/[^\d,.-]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'));
-    return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : '';
-  }
+  if (k === 'valor_estimado') { var n = numero_(v); return n ? Math.round(n * 100) / 100 : ''; }
   if (k === 'proxima_data') {
     var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : '';
+  }
+  if (k === 'etiquetas') {
+    var vistas = {};
+    return String(v || '').split(/[,;]/).map(function (x) { return limpar_(x, 30).replace(/^'/, ''); })
+      .filter(function (x) { var c = x.toLowerCase(); if (!x || vistas[c]) return false; vistas[c] = true; return true; })
+      .slice(0, 10).join(', ');
   }
   return limpar_(v, k === 'observacoes' ? 4000 : 200);
 }
@@ -539,6 +1266,10 @@ function limpar_(v, max) {
   if (max) s = s.slice(0, max);
   if (/^[=+\-@]/.test(s)) s = "'" + s;
   return s;
+}
+
+function esc_(v) {
+  return String(v === null || v === undefined ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function celula_(v) {
@@ -562,7 +1293,7 @@ function iso_(v) {
 
 function dataIso_(v) {
   if (!v) return '';
-  if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  if (v instanceof Date) return Utilities.formatDate(v, TZ, 'yyyy-MM-dd');
   var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (m) return m[0];
   var br = String(v).match(/^(\d{2})\/(\d{2})\/(\d{4})/);
@@ -573,6 +1304,8 @@ function dataBr_(v) {
   var s = dataIso_(v);
   return s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '';
 }
+
+function primeiroNome_(n) { return String(valorTexto_(n) || '').trim().split(/\s+/)[0] || ''; }
 
 function soDigitos_(v) { return String(v || '').replace(/\D/g, ''); }
 
@@ -597,8 +1330,8 @@ function json_(obj) {
 /* ==================== Instalação (rodar uma vez no editor) ==================== */
 
 /**
- * Cria as abas com cabeçalhos e o primeiro administrador (você, o dono da planilha).
- * A senha temporária aparece no "Registro de execução". Troque-a no primeiro acesso.
+ * Cria as abas, os modelos de mensagem, as configurações, as automações e o primeiro
+ * administrador (você, o dono da planilha). A senha temporária aparece no "Registro de execução".
  * Pode rodar de novo sem perder dados: só cria o que estiver faltando.
  */
 function setup() {
@@ -620,6 +1353,18 @@ function setup() {
   var leads = ss.getSheetByName('Leads');
   [1, COLS.Leads.indexOf('whatsapp') + 1].forEach(function (c) { leads.getRange(2, c, leads.getMaxRows() - 1, 1).setNumberFormat('@'); });
   segredo_();
+
+  // Configurações e modelos de mensagem padrão
+  var cfgT = tabela_('Config');
+  var novasCfg = Object.keys(CONFIG_PADRAO).filter(function (k) { return !cfgT.acharPor('chave', k); })
+    .map(function (k) { return { chave: k, valor: CONFIG_PADRAO[k][0], descricao: CONFIG_PADRAO[k][1] }; });
+  cfgT.inserirVarios(novasCfg);
+  var modT = tabela_('Modelos');
+  if (!modT.linhas.length) {
+    modT.inserirVarios(MODELOS_PADRAO.map(function (m, i) { return { id: novoId_(), nome: m[0], gatilho: m[1], texto: m[2], ordem: i + 1 }; }));
+  }
+
+  try { instalarAutomacoes(); } catch (err) { console.log('Automações não instaladas agora: ' + err); }
 
   var t = tabela_('Usuarios');
   var temAdmin = t.linhas.some(function (r) { return r.obj.perfil === 'Administrador' && ativo_(r.obj); });
@@ -644,6 +1389,8 @@ function criarAdmin(email) {
   o.nome = o.nome || base.charAt(0).toUpperCase() + base.slice(1);
   o.perfil = 'Administrador';
   o.ativo = 'Sim';
+  if (!o.recebe_leads) o.recebe_leads = 'Sim';
+  if (!o.resumo_diario) o.resumo_diario = 'Sim';
   o.salt = Utilities.getUuid();
   o.senha_hash = hash_(senha, o.salt);
   if (r) t.gravar(r.linha, o); else { o.criado_em = new Date(); t.inserir(o); }

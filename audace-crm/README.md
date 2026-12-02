@@ -1,104 +1,126 @@
 # Audace CRM
 
-CRM simples para a equipe da Audace Galvânica cuidar dos leads: do primeiro contato até a venda fechada.
+CRM da Audace Galvânica para cuidar dos leads e da carteira de clientes: do primeiro contato até a recompra.
 
 - **Banco de dados:** uma planilha do Google, que pode ser aberta e editada a qualquer momento.
-- **API:** um Google Apps Script ligado à planilha (`apps-script/Code.gs`).
-- **Painel:** HTML, CSS e JavaScript puros (sem build), hospedado na Vercel em `crm.audacegalvanica.com.br`.
+- **API e automações:** um Google Apps Script ligado à planilha (`apps-script/Code.gs`).
+- **Painel:** HTML, CSS e JavaScript puros (sem build), na Vercel em `crm.audacegalvanica.com.br`. Pode ser instalado como aplicativo no celular e no computador.
 - **Entrada automática:** o formulário da landing page cria o lead na coluna "Novo", com canal, origem e campanha (UTM).
+- **Demonstração pública:** https://audace-crm-demo.vercel.app, com dados de exemplo e o mesmo código (gerada por `demo-build/build-demo.py`).
 
-## O que a equipe faz no CRM
+## Telas
 
 | Tela | Para que serve |
 |---|---|
-| **Hoje** | Lista do dia: retornos atrasados e marcados para hoje, leads novos esperando o primeiro contato, leads sem próximo passo e a agenda dos próximos 7 dias. |
-| **Funil** | Quadro com as etapas Novo, Em contato, Orçamento enviado, Negociação, Fechado e Perdido. No computador, basta arrastar o cartão; no celular, toque no lead e escolha a etapa. |
-| **Leads** | Lista completa com filtros (etapa, responsável, canal), busca e exportação para Excel (CSV). |
-| **Relatórios** | Leads recebidos, vendas, taxa de conversão, tempo até fechar, leads por canal, por faixa de volume, motivos de perda, vendas por responsável e por campanha. |
-| **Equipe** (só administrador) | Criar acessos, trocar perfil, desativar pessoas e gerar senha temporária nova. |
+| **Início** | Indicadores do mês (leads, vendas, conversão, tempo de 1ª resposta), agenda de hoje, funil, gráfico de leads e vendas em 12 meses, origem dos leads, novos sem contato, sugestões de acompanhamento, clientes para reativar e leads sem próximo passo. |
+| **Agenda** | Calendário do mês com retornos, pedidos e recompras previstas. O calendário pequeno da lateral leva direto ao dia escolhido. |
+| **Funil** | Etapas Novo, Em contato, Orçamento enviado, Negociação, Fechado e Perdido. Basta arrastar o cartão de uma coluna para outra. |
+| **Leads** | Lista com filtros (etapa, responsável, canal, etiqueta), busca, exportação para Excel e importação de contatos. |
+| **Clientes** | Carteira de quem já comprou: pedidos, total, ticket médio, próxima compra prevista e quem precisa ser reativado. |
+| **Relatórios** | Leads por canal e campanha, funil, tempo de 1ª resposta por vendedor, faturamento por vendedor, faixas de volume, banhos mais pedidos, motivos de perda, mapa por estado e cidades. Também envia o relatório do mês em PDF. |
+| **Ajustes** | Minha conta, equipe, distribuição e avisos, mensagens prontas, WhatsApp oficial e importação. |
 
-Regras que deixam o CRM eficiente:
+## O que o CRM faz sozinho
 
-- Todo lead aberto precisa de um **próximo passo com data**. Quem não tem aparece em "Sem próximo passo".
-- O **primeiro WhatsApp** enviado pelo CRM a um lead "Novo" já o move para "Em contato".
-- Para marcar um lead como **Perdido**, é preciso informar o motivo. Os motivos alimentam os relatórios.
-- Se a mesma pessoa preencher o formulário do site de novo, o CRM **não duplica**: registra o novo pedido no histórico do lead em aberto.
-- Cada mudança fica no **histórico** do lead: etapa, responsável, agenda, ligações, WhatsApp e notas.
-- O painel se **atualiza sozinho** a cada minuto e avisa quando chega lead novo.
+1. **Aviso de lead novo por e-mail**, na hora, para o responsável ou para os administradores, com o botão de WhatsApp já pronto.
+2. **Resumo do dia às 8h** (de segunda a sábado) para cada pessoa: retornos, atrasados, novos sem contato, sem próximo passo e clientes para reativar.
+3. **Rodízio de leads do site** entre quem está marcado para "receber leads" (opcional, em Ajustes).
+4. **Alerta de lead esquecido**: um lead novo sem contato depois de X horas gera um e-mail para o responsável e para os administradores, das 7h às 20h.
+5. **Tempo de primeira resposta**, medido quando o lead sai de "Novo" ou recebe o primeiro contato registrado.
+6. **Mensagens prontas de WhatsApp** com variáveis ({nome}, {empresa}, {vendedor} e outras). O CRM sugere a mensagem certa para a etapa do lead.
+7. **Sugestões de acompanhamento**: orçamento sem resposta há 3 dias, negociação parada, amostra enviada, cliente que comprou há poucos dias.
+8. **WhatsApp oficial (API da Meta)**: boas-vindas automáticas para o lead do site. Fica desligado até as credenciais serem configuradas.
+9. **Etiquetas** livres nos leads, com filtro.
+10. **Pedidos dos clientes** (banho, camada, quilos, valor). Ao registrar o primeiro pedido, o lead passa para "Fechado".
+11. **Lembrete de recompra**, calculado pela média de dias entre os pedidos de cada cliente.
+12. **Pedido de avaliação no Google** pelo WhatsApp, com o link do Perfil da Empresa.
+13. **Relatório mensal em PDF** no dia 1, para os administradores.
+14. **Mapa de leads e clientes** por estado (lido da cidade ou do DDD).
+15. **Importação de contatos** por arquivo CSV, ignorando WhatsApp repetido.
+16. **Arquivos no lead** (fotos, orçamentos, PDFs de até 10 MB), guardados no Google Drive da conta dona da planilha.
+17. **Aplicativo instalável** no celular e no computador.
+
+Outras regras:
+
+- Para marcar um lead como **Perdido**, é obrigatório informar o motivo.
+- Se a mesma pessoa preencher o formulário do site de novo, o lead **não é duplicado**: o novo pedido entra no histórico.
+- Cada mudança fica no **histórico** do lead.
 
 Perfis:
 
-- **Vendedor:** vê e trabalha todos os leads. Em "Meus", vê os próprios leads e os que ainda não têm responsável.
-- **Administrador:** faz o mesmo que o vendedor e também gerencia a equipe e exclui leads.
+- **Vendedor:** trabalha os leads. Em "Meus", vê os próprios leads e os ainda sem responsável.
+- **Administrador:** faz o mesmo que o vendedor e também gerencia a equipe, os ajustes, as mensagens e a importação, e pode excluir leads.
 
-## Instalação (uma vez, cerca de 10 minutos)
+## Instalação (uma vez, cerca de 15 minutos)
 
-Faça com a conta Google da Audace que vai ser a dona dos dados, por exemplo a do Daniel.
+Faça com a conta Google da Audace que vai ser a dona dos dados, por exemplo a do Daniel. Os e-mails automáticos saem por essa conta.
 
 ### 1. Criar a planilha e o script
 
 1. Crie uma planilha nova no Google Sheets com o nome **Audace CRM**.
-2. Abra o editor de script pelo menu **Extensões > Apps Script**.
-3. Apague o conteúdo do arquivo `Código.gs` e cole todo o conteúdo de `apps-script/Code.gs`.
-4. Opcional: em **Configurações do projeto**, marque "Mostrar o arquivo de manifesto appsscript.json" e cole o conteúdo de `apps-script/appsscript.json`. Isso fixa o fuso de Brasília e limita as permissões ao mínimo.
-5. Salve (ícone de disquete).
+2. Abra **Extensões > Apps Script**.
+3. Apague o conteúdo de `Código.gs` e cole todo o conteúdo de `apps-script/Code.gs`.
+4. Em **Configurações do projeto**, marque "Mostrar o arquivo de manifesto appsscript.json". Depois, no editor, cole o conteúdo de `apps-script/appsscript.json` no arquivo de manifesto. Isso fixa o fuso de Brasília e as permissões.
+5. Salve.
 
-### 2. Preparar as abas e o primeiro administrador
+### 2. Preparar abas, mensagens, automações e o primeiro administrador
 
-1. No topo do editor, escolha a função **setup** e clique em **Executar**.
-2. Autorize o acesso. Na tela "O Google não verificou este app", clique em **Avançado > Acessar Audace CRM**. O app é seu, por isso o aviso.
-3. Abra o **Registro de execução**. Ele mostra o e-mail do administrador e uma **senha temporária**. Anote a senha.
+1. Escolha a função **setup** e clique em **Executar**.
+2. Autorize o acesso. O Google pede permissão para a planilha, para enviar e-mails, para criar gatilhos de horário, para o Drive (arquivos dos leads) e para conexões externas (só usada pela API do WhatsApp). Na tela "O Google não verificou este app", clique em **Avançado > Acessar Audace CRM**. O app é seu, por isso o aviso.
+3. Abra o **Registro de execução** e anote a **senha temporária** do administrador.
 
-A planilha ganha 3 abas: **Leads**, **Historico** e **Usuarios**. Não renomeie as abas nem os cabeçalhos da linha 1.
+A planilha ganha as abas **Leads**, **Historico**, **Pedidos**, **Anexos**, **Modelos**, **Usuarios** e **Config**. Não renomeie as abas nem os cabeçalhos da linha 1.
 
 ### 3. Publicar a API
 
-1. Clique em **Implantar > Nova implantação**.
-2. Em "Tipo", escolha **App da Web**.
-3. Preencha "Executar como" com **Eu** e "Quem pode acessar" com **Qualquer pessoa**.
-4. Clique em **Implantar** e copie o endereço que termina em **/exec**.
+1. **Implantar > Nova implantação > App da Web**.
+2. "Executar como": **Eu**. "Quem pode acessar": **Qualquer pessoa**.
+3. Copie o endereço que termina em **/exec**.
 
-"Qualquer pessoa" é necessário para o site e o painel conseguirem falar com a planilha. Mesmo assim, ninguém lê dados sem login: só a criação de lead pelo formulário do site é pública.
+"Qualquer pessoa" é necessário para o site e o painel falarem com a planilha. Ninguém lê dados sem login: só a criação de lead pelo formulário do site é pública.
 
 ### 4. Ligar o painel e o site
 
-1. No arquivo `audace-crm/config.js`, cole o endereço em `api: '...'`.
-2. No arquivo `audace-galvanica/index.html`, cole o mesmo endereço no atributo `data-crm="..."` do formulário.
-3. Publique as duas pastas na Vercel. O e-mail pelo FormSubmit e o WhatsApp continuam funcionando como antes.
+1. Em `audace-crm/config.js`, cole o endereço em `api: '...'`.
+2. Em `audace-galvanica/index.html`, cole o mesmo endereço no atributo `data-crm="..."` do formulário.
+3. Publique as duas pastas na Vercel.
 
 ### 5. Primeiro acesso
 
-1. Abra **crm.audacegalvanica.com.br** e entre com o e-mail e a senha temporária.
-2. Troque a senha em **Trocar senha**, no canto inferior esquerdo.
-3. Ajuste seu nome em **Equipe > Editar** (ele aparece na mensagem de WhatsApp).
-4. Crie os acessos da equipe em **Equipe > Adicionar pessoa**. O sistema mostra uma senha temporária para você enviar.
+1. Abra **crm.audacegalvanica.com.br**, entre e troque a senha em **Ajustes > Minha conta**.
+2. Em **Ajustes > Equipe**, ajuste seu nome e crie os acessos da equipe.
+3. Em **Ajustes > Distribuição e avisos**, escolha manual ou rodízio, cole o link de avaliação do Google e clique em **Enviar e-mail de teste**.
+
+### WhatsApp oficial (opcional, tem custo na Meta)
+
+1. No Meta Business, crie o app do WhatsApp, registre o número e aprove um modelo de mensagem com uma variável no corpo (o primeiro nome).
+2. No Apps Script, em **Configurações do projeto > Propriedades do script**, adicione `WA_TOKEN` (token permanente) e `WA_PHONE_ID` (ID do número). O token fica só ali, nunca na planilha.
+3. Em **Ajustes > WhatsApp oficial**, preencha o nome do modelo e ative.
 
 ## Atualizar o script depois
 
-Quando o `Code.gs` mudar:
+1. Cole a nova versão do `Code.gs` no editor e rode **setup** de novo. Ele só acrescenta o que falta e não apaga dados.
+2. **Implantar > Gerenciar implantações**, lápis, **Versão: Nova versão**. O endereço /exec continua o mesmo.
 
-1. Cole a nova versão no editor.
-2. Rode **setup** de novo. Ele só acrescenta o que falta e não apaga dados.
-3. Vá em **Implantar > Gerenciar implantações**, clique no lápis e escolha **Versão: Nova versão**. Assim o endereço /exec continua o mesmo.
+## Senha esquecida
 
-## Senha esquecida ou administrador bloqueado
-
-- **Vendedor:** um administrador abre **Equipe > Editar** e marca "Gerar nova senha temporária".
-- **Administrador (dono da planilha):** no editor do Apps Script, escolha a função **redefinirMinhaSenha** e clique em **Executar**. A nova senha aparece no registro de execução.
+- **Vendedor:** um administrador abre **Ajustes > Equipe > Editar** e marca "Gerar nova senha temporária".
+- **Administrador dono da planilha:** no editor do Apps Script, rode a função **redefinirMinhaSenha**. A nova senha aparece no registro de execução.
 
 ## Segurança
 
-- As senhas ficam guardadas só como hash (SHA-256 com sal, 500 voltas). Ninguém consegue ler a senha na planilha.
-- A sessão dura 30 dias, é assinada com uma chave secreta guardada nas propriedades do script e cai na hora se a pessoa for desativada ou trocar a senha.
-- Depois de 5 senhas erradas, o login fica bloqueado por 10 minutos.
+- Senhas guardadas só como hash (SHA-256 com sal, 500 voltas).
+- Sessão de 30 dias, assinada com chave secreta nas propriedades do script. Cai na hora se a pessoa for desativada ou trocar a senha.
+- 5 senhas erradas bloqueiam o login por 10 minutos.
 - O formulário público tem campo isca contra robôs, limite de um envio por número a cada 60 s e limpeza de textos contra fórmulas na planilha.
-- O painel tem `noindex` (não aparece no Google) e política de conteúdo restrita (CSP).
-- Quem tem acesso de edição à **planilha** vê todos os dados. Compartilhe a planilha só com administradores.
+- Arquivos dos leads ficam no Drive da conta dona e são entregues pelo próprio CRM, só para quem está logado.
+- O painel tem `noindex` e política de conteúdo restrita (CSP).
+- Quem tem acesso de edição à planilha vê todos os dados: compartilhe a planilha só com administradores.
 
 ## Limites conhecidos
 
-- O Google Sheets aguenta bem dezenas de milhares de leads. Por volta de 20 mil linhas, o carregamento começa a ficar lento. Nesse ponto, vale arquivar os leads antigos numa aba separada.
-- As cotas gratuitas do Apps Script cobrem com folga uma equipe pequena: cerca de 20 mil chamadas por dia na conta comum e 100 mil no Google Workspace.
+- O Google Sheets aguenta bem dezenas de milhares de leads. Por volta de 20 mil linhas, vale arquivar os antigos numa aba separada.
+- Cotas do Google: na conta comum, cerca de 100 e-mails por dia e 20 mil chamadas da API por dia. No Google Workspace, 1.500 e-mails e 100 mil chamadas.
 
 ## Arquivos
 
@@ -106,7 +128,10 @@ Quando o `Code.gs` mudar:
 audace-crm/
   index.html, styles.css, app.js   painel
   config.js                        endereço da API (/exec)
+  sw.js, manifest.webmanifest      aplicativo instalável
   vercel.json                      cabeçalhos de segurança e noindex
-  apps-script/Code.gs              API da planilha
+  apps-script/Code.gs              API, automações e relatórios
   apps-script/appsscript.json      manifesto (fuso e permissões)
+  demo-build/                      demonstração pública e simulação do Google para testes
+audace-crm-demo/                   demonstração gerada (projeto separado na Vercel)
 ```
