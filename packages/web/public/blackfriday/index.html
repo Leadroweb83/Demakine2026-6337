@@ -10,23 +10,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-5DTSBPPQ');</script>
 <!-- End Google Tag Manager -->
 
-  <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1000291206483591');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1000291206483591&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Friday Demakine | Esteiras, roscas, elevadores e costura com condições especiais</title>
@@ -34,6 +17,14 @@ src="https://www.facebook.com/tr?id=1000291206483591&ev=PageView&noscript=1"
 <meta name="theme-color" content="#103D94">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
+<!-- Google Analytics 4 (gtag.js) · propriedade Demakine, fluxo web www.demakine.com.br -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4E4C8CCSVE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4E4C8CCSVE');
+</script>
 <style>
 body{margin:0;background:#FFFFFF}
 *{box-sizing:border-box}
@@ -153,7 +144,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px; color: #FFFFFF">Pedido enviado</h2>
             <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C9D5FF">Um especialista da Demakine responde em até 1 dia útil com a sua proposta de Black Friday.</p>
           </div>
-          <!-- DEV: ligar este formulário ao destino dos contatos (e-mail, CRM ou RD Station). -->
+          <!-- Envio: POST /api/leads (CRM do painel + aviso por e-mail). -->
           <form id="dk-form" action="#" method="post" style="display: flex; flex-direction: column; gap: 14px">
             <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px">
               <h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px; color: #FFFFFF">Peça sua proposta</h2>
@@ -170,11 +161,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <div style="display: flex; flex-direction: column; gap: 6px">
                 <label for="dk-empresa" style="font-size: 13px; font-weight: 500; color: #C9D5FF">Empresa</label>
-                <input id="dk-empresa" name="empresa" type="text" autocomplete="organization" style="height: 46px; border-radius: 10px; border: 1px solid rgba(201,213,255,0.22); background: rgba(255,255,255,0.06); color: #FFFFFF; padding: 0 14px; font: inherit; font-size: 15px; width: 100%">
+                <input id="dk-empresa" name="empresa" type="text" required="" autocomplete="organization" style="height: 46px; border-radius: 10px; border: 1px solid rgba(201,213,255,0.22); background: rgba(255,255,255,0.06); color: #FFFFFF; padding: 0 14px; font: inherit; font-size: 15px; width: 100%">
               </div>
               <div style="display: flex; flex-direction: column; gap: 6px">
                 <label for="dk-cidade" style="font-size: 13px; font-weight: 500; color: #C9D5FF">Cidade/UF</label>
-                <input id="dk-cidade" name="cidade" type="text" autocomplete="address-level2" style="height: 46px; border-radius: 10px; border: 1px solid rgba(201,213,255,0.22); background: rgba(255,255,255,0.06); color: #FFFFFF; padding: 0 14px; font: inherit; font-size: 15px; width: 100%">
+                <input id="dk-cidade" name="cidade" type="text" required="" autocomplete="address-level2" placeholder="Limeira/SP" style="height: 46px; border-radius: 10px; border: 1px solid rgba(201,213,255,0.22); background: rgba(255,255,255,0.06); color: #FFFFFF; padding: 0 14px; font: inherit; font-size: 15px; width: 100%">
               </div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px">
@@ -183,7 +174,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px">
               <label for="dk-equip" style="font-size: 13px; font-weight: 500; color: #C9D5FF">Equipamento de interesse</label>
-              <select id="dk-equip" name="equipamento" style="height: 46px; border-radius: 10px; border: 1px solid rgba(201,213,255,0.22); background: #0B1A44; color: #FFFFFF; padding: 0 12px; font: inherit; font-size: 15px">
+              <select id="dk-equip" name="equipamento" required="" style="height: 46px; border-radius: 10px; border: 1px solid rgba(201,213,255,0.22); background: #0B1A44; color: #FFFFFF; padding: 0 12px; font: inherit; font-size: 15px">
                 <option>Esteira transportadora</option>
                 <option>Rosca transportadora</option>
                 <option>Elevador de canecas</option>
@@ -194,6 +185,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <option>Projeto especial</option>
               </select>
             </div>
+            <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden">
+              <label for="dk-hp">Não preencha este campo</label>
+              <input id="dk-hp" name="hp" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <p id="dk-erro" role="alert" hidden style="margin: 0; font-size: 14px; color: #FF9A9D"></p>
             <button type="submit" class="dk-green" style="margin-top: 6px; height: 52px; border: 0; border-radius: 999px; background: #17864F; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Quero minha proposta</button>
             <p style="margin: 0; font-size: 12px; text-align: center; color: #8A9BC9">Seus dados não são compartilhados.</p>
           </form>
@@ -461,15 +457,83 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     tick(); setInterval(tick, 1000);
   })();
 
-  // Formulário: hoje só mostra a confirmação na tela.
-  // DEV: trocar pelo envio real (fetch para a API, RD Station etc.) antes de publicar.
+  // Formulário: envia para /api/leads (CRM do painel + aviso por e-mail) e dispara o evento Lead.
   (function () {
     var form = document.getElementById('dk-form');
     var ok = document.getElementById('dk-sucesso');
+    var erro = document.getElementById('dk-erro');
+    var btn = form.querySelector('button[type="submit"]');
+    var aberta = Date.now();
+    function val(id) { return (document.getElementById(id).value || '').trim(); }
+    function novoId() {
+      var a = new Uint8Array(12);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      return 'bf-' + Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }
+    function mostrarErro(t) { erro.textContent = t; erro.hidden = false; }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      form.style.display = 'none';
-      ok.hidden = false; ok.style.display = 'flex';
+      erro.hidden = true;
+      var q = new URLSearchParams(location.search);
+      var eventId = novoId();
+      var equip = val('dk-equip');
+      var corpo = {
+        name: val('dk-nome'),
+        phone: val('dk-tel'),
+        email: val('dk-email'),
+        company: val('dk-empresa'),
+        city: val('dk-cidade'),
+        product: equip,
+        message: 'Proposta de Black Friday: ' + equip,
+        source: 'black-friday',
+        event_id: eventId,
+        hp: val('dk-hp'),
+        elapsed: Date.now() - aberta,
+        traffic: {
+          source: q.get('utm_source') || (document.referrer ? 'referral' : 'direct'),
+          landing: location.pathname,
+          campaign: q.get('utm_campaign') || null,
+          clickIds: { gclid: q.get('gclid'), gbraid: q.get('gbraid'), wbraid: q.get('wbraid'), fbclid: q.get('fbclid') }
+        }
+      };
+      btn.disabled = true;
+      var rotulo = btn.textContent;
+      btn.textContent = 'Enviando...';
+      fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) {
+            mostrarErro((res.d && res.d.error) || 'Não foi possível enviar agora. Tente de novo ou chame no WhatsApp.');
+            btn.disabled = false; btn.textContent = rotulo;
+            return;
+          }
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'lead', event_id: eventId, lead_source: 'black-friday', lead_product: equip });
+          if (window.fbq) window.fbq('track', 'Lead', { content_name: equip }, { eventID: eventId });
+          if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_id: 'dk-form', item_name: equip, transaction_id: eventId });
+          form.style.display = 'none';
+          ok.hidden = false; ok.style.display = 'flex';
+        })
+        .catch(function () {
+          mostrarErro('Sem conexão. Tente de novo ou chame no WhatsApp.');
+          btn.disabled = false; btn.textContent = rotulo;
+        });
+    });
+  })();
+  // GA4: whatsapp_click (links wa.me) e phone_click (links tel:)
+  (function () {
+    function track(name, params) { if (typeof gtag === 'function') gtag('event', name, params || {}); }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href');
+      if (href.indexOf('wa.me') !== -1) {
+        var card = a.closest('article');
+        var h3 = card && card.querySelector('h3');
+        track('whatsapp_click', { item_name: h3 ? h3.textContent.trim() : 'Chamada final', link_url: href.split('?')[0] });
+      } else if (href.indexOf('tel:') === 0) {
+        track('phone_click', { link_url: href });
+      }
     });
   })();
 </script>
