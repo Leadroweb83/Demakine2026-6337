@@ -41,6 +41,8 @@ originais do pacote (`originais/`) e o logo oficial transparente (`logo/`). Nada
   e link para responder pelo WhatsApp; a mensagem do WhatsApp termina com "Enviado pela landing page".
   E-mail de destino (`data-email` no `<form>`): daniel@audacegalvanica.com.br. No primeiro envio o FormSubmit manda um
   e-mail de ativação para esse endereço (clicar em "Activate Form" uma única vez). Campo `_honey` barra robôs.
+  CRM: com o endereço /exec do Apps Script em `data-crm` no `<form>`, cada envio também cria o lead no Audace CRM
+  (veja `../audace-crm/README.md`). Com `data-crm=""` o envio ao CRM fica desligado.
 - "Qual é a sua principal necessidade?" virou lista. As opções foram propostas pelo desenvolvimento
   e aprovadas pelo cliente.
 

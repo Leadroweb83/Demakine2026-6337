@@ -139,6 +139,36 @@
     } catch (err) { /* segue para o WhatsApp */ }
   }
 
+  /* Lead direto no Audace CRM (planilha do Google). Só envia se data-crm tiver o endereço do App da Web. */
+  function sendCrm() {
+    var url = (form.getAttribute('data-crm') || '').trim();
+    if (!url || !window.fetch) return;
+    var f = form.elements, q = new URLSearchParams(location.search);
+    var payload = {
+      acao: 'lead_site',
+      dados: {
+        nome: f.nome.value.trim(),
+        whatsapp: f.whatsapp.value.trim(),
+        empresa: f.empresa.value.trim(),
+        cidade: f.cidade.value.trim(),
+        momento: f.momento.value,
+        volume: f.volume.value,
+        necessidade: f.necessidade.value,
+        origem: origin(),
+        utm_source: q.get('utm_source') || (q.get('gclid') ? 'google' : (q.get('fbclid') ? 'meta' : '')),
+        utm_medium: q.get('utm_medium') || '',
+        utm_campaign: q.get('utm_campaign') || ''
+      }
+    };
+    try {
+      fetch(url, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (err) { /* segue para o WhatsApp */ }
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form.elements._honey && form.elements._honey.value) return; // robô
@@ -147,6 +177,7 @@
     });
     if (invalid.length) { invalid[0].focus(); return; }
     sendEmail();
+    sendCrm();
 
     var url = 'https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent(buildMessage());
     var win = window.open(url, '_blank');
