@@ -2024,7 +2024,30 @@
         "Altura máxima",
         "Capacidade"
       ],
-      "images": [],
+      "images": [
+        "/img/produtos/esteira-de-roletes-livres/1.webp",
+        "/img/produtos/esteira-de-roletes-livres/2.webp",
+        "/img/produtos/esteira-de-roletes-livres/3.webp",
+        "/img/produtos/esteira-de-roletes-livres/4.webp",
+        "/img/produtos/esteira-de-roletes-livres/5.webp",
+        "/img/produtos/esteira-de-roletes-livres/6.webp",
+        "/img/produtos/esteira-de-roletes-livres/7.webp",
+        "/img/produtos/esteira-de-roletes-livres/8.webp",
+        "/img/produtos/esteira-de-roletes-livres/9.webp",
+        "/img/produtos/esteira-de-roletes-livres/10.webp"
+      ],
+      "imageAlts": {
+        "/img/produtos/esteira-de-roletes-livres/1.webp": "Esteira de roletes livres Demakine azul, vista de lado, com pés reguláveis no piso da fábrica",
+        "/img/produtos/esteira-de-roletes-livres/2.webp": "Esteira de roletes livres Demakine longa, com laterais vermelhas e estrutura azul, vista pela direita",
+        "/img/produtos/esteira-de-roletes-livres/3.webp": "Detalhe das laterais vermelhas e dos parafusos na estrutura da esteira de roletes Demakine",
+        "/img/produtos/esteira-de-roletes-livres/4.webp": "Esteira de roletes livres Demakine com guias laterais vermelhas em trecho longo, vista pela esquerda",
+        "/img/produtos/esteira-de-roletes-livres/5.webp": "Esteira de roletes livres Demakine azul de frente, com roletes galvanizados e sapatas de apoio",
+        "/img/produtos/esteira-de-roletes-livres/6.webp": "Apoio com mãos-francesas e sapatas da esteira de roletes Demakine de laterais vermelhas",
+        "/img/produtos/esteira-de-roletes-livres/7.webp": "Vista de cima da esteira de roletes livres Demakine em trecho longo, com laterais vermelhas",
+        "/img/produtos/esteira-de-roletes-livres/8.webp": "Roletes galvanizados presos por parafusos na lateral azul da esteira Demakine, em detalhe",
+        "/img/produtos/esteira-de-roletes-livres/9.webp": "Roletes galvanizados e guia lateral vermelha da esteira de roletes Demakine vistos de perto",
+        "/img/produtos/esteira-de-roletes-livres/10.webp": "Esteira de roletes livres Demakine azul vista pela entrada, ao longo da fileira de roletes"
+      },
       "seoTitle": "Esteira de Roletes Livres | Demakine",
       "seoDesc": "Esteira de roletes livres para picking e separação de caixas e pacotes. Modelos ERL de 5 a 12 m, capacidade de 70 kg/m. Fabricada em Limeira/SP."
     }

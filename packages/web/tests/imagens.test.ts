@@ -13,8 +13,8 @@ const entry = (path: string) => sitemap.split("<url>").find((b) => b.includes(`<
 const imgsIn = (xml: string) => [...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]!.replace("https://www.demakine.com.br", ""));
 
 describe("descrição (alt) das fotos de produto", () => {
-  test("os 16 produtos com galeria têm uma descrição por foto", () => {
-    expect(withPhotos.length).toBe(16);
+  test("os 17 produtos com galeria têm uma descrição por foto", () => {
+    expect(withPhotos.length).toBe(17);
     for (const p of withPhotos) {
       expect(Object.keys(p.imageAlts ?? {}).sort(), p.slug).toEqual([...p.images].sort());
     }

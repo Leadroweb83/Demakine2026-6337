@@ -27,6 +27,7 @@ import { videosFor } from "@/lib/product-videos";
 import { ProductProcess } from "@/components/product-process";
 import { processFor } from "@/lib/product-process";
 import { maintenanceFor } from "@/lib/product-maintenance";
+import { unpoweredContent } from "@/lib/product-unpowered";
 import { ProductChecklist } from "@/components/product-checklist";
 import { ProductTools } from "@/components/product-tools";
 import { FaqAccordion } from "@/components/faq";
@@ -103,13 +104,15 @@ export default function Produto() {
   ];
   const waMessage = pt ? `Olá! Quero um orçamento ${art.da} ${product.name}.` : tr("Olá! Quero um orçamento deste equipamento: {produto}.", { produto });
   const isBelt = product.category === "esteiras-transportadoras";
-  const spin = images.length >= 4;
-  const extras = productExtras(product.category);
+  // equipamento sem motor (roletes livres) troca os textos de esteira motorizada pelos dele
+  const own = unpoweredContent(product.slug);
+  const spin = images.length >= 4 && !own; // nos roletes as fotos são de modelos diferentes, não um giro do mesmo
+  const extras = own?.extras ?? productExtras(product.category);
   const fit = materialFit(product.slug);
   const pageFaq = [...extras.faq, ...faqGroups[0].items.slice(0, 1), ...faqGroups[2].items.slice(0, 1)];
   const videos = videosFor(product.slug);
   const process = processFor(product.slug);
-  const maintenance = maintenanceFor(product.slug);
+  const maintenance = own?.maintenance ?? maintenanceFor(product.slug);
   const showChecklist = !NO_CHECKLIST.includes(product.slug);
 
   // seções abaixo do topo: a ordem e o que aparece vêm do painel (Ordem das seções)
@@ -156,7 +159,7 @@ export default function Produto() {
         <CineSection>
           <div className="max-w-2xl">
             <CineTag>Anatomia do equipamento</CineTag>
-            <CineTitle className="mt-5" small lines={["O que faz essa", "máquina durar", "turno cheio"]} />
+            <CineTitle className="mt-5" small lines={own?.anatomyTitle ?? ["O que faz essa", "máquina durar", "turno cheio"]} />
             <CineRule className="mt-5" />
             <p className="mt-5 text-[16.5px] leading-relaxed text-white/70">
               Toque nos pontos da foto para ver o que está por trás de cada detalhe do projeto.
@@ -164,7 +167,7 @@ export default function Produto() {
           </div>
 
           <div className="mt-10">
-            <Hotspots image={images[0]} alt={product.name} />
+            <Hotspots image={images[0]} alt={product.name} points={own?.hotspots} />
           </div>
 
           <CineBullets
@@ -182,8 +185,12 @@ export default function Produto() {
             <p className="eyebrow text-dm-blue">Especificações</p>
             <h2 className="h2 mt-3">Compare os {product.models.length} modelos</h2>
             <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-dm-gray">
-              Valores de referência de fábrica. Comprimento, largura de correia e motorização podem
-              ser ajustados conforme o projeto.
+              {own ? own.specNote : (
+                <>
+                  Valores de referência de fábrica. Comprimento, largura de correia e motorização podem
+                  ser ajustados conforme o projeto.
+                </>
+              )}
             </p>
           </Reveal>
 
@@ -496,15 +503,17 @@ export default function Produto() {
           )}
 
           <Reveal i={3} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <BtnGhost
-              href={maintenance?.checklistPdf ?? "/downloads/checklist-manutencao-demakine.pdf"}
-              external
-              className="gap-2"
-            >
-              <Printer className="h-4 w-4" />
-              Baixar checklist em PDF para pendurar na fábrica
-            </BtnGhost>
-            {maintenance && (
+            {(!own || maintenance?.checklistPdf) && (
+              <BtnGhost
+                href={maintenance?.checklistPdf ?? "/downloads/checklist-manutencao-demakine.pdf"}
+                external
+                className="gap-2"
+              >
+                <Printer className="h-4 w-4" />
+                Baixar checklist em PDF para pendurar na fábrica
+              </BtnGhost>
+            )}
+            {maintenance?.source && (
               <span className="text-[13px] text-dm-gray">Fonte: {maintenance.source}</span>
             )}
           </Reveal>
@@ -512,6 +521,7 @@ export default function Produto() {
       ),
     },
     ferramentas: {
+      show: !own, // configurador, dimensionador e retorno são calculados para esteira com correia e motor
       render: (tone) => <ProductTools slug={product.slug} category={product.category} tone={tone} />,
     },
     faq: {
@@ -548,9 +558,13 @@ export default function Produto() {
               <p className="eyebrow text-dm-blue">Orçamento</p>
               <h2 className="h2 mt-3">Peça uma proposta {art.para} {product.name}</h2>
               <p className="mt-4 text-[16.5px] leading-relaxed text-dm-gray">
-                Para acelerar, informe: material transportado, comprimento necessário, altura de
-                descarga e capacidade desejada. Se tiver fotos do local, melhor ainda: mande no
-                WhatsApp.
+                {own ? own.quoteText : (
+                  <>
+                    Para acelerar, informe: material transportado, comprimento necessário, altura de
+                    descarga e capacidade desejada. Se tiver fotos do local, melhor ainda: mande no
+                    WhatsApp.
+                  </>
+                )}
               </p>
               {pt && PRICE_PAGE[product.category] && (
                 <p className="mt-3 text-[15px] text-dm-gray">

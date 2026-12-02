@@ -8,6 +8,9 @@ import { editedDoc } from "./runtime-content";
 export type ProductVideo = { id: string; title: string };
 
 export const productVideos: Record<string, ProductVideo[]> = {
+  "esteira-de-roletes-livres": [
+    { id: "TBDEx7Ojhnw", title: "Esteiras transportadoras de roletes livres" },
+  ],
   "esteira-transportadora-horizontal": [
     { id: "hD4snO8Fcf8", title: "Esteiras transportadoras horizontais" },
     { id: "Vey2n-rdQg8", title: "Esteira horizontal com mesas laterais para apoio à montagem" },

@@ -26,6 +26,7 @@ import {
   CineTitle,
 } from "@/components/cine";
 import { HomeHero } from "@/components/hero";
+import { BlackFridayBanner } from "@/components/black-friday-banner";
 import { ScrollText } from "@/components/scroll-text";
 import { AgroBand } from "@/components/agro-band";
 import { VideoSection } from "@/components/video-section";
@@ -484,6 +485,8 @@ export default function Home() {
       />
 
       <HomeHero />
+
+      <BlackFridayBanner />
 
       <PageSections page="home" blocks={blocks} />
     </>
