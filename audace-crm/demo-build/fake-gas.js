@@ -82,7 +82,7 @@
         getUuid: uuid,
         DigestAlgorithm: { SHA_256: 'SHA_256' }, Charset: { UTF_8: 'UTF_8' },
         computeDigest: function (alg, v) { return hash(Array.isArray(v) ? v : enc(v)); },
-        computeHmacSha256Signature: function (v, k) { return hmac(enc(v), enc(k)); },
+        computeHmacSha256Signature: function (v, k) { return hmac(Array.isArray(v) ? v : enc(v), Array.isArray(k) ? k : enc(k)); },
         base64Encode: function (b) { return b64enc(Array.isArray(b) ? b : enc(b)); },
         base64Decode: function (s) { return b64dec(s); },
         base64EncodeWebSafe: function (v) { return b64enc(Array.isArray(v) ? v : enc(v)).replace(/\+/g, '-').replace(/\//g, '_'); },
@@ -131,7 +131,7 @@
 
     var nomes = Object.keys(env);
     var gas = new Function(nomes.join(','), opts.codigo + '\n;return {' +
-      'doPost: doPost, setup: setup, criarAdmin: criarAdmin, resumoDiario: resumoDiario, verificarEsquecidos: verificarEsquecidos,' +
+      'doPost: doPost, doGet: doGet, setup: setup, criarAdmin: criarAdmin, resumoDiario: resumoDiario, verificarEsquecidos: verificarEsquecidos,' +
       'relatorioMensal: relatorioMensal, instalarAutomacoes: instalarAutomacoes };')
       .apply(null, nomes.map(function (k) { return env[k]; }));
 

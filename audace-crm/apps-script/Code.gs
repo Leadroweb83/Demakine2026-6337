@@ -22,7 +22,7 @@ var TZ = 'America/Sao_Paulo';
 
 var ETAPAS = ['Novo', 'Em contato', 'Orçamento enviado', 'Negociação', 'Fechado', 'Perdido'];
 var ETAPAS_FINAIS = ['Fechado', 'Perdido'];
-var CANAIS = ['Landing page', 'WhatsApp', 'Instagram', 'Indicação', 'Telefone', 'Google', 'Feira / evento', 'Importação', 'Outro'];
+var CANAIS = ['Landing page', 'WhatsApp', 'Anúncio Meta', 'Instagram', 'Indicação', 'Telefone', 'Google', 'Feira / evento', 'Importação', 'Outro'];
 var TIPOS_NOTA = ['Nota', 'Ligação', 'WhatsApp', 'E-mail', 'Reunião', 'Visita'];
 var TIPOS_CONTATO = ['Ligação', 'WhatsApp', 'E-mail', 'Reunião', 'Visita'];
 var BANHOS = ['Ouro', 'Ouro rosé', 'Prata', 'Ródio branco', 'Ródio negro', 'Níquel', 'Verniz', 'Outro'];
@@ -77,7 +77,14 @@ var ANEXO_MAX_MB = 10;
 
 /* ==================== Entrada HTTP ==================== */
 
-function doGet() {
+function doGet(e) {
+  var q = (e && e.parameter) || {};
+  // Verificação do webhook do WhatsApp (Meta chama com hub.mode=subscribe)
+  if (q['hub.mode'] === 'subscribe') {
+    var tk = PropertiesService.getScriptProperties().getProperty('WA_VERIFY_TOKEN');
+    var ok = tk && String(q['hub.verify_token'] || '') === tk;
+    return ContentService.createTextOutput(ok ? String(q['hub.challenge'] || '') : 'token invalido');
+  }
   return json_({ ok: true, app: 'Audace CRM', versao: VERSAO });
 }
 
@@ -101,6 +108,7 @@ function rotear_(b) {
   var acao = String(b.acao || '');
   if (acao === 'lead_site') return leadSite_(b);
   if (acao === 'login') return login_(b);
+  if (acao === 'whatsapp_webhook') return whatsappWebhook_(b);
 
   var user = autenticar_(b.token);
   switch (acao) {
@@ -897,13 +905,15 @@ function avisarNovoLead_(lead) {
   if (!sim_(cfg.aviso_email)) return;
   var para = lead.responsavel ? [lead.responsavel] : admins_().map(function (u) { return u.email; });
   var texto = textoModelo_('primeiro_contato', lead, nomeDe_(lead.responsavel) || 'Audace Galvânica');
-  var corpo = '<p style="margin:0 0 12px">Chegou um lead pela landing page' + (lead.responsavel ? ' para <b>' + esc_(nomeDe_(lead.responsavel)) + '</b>' : ' e ele ainda está <b>sem responsável</b>') + '. Responder rápido aumenta muito a chance de venda.</p>' +
+  var via = lead.canal === 'Landing page' && !/WhatsApp/.test(lead.origem) ? 'pelo formulário do site' : lead.canal === 'Anúncio Meta' ? 'por um anúncio de WhatsApp' : 'pelo WhatsApp';
+  var corpo = '<p style="margin:0 0 12px">Chegou um lead ' + via + (lead.responsavel ? ' para <b>' + esc_(nomeDe_(lead.responsavel)) + '</b>' : ' e ele ainda está <b>sem responsável</b>') + '. Responder rápido aumenta muito a chance de venda.</p>' +
     '<table style="font-size:14px;margin:0 0 16px">' +
     [['Nome', lead.nome], ['WhatsApp', lead.whatsapp], ['Marca', lead.empresa], ['Cidade', lead.cidade], ['Momento', lead.momento], ['Volume', lead.volume], ['Necessidade', lead.necessidade], ['Campanha', lead.utm_campaign]]
       .filter(function (x) { return x[1]; })
       .map(function (x) { return '<tr><td style="color:#6B6F76;padding:3px 16px 3px 0">' + x[0] + '</td><td><b>' + esc_(valorTexto_(x[1])) + '</b></td></tr>'; }).join('') +
     '</table>' + botao_(linkZap_(lead.whatsapp, texto), 'Responder no WhatsApp', '#1F9D55') + botao_(linkLead_(lead.id), 'Abrir no CRM');
-  enviarEmail_(para.join(','), 'Novo lead: ' + valorTexto_(lead.nome) + (lead.empresa ? ' (' + valorTexto_(lead.empresa) + ')' : ''), emailHtml_('Novo lead pelo site', corpo));
+  if (lead.mensagem_inicial) corpo = corpo.replace('</table>', '<tr><td style="color:#6B6F76;padding:3px 16px 3px 0">Mensagem</td><td><b>' + esc_(lead.mensagem_inicial) + '</b></td></tr></table>');
+  enviarEmail_(para.join(','), 'Novo lead: ' + valorTexto_(lead.nome) + (lead.empresa ? ' (' + valorTexto_(lead.empresa) + ')' : ''), emailHtml_('Novo lead ' + via, corpo));
 }
 
 /* 2. Resumo do dia (gatilho diário às 8h) */
@@ -1062,6 +1072,7 @@ function statusAutomacoes_() {
       relatorioMensal: ativos.indexOf('relatorioMensal') >= 0
     },
     whatsapp_api: credenciaisWhatsapp_() ? true : false,
+    whatsapp_entrada: entradaWhatsapp_(),
     emails_restantes: MailApp.getRemainingDailyQuota()
   };
 }
@@ -1101,6 +1112,116 @@ function whatsappBoasVindas_(lead) {
   var ok = resp.getResponseCode() < 300;
   registrar_(lead.id, 'Automação', 'WhatsApp', ok ? 'Boas-vindas automáticas enviadas pela API oficial do WhatsApp.' :
     'Falha ao enviar boas-vindas pela API oficial (' + resp.getResponseCode() + '). Responda manualmente.');
+}
+
+/* ==================== Leads vindos do WhatsApp (webhook da API oficial) ====================
+   A Meta avisa cada mensagem recebida. O aviso passa pelo endereço /api/whatsapp do painel
+   (Vercel), que repassa o corpo original e a assinatura para cá. A assinatura é conferida com
+   o segredo do app (propriedade WA_APP_SECRET), então ninguém consegue criar leads falsos. */
+
+function entradaWhatsapp_() {
+  var p = PropertiesService.getScriptProperties();
+  return { segredo: !!p.getProperty('WA_APP_SECRET'), token: p.getProperty('WA_VERIFY_TOKEN') || '', ultimo: p.getProperty('WA_ULTIMO_EVENTO') || '' };
+}
+
+function hex_(bytes) {
+  return bytes.map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+
+function textoMensagem_(m) {
+  var t = m.type;
+  if (t === 'text') return (m.text && m.text.body) || '';
+  if (t === 'button') return (m.button && m.button.text) || '[botão]';
+  if (t === 'interactive') {
+    var i = m.interactive || {};
+    return (i.button_reply && i.button_reply.title) || (i.list_reply && i.list_reply.title) || '[resposta]';
+  }
+  var nomes = { image: 'foto', audio: 'áudio', video: 'vídeo', document: 'documento', sticker: 'figurinha', location: 'localização', contacts: 'contato' };
+  var legenda = m[t] && (m[t].caption || m[t].filename);
+  return '[' + (nomes[t] || t || 'mensagem') + ']' + (legenda ? ' ' + legenda : '');
+}
+
+function whatsappWebhook_(b) {
+  var props = PropertiesService.getScriptProperties();
+  var segredo = props.getProperty('WA_APP_SECRET');
+  if (!segredo) throw erro_('Recebimento do WhatsApp não configurado.');
+  var corpo = String(b.corpo || '');
+  var esperado = 'sha256=' + hex_(Utilities.computeHmacSha256Signature(Utilities.newBlob(corpo).getBytes(), Utilities.newBlob(segredo).getBytes()));
+  if (String(b.assinatura || '') !== esperado) throw erro_('Assinatura inválida.');
+  var dados;
+  try { dados = JSON.parse(corpo); } catch (err) { throw erro_('Corpo inválido.'); }
+  props.setProperty('WA_ULTIMO_EVENTO', new Date().toISOString());
+
+  var msgs = [];
+  (dados.entry || []).forEach(function (e) {
+    (e.changes || []).forEach(function (ch) {
+      if (ch.field !== 'messages') return;                  // ignora status de entrega e ecos
+      var v = ch.value || {}, nomes = {};
+      (v.contacts || []).forEach(function (c) { nomes[c.wa_id] = c.profile && c.profile.name; });
+      (v.messages || []).forEach(function (m) { msgs.push({ m: m, nome: nomes[m.from] || '' }); });
+    });
+  });
+  if (!msgs.length) return { ok: true, processadas: 0, novos: 0 };
+
+  var cache = CacheService.getScriptCache();
+  var novos = [];
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var t = tabela_('Leads');
+    var cfg = config_();
+    msgs.forEach(function (x) {
+      var m = x.m;
+      if (!m.id || !m.from || cache.get('wam_' + m.id)) return;   // a Meta pode reenviar o mesmo aviso
+      cache.put('wam_' + m.id, '1', 21600);
+      var zap = formatarFone_(m.from), dig = soDigitos_(zap).slice(-11);
+      var texto = limpar_(textoMensagem_(m), 1000).replace(/^'/, '');
+      var aberto = null, cliente = null;
+      t.linhas.forEach(function (r) {
+        if (soDigitos_(r.obj.whatsapp).slice(-11) !== dig) return;
+        if (ETAPAS_FINAIS.indexOf(r.obj.etapa) < 0) aberto = r;
+        else if (r.obj.etapa === 'Fechado') cliente = r;
+      });
+      var alvo = aberto || cliente;
+      if (alvo) {
+        alvo.obj.atualizado_em = new Date();
+        t.gravar(alvo.linha, alvo.obj);
+        registrar_(alvo.obj.id, limpar_(x.nome, 60) || 'Cliente', 'WhatsApp', 'Mensagem recebida: ' + texto);
+        return;
+      }
+      var ref = m.referral || null;
+      var lead = vazio_('Leads');
+      lead.id = novoId_();
+      lead.criado_em = new Date(); lead.atualizado_em = new Date();
+      lead.nome = limpar_(x.nome, 120) || 'Contato ' + zap;
+      lead.whatsapp = zap;
+      lead.etapa = 'Novo';
+      if (ref) {
+        lead.canal = 'Anúncio Meta';
+        lead.utm_source = 'meta_ads';
+        lead.utm_medium = 'click_to_whatsapp';
+        lead.utm_campaign = limpar_(ref.headline || ref.source_id || '', 120);
+        lead.origem = limpar_('Anúncio de clique para WhatsApp' + (ref.source_type ? ' (' + ref.source_type + ')' : '') + (ref.source_url ? ' | ' + ref.source_url : ''), 400);
+      } else if (/site da audace|landing page audace/i.test(texto)) {
+        lead.canal = 'Landing page';
+        lead.origem = 'WhatsApp pelo site';
+      } else {
+        lead.canal = 'WhatsApp';
+        lead.origem = 'Mensagem direta no WhatsApp';
+      }
+      if (cfg.distribuicao === 'rodizio') lead.responsavel = proximoDoRodizio_() || '';
+      t.inserir(lead);
+      t.linhas.push({ linha: t.aba.getLastRow(), obj: lead });
+      registrar_(lead.id, lead.nome, 'Entrada', 'Lead criado por mensagem no WhatsApp (' + lead.canal + '): ' + texto +
+        (lead.responsavel ? ' Responsável pelo rodízio: ' + nomeDe_(lead.responsavel) + '.' : ''));
+      lead.mensagem_inicial = texto;
+      novos.push(lead);
+    });
+  } finally {
+    lock.releaseLock();
+  }
+  novos.forEach(function (l) { try { avisarNovoLead_(l); } catch (err) { console.error('aviso e-mail: ' + err); } });
+  return { ok: true, processadas: msgs.length, novos: novos.length };
 }
 
 /* ==================== Modelos: texto com variáveis ==================== */
@@ -1353,6 +1474,8 @@ function setup() {
   var leads = ss.getSheetByName('Leads');
   [1, COLS.Leads.indexOf('whatsapp') + 1].forEach(function (c) { leads.getRange(2, c, leads.getMaxRows() - 1, 1).setNumberFormat('@'); });
   segredo_();
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('WA_VERIFY_TOKEN')) props.setProperty('WA_VERIFY_TOKEN', 'audace-' + Utilities.getUuid().replace(/-/g, '').slice(0, 20));
 
   // Configurações e modelos de mensagem padrão
   var cfgT = tabela_('Config');

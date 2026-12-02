@@ -351,7 +351,7 @@ img { max-width: 100%; display: block; }
 .olist__pct { font-size: 12px; color: var(--text-3); width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
 .ch-landing { background: #193D89; } .ch-whatsapp { background: #1F9D55; } .ch-instagram { background: #C13584; }
 .ch-indicacao { background: #B07A12; } .ch-telefone { background: #24324D; } .ch-google { background: #4285F4; }
-.ch-feira { background: #7A55B8; } .ch-importacao { background: #5D6470; } .ch-outro { background: #8A8D93; }
+.ch-feira { background: #7A55B8; } .ch-meta { background: #0866FF; } .ch-importacao { background: #5D6470; } .ch-outro { background: #8A8D93; }
 
 /* Gráfico de linhas */
 .chart { position: relative; padding: 0 16px 14px; }

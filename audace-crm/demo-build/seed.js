@@ -12,6 +12,7 @@
   // pedidos [há dias, banho, camada, kg, valor]
   var LEADS = [
     ['Mariana Lopes', '11991112222', 'Joias Mari', 'São Paulo - SP', 'De 5 kg a 20 kg', 0, 4, 'Landing page', 'consultoria-dez', 'Negociação', D, 18500, 'Fechar condições do banho de ouro 1 mícron', 0, '', 12, 'Atacado, Amostra enviada', 'Testou 1 kg de amostra e aprovou o acabamento. Quer prazo de 7 dias.', 0.4, []],
+    ['Lívia Campos', '11993332211', 'Lívia Bijoux', 'Osasco - SP', 'De 1 kg a 5 kg', 0, 0, 'Anúncio Meta', 'Banho de ouro com garantia', 'Novo', '', 0, '', null, '', 0.05, '', '', null, []],
     ['Patrícia Reis', '19992223333', 'Reis Acessórios', 'Limeira - SP', 'Até 500 g', 1, 0, 'Landing page', 'consultoria-dez', 'Novo', '', 0, '', null, '', 0.1, '', '', null, []],
     ['Fernanda Alves', '41993334444', 'Alves Semijoias', 'Curitiba - PR', 'De 1 kg a 5 kg', 0, 1, 'Landing page', 'consultoria-dez', 'Novo', '', 0, '', null, '', 0.8, '', '', null, []],
     ['Juliana Costa', '31994445555', 'Brilha Mais', 'Belo Horizonte - MG', 'Acima de 20 kg', 2, 3, 'Instagram', '', 'Orçamento enviado', C, 42000, 'Ligar para saber se recebeu o orçamento', -1, '', 9, 'Atacado, Urgente', 'Enviado orçamento de ródio negro e ouro 18k para a coleção de verão.', 2.5, []],
@@ -80,7 +81,11 @@
       row[col(L, 'responsavel')] = s[10];
       row[col(L, 'canal')] = s[7];
       row[col(L, 'primeiro_contato_em')] = s[18] === null ? '' : new Date(criado.getTime() + s[18] * 36e5);
-      if (s[7] === 'Landing page' || s[8]) {
+      if (s[7] === 'Anúncio Meta') {
+        row[col(L, 'origem')] = 'Anúncio de clique para WhatsApp (ad) | https://fb.me/audace-banho';
+        row[col(L, 'utm_campaign')] = s[8]; row[col(L, 'utm_source')] = 'meta_ads'; row[col(L, 'utm_medium')] = 'click_to_whatsapp';
+        c({ acao: 'nota', token: tk, lead_id: id, tipo: 'Nota', texto: 'Mensagem recebida: Vi o anúncio, quero saber o preço do banho de ouro.' });
+      } else if (s[7] === 'Landing page' || s[8]) {
         row[col(L, 'origem')] = 'Landing page Audace Galvânica (audacegalvanica.com.br)' + (s[8] ? ' | utm_campaign=' + s[8] : '');
         row[col(L, 'utm_campaign')] = s[8];
         row[col(L, 'utm_source')] = s[8] ? (s[7] === 'Google' ? 'google' : 'instagram') : '';

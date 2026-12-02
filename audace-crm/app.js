@@ -296,7 +296,7 @@
     planilha: svg('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>')
   };
   var CANAL_ICON = {
-    'Landing page': ['ch-landing', I.globo], 'WhatsApp': ['ch-whatsapp', I.zap], 'Instagram': ['ch-instagram', I.camera],
+    'Landing page': ['ch-landing', I.globo], 'WhatsApp': ['ch-whatsapp', I.zap], 'Anúncio Meta': ['ch-meta', I.alvo], 'Instagram': ['ch-instagram', I.camera],
     'Indicação': ['ch-indicacao', I.maos], 'Telefone': ['ch-telefone', I.fone], 'Google': ['ch-google', I.google],
     'Feira / evento': ['ch-feira', I.bandeira], 'Importação': ['ch-importacao', I.subir], 'Outro': ['ch-outro', I.ponto]
   };
@@ -1103,7 +1103,19 @@
 
   function ajWhatsapp() {
     var c = S.config;
-    return '<div class="card"><div class="card__head"><h2>WhatsApp oficial (API da Meta)</h2></div><div class="card__body form-stack">' +
+    var webhook = location.origin.replace(/^https?:\/\/[^/]*vercel\.app$/, 'https://crm.audacegalvanica.com.br') + '/api/whatsapp';
+    return '<div class="card"><div class="card__head"><h2>Leads automáticos pelo WhatsApp</h2></div><div class="card__body form-stack">' +
+      '<p class="help">Cada mensagem que chega no WhatsApp da Audace vira lead no CRM, sozinha. Quem já é lead ou cliente ganha a mensagem no histórico, sem duplicar. ' +
+      'O CRM separa quem veio de <b>anúncio de clique para WhatsApp</b> (com o nome da campanha), quem veio pelos <b>botões do site</b> e quem mandou mensagem direta.</p>' +
+      '<div data-wa-entrada><button class="btn" data-act="wa-entrada">Ver dados de conexão</button></div>' +
+      '<div class="help"><b>Como ligar (uma vez):</b><ol>' +
+      '<li>No Meta for Developers, no app do WhatsApp, abra <b>WhatsApp &gt; Configuração &gt; Webhook</b>.</li>' +
+      '<li>Em "URL de retorno", cole <span class="code">' + esc(webhook) + '</span> e, em "Token de verificação", o token mostrado acima. Clique em verificar e salvar.</li>' +
+      '<li>Assine o campo <span class="code">messages</span>.</li>' +
+      '<li>No Apps Script, em <b>Configurações do projeto &gt; Propriedades do script</b>, adicione <span class="code">WA_APP_SECRET</span> com a "Chave secreta do app" (Configurações do app &gt; Básico). Ela garante que só a Meta consegue criar leads.</li></ol></div>' +
+      '<p class="help">Receber mensagens não tem custo na Meta. O número precisa estar conectado à API oficial; a Meta permite manter o mesmo número também no app WhatsApp Business (coexistência), conforme a disponibilidade da conta.</p>' +
+      '</div></div>' +
+      '<div class="card"><div class="card__head"><h2>Boas-vindas automáticas (API da Meta)</h2></div><div class="card__body form-stack">' +
       '<div class="status ' + (S.waApi ? 'is-on' : 'is-off') + '"><i></i>' + (S.waApi ? 'Credenciais configuradas no Apps Script' : 'Credenciais ainda não configuradas') + '</div>' +
       '<p class="help">Com a API oficial, o lead que preenche o site recebe as boas-vindas no WhatsApp na hora, sem ninguém clicar. A Meta cobra por conversa iniciada pela empresa e exige um número e um modelo de mensagem aprovados.</p>' +
       '<div class="help"><b>Como ligar:</b><ol>' +
@@ -1804,6 +1816,15 @@
           api('testar_email').then(function (r) { toast('E-mail de teste enviado para ' + r.enviado_para + '.'); }).catch(falha);
           return;
         case 'status-auto': statusAutomacoes(); return;
+        case 'wa-entrada':
+          api('status_automacoes').then(function (r) {
+            var w = r.whatsapp_entrada || {}, box = document.querySelector('[data-wa-entrada]');
+            if (!box) return;
+            box.innerHTML = '<div class="form-stack"><div class="status ' + (w.segredo ? 'is-on' : 'is-off') + '"><i></i>' + (w.segredo ? 'Chave secreta do app configurada' : 'Falta a chave WA_APP_SECRET no Apps Script') + '</div>' +
+              '<div class="status ' + (w.ultimo ? 'is-on' : 'is-off') + '"><i></i>' + (w.ultimo ? 'Última mensagem recebida em ' + esc(dataHora(w.ultimo)) : 'Nenhuma mensagem recebida ainda') + '</div>' +
+              '<label class="field"><span>Token de verificação</span><input class="input" readonly value="' + esc(w.token || 'Rode a função setup no Apps Script') + '" data-copiar></label></div>';
+          }).catch(falha);
+          return;
         case 'instalar-auto':
           api('instalar_automacoes').then(function () { toast('Automações instaladas.'); statusAutomacoes(); }).catch(falha);
           return;

@@ -5,7 +5,7 @@ CRM da Audace Galvânica para cuidar dos leads e da carteira de clientes: do pri
 - **Banco de dados:** uma planilha do Google, que pode ser aberta e editada a qualquer momento.
 - **API e automações:** um Google Apps Script ligado à planilha (`apps-script/Code.gs`).
 - **Painel:** HTML, CSS e JavaScript puros (sem build), na Vercel em `crm.audacegalvanica.com.br`. Pode ser instalado como aplicativo no celular e no computador.
-- **Entrada automática:** o formulário da landing page cria o lead na coluna "Novo", com canal, origem e campanha (UTM).
+- **Entrada automática:** o formulário da landing page e as mensagens que chegam no WhatsApp viram leads na coluna "Novo", com canal, origem e campanha (UTM ou nome do anúncio).
 - **Demonstração pública:** https://audace-crm-demo.vercel.app, com dados de exemplo e o mesmo código (gerada por `demo-build/build-demo.py`).
 
 ## Telas
@@ -91,7 +91,25 @@ A planilha ganha as abas **Leads**, **Historico**, **Pedidos**, **Anexos**, **Mo
 2. Em **Ajustes > Equipe**, ajuste seu nome e crie os acessos da equipe.
 3. Em **Ajustes > Distribuição e avisos**, escolha manual ou rodízio, cole o link de avaliação do Google e clique em **Enviar e-mail de teste**.
 
-### WhatsApp oficial (opcional, tem custo na Meta)
+### Leads automáticos pelo WhatsApp
+
+Cada mensagem recebida no WhatsApp da Audace vira lead, ou entra no histórico de quem já é lead ou cliente, sem duplicar. O CRM identifica três origens:
+
+- **Anúncio Meta:** a pessoa clicou num anúncio de clique para WhatsApp. O nome do anúncio vira a campanha.
+- **Landing page:** a pessoa usou os botões do site, que já abrem com a frase "Vim pelo site da Audace Galvânica", ou o formulário.
+- **WhatsApp:** mensagem direta.
+
+Caminho: Meta → `https://crm.audacegalvanica.com.br/api/whatsapp` (função na Vercel, `api/whatsapp.js`) → Apps Script. A função só repassa a mensagem e a assinatura da Meta. O Apps Script confere a assinatura antes de criar qualquer lead.
+
+1. O número precisa estar na API oficial do WhatsApp (Cloud API). A Meta permite manter o mesmo número também no app WhatsApp Business (coexistência), conforme a disponibilidade da conta. Receber mensagens não tem custo.
+2. Na Vercel, projeto `audace-crm`, crie a variável de ambiente `CRM_API_URL` com o endereço /exec e publique de novo.
+3. No Meta for Developers, em **WhatsApp > Configuração > Webhook**, use a URL `https://crm.audacegalvanica.com.br/api/whatsapp` e o token de verificação mostrado em **Ajustes > WhatsApp oficial > Ver dados de conexão** (o `setup` gera o token). Assine o campo `messages`.
+4. No Apps Script, em **Propriedades do script**, adicione `WA_APP_SECRET` com a chave secreta do app (Configurações do app > Básico).
+5. Mande uma mensagem de teste para o número da Audace. Em **Ver dados de conexão**, aparece o horário da última mensagem recebida.
+
+Use o domínio `crm.audacegalvanica.com.br`: os endereços `*.vercel.app` do projeto têm proteção de acesso e a Meta não consegue chamá-los.
+
+### Boas-vindas automáticas pelo WhatsApp (opcional, tem custo na Meta)
 
 1. No Meta Business, crie o app do WhatsApp, registre o número e aprove um modelo de mensagem com uma variável no corpo (o primeiro nome).
 2. No Apps Script, em **Configurações do projeto > Propriedades do script**, adicione `WA_TOKEN` (token permanente) e `WA_PHONE_ID` (ID do número). O token fica só ali, nunca na planilha.
@@ -129,6 +147,7 @@ audace-crm/
   index.html, styles.css, app.js   painel
   config.js                        endereço da API (/exec)
   sw.js, manifest.webmanifest      aplicativo instalável
+  api/whatsapp.js                  ponte do webhook do WhatsApp (função na Vercel)
   vercel.json                      cabeçalhos de segurança e noindex
   apps-script/Code.gs              API, automações e relatórios
   apps-script/appsscript.json      manifesto (fuso e permissões)
