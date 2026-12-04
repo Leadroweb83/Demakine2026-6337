@@ -13,6 +13,8 @@ import index from "@/data/antigo/index.json";
 type Page = (typeof index)[number];
 type Img = Extract<Block, { t: "img" }>;
 const RELATED = 6;
+// páginas antigas que listavam produtos: ganham um caminho para o catálogo atual
+const COM_CATALOGO = new Set(["/nossos-produtos", "/pagina-produtos", "/gallery/produtos"]);
 
 function family(p: Page) {
   if (p.tipo !== "page") return p.tipo.replace("-category", "");
@@ -121,12 +123,22 @@ export default function Antigo() {
   const group = index.filter((p) => family(p) === family(page));
   const at = group.indexOf(page);
   const related = [...group.slice(at + 1), ...group.slice(0, at)].slice(0, RELATED);
+  const catalogo = COM_CATALOGO.has(page.path);
 
   return (
     <>
       <Seo title={page.title} description={page.description} path={page.path} canonicalPath={ANTIGO_DUPLICADOS[page.path]} crumb={page.h1} />
       <PageHero eyebrow={EYEBROW[page.tipo] ?? "Demakine"} title={page.h1} crumbs={[{ label: page.h1 }]} />
-      {blocks.length > 0 && <Section>{content(blocks)}</Section>}
+      {(blocks.length > 0 || catalogo) && (
+        <Section>
+          {content(blocks)}
+          {catalogo && (
+            <div className={blocks.length > 0 ? "mt-8" : undefined}>
+              <BtnPrimary to="/produtos">Ver produtos</BtnPrimary>
+            </div>
+          )}
+        </Section>
+      )}
       <Section tone="surface">
         <h2 className="text-balance font-display text-[21px] font-extrabold text-dm-ink md:text-[25px]">Veja também</h2>
         <ul className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
