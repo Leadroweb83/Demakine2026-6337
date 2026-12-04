@@ -4,6 +4,8 @@ import { join } from "node:path";
 import index from "../src/web/data/antigo/index.json";
 import { ANTIGO_PATHS } from "../src/web/lib/antigo-paths";
 import { ANTIGO_DUPLICADOS } from "../src/web/lib/antigo-types";
+import { redirectItems } from "../src/api/lib/redirect-items";
+import { follow, rules } from "./helpers/vercel-redirects";
 import { buildSitemap } from "../src/api/lib/sitemap";
 import { isTranslatedPath } from "../src/web/lib/i18n";
 
@@ -83,5 +85,50 @@ describe("100 páginas do site antigo: HTML pronto", () => {
   test("não entram no menu nem no rodapé da home", () => {
     const home = readFileSync(join(dist, "index.html"), "utf8");
     for (const path of ANTIGO_PATHS) expect(home).not.toContain(`href="${path}"`);
+  });
+});
+
+describe("100 páginas do site antigo: nada redireciona mais", () => {
+  test("nenhum dos 100 endereços tem regra no vercel.json", () => {
+    expect(ANTIGO_PATHS.filter((p) => follow(p).hops.length)).toEqual([]);
+  });
+  test("com barra no final e parâmetro de anúncio: no máximo 1 salto, direto para a página", () => {
+    for (const p of ANTIGO_PATHS) {
+      const { final, hops } = follow(`${p}/?utm_source=x`);
+      expect(final).toBe(`${p}?utm_source=x`);
+      expect(hops).toHaveLength(1);
+    }
+  });
+  test("as regras de padrão não deixam a barra final cair no redirect antigo (a Vercel testa a regra antes do 308)", () => {
+    const re = rules.map((r) => r.source).filter((s) => s.startsWith("/gallery/"));
+    expect(re).toHaveLength(1);
+    const lookahead = new RegExp(`^${re[0]!.slice("/gallery/:path(".length, -1)}$`);
+    for (const p of ANTIGO_PATHS.filter((x) => x.startsWith("/gallery/"))) {
+      const slug = p.slice("/gallery/".length);
+      expect(lookahead.test(slug)).toBe(false);
+      expect(lookahead.test(`${slug}/`)).toBe(false);
+    }
+    expect(lookahead.test("outra-foto")).toBe(true);
+    expect(lookahead.test("seara/anexo")).toBe(true);
+  });
+  test("o que não voltou continua redirecionando", () => {
+    for (const [from, to] of [
+      ["/gallery/outra-foto", "/clientes"],
+      ["/gallery/seara/anexo", "/clientes"],
+      ["/gallery-category/x", "/clientes"],
+      ["/contato-2/foto", "/contato"],
+      ["/nossos-produtos/page/2", "/produtos"],
+      ["/trabalhe-conosco/vaga", "/vagas"],
+      ["/linha-transporte/x", "/produtos"],
+      ["/empacotamento-e-costura", "/maquinas-de-costurar-sacos"],
+      ["/en/blog/batatec-2024-demakine-marcou-presenca-de-sucesso", "/en/blog/demakine-na-5a-edicao-da-batatec"],
+    ] as const)
+      expect(follow(from).final).toBe(to);
+  });
+  test("o painel não entrega mais regra com origem nos 100; as outras ficam", () => {
+    const row = (fromPath: string) => ({ fromPath, toPath: "/produtos", permanent: true });
+    expect(redirectItems([row("/gallery/seara"), row("/esteira-industrial"), row("/vagas/vendedor")])).toEqual([
+      { from: "/vagas/vendedor", to: "/produtos", permanent: true },
+    ]);
   });
 });

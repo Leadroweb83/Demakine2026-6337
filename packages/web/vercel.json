@@ -74,27 +74,7 @@
       "permanent": true
     },
     {
-      "source": "/:old(esteira-transportadora|esteirastransportadoras|esteira-transportadora-de-correia|esteira-para-transporte|esteira-de-transporte|linha-transporte)",
-      "destination": "/esteiras-transportadoras",
-      "permanent": true
-    },
-    {
-      "source": "/:old(fabricante-de-esteiras-transportadoras|fabrica-de-esteiras-transportadoras)",
-      "destination": "/fabricante-de-esteira-transportadora",
-      "permanent": true
-    },
-    {
-      "source": "/:old(esteira-industrial|esteira-de-industria|esteiras-industriais|esteira-automatizada)",
-      "destination": "/esteira-transportadora-industrial",
-      "permanent": true
-    },
-    {
-      "source": "/:old(esteira-de-roletes-livres|transportador-de-roletes|transportador-de-roletes-livres|esteira-de-roletes|esteira-de-rolos)",
-      "destination": "/produtos/esteira-de-roletes-livres",
-      "permanent": true
-    },
-    {
-      "source": "/:old(empacotamento-costura|empacotamento-e-costura)",
+      "source": "/:old(empacotamento-e-costura)",
       "destination": "/maquinas-de-costurar-sacos",
       "permanent": true
     },
@@ -162,16 +142,6 @@
       "permanent": true
     },
     {
-      "source": "/trabalhe-conosco",
-      "destination": "/vagas",
-      "permanent": true
-    },
-    {
-      "source": "/esteira-logistica",
-      "destination": "/segmentos/logistica-e-distribuicao",
-      "permanent": true
-    },
-    {
       "source": "/peneira-de-carvao-3",
       "destination": "/produtos/peneira-para-carvao",
       "permanent": true
@@ -222,7 +192,7 @@
       "permanent": true
     },
     {
-      "source": "/gallery/:path*",
+      "source": "/gallery/:path((?!(?:85|adecoagro|augusto-veloso|cartrans-carrinho-transportador|cromex|elevador-de-sacos|esteira-em-v|esteira-transportadora-articulada|estufagem-de-containers|goias|interportos|louis-dreyfus|maquina-de-beneficiamento-de-batatas|maquina-de-beneficiamento-de-cebolas|maquina-de-beneficiamento-de-cenouras|marata|master|nestle|polidor-de-laranjas|produtos|rosca-transportadora-tipo-chupim|seara|umoe|votorantim)/?$).+)",
       "destination": "/clientes",
       "permanent": true
     },
@@ -242,7 +212,7 @@
       "permanent": true
     },
     {
-      "source": "/contato-2/:path*",
+      "source": "/contato-2/:path+",
       "destination": "/contato",
       "permanent": true
     },
@@ -252,7 +222,7 @@
       "permanent": true
     },
     {
-      "source": "/nossos-produtos/:path*",
+      "source": "/nossos-produtos/:path+",
       "destination": "/produtos",
       "permanent": true
     },
@@ -267,12 +237,12 @@
       "permanent": true
     },
     {
-      "source": "/blog/demakine-marcou-presenca-na-agrishow-2024/:att*",
+      "source": "/blog/demakine-marcou-presenca-na-agrishow-2024/:att+",
       "destination": "/blog/demakine-na-agrishow-2024",
       "permanent": true
     },
     {
-      "source": "/blog/batatec-2024-demakine-marcou-presenca-de-sucesso/:att*",
+      "source": "/blog/batatec-2024-demakine-marcou-presenca-de-sucesso/:att+",
       "destination": "/blog/demakine-na-5a-edicao-da-batatec",
       "permanent": true
     },

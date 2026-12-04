@@ -34,8 +34,8 @@ describe("posts duplicados do blog", () => {
         const entry = sitemap.split("<url>").find((b) => b.includes(`<loc>https://www.demakine.com.br/blog/${m.keep}</loc>`))!;
         expect(entry).toContain("<lastmod>2026-11-10</lastmod>");
       });
-      test("301 direto para o post que fica, com ou sem barra final, nos 3 idiomas", () => {
-        for (const prefix of ["", "/en", "/es"]) {
+      test("em inglês e espanhol, 301 direto para o post que fica, com ou sem barra final", () => {
+        for (const prefix of ["/en", "/es"]) {
           for (const suffix of ["", "/"]) {
             const { final, hops } = follow(`${prefix}/blog/${m.old}${suffix}`);
             expect(final).toBe(`${prefix}/blog/${m.keep}`);

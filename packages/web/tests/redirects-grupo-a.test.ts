@@ -10,8 +10,8 @@ const sitemapPaths = new Set(
 const exists = (path: string) => path === "/" || sitemapPaths.has(path);
 
 describe("redirects do site antigo (grupo A)", () => {
-  // 3 das 72 originais viraram página própria (tests/arquivo.test.ts)
-  test("a lista cobre as 69 URLs que ainda redirecionam", () => expect(fixture.length).toBe(69));
+  // 4 das 72 originais viraram página própria (tests/arquivo.test.ts e tests/antigo.test.ts)
+  test("a lista cobre as 68 URLs que ainda redirecionam", () => expect(fixture.length).toBe(68));
 
   for (const [origin, expected] of fixture as [string, string][]) {
     test(`${origin} chega em ${expected} (com e sem barra final)`, () => {
