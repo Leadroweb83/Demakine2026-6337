@@ -22,11 +22,12 @@ describe("posts duplicados do blog", () => {
   for (const m of MERGES) {
     describe(m.old, () => {
       test("sai do conteúdo e do sitemap; o post que fica continua nele", () => {
+        // 04/12: o endereço antigo voltou a abrir, com canonical no post que fica
         expect(post(m.old)).toBeUndefined();
         expect(post(m.keep)).toBeDefined();
         expect(sitemap).not.toContain(`/blog/${m.old}<`);
         expect(count(`<loc>https://www.demakine.com.br/blog/${m.keep}</loc>`)).toBe(1);
-        expect(existsSync(`dist/blog/${m.old}.html`)).toBe(false);
+        expect(readFileSync(`dist/blog/${m.old}.html`, "utf8")).toContain(`<link rel="canonical" href="https://www.demakine.com.br/blog/${m.keep}"`);
         expect(existsSync(`dist/blog/${m.keep}.html`)).toBe(true);
       });
       test("o post que fica tem lastmod de hoje no sitemap (o conteúdo mudou de verdade)", () => {

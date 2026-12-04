@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { ANTIGO_SET } from "../src/web/lib/antigo-paths";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import vercel from "../vercel.json";
@@ -86,6 +87,8 @@ describe("descrições das páginas em português cabem em 155 caracteres", () =
     const longas: string[] = [];
     for (const f of pages) {
       if (/^dist\/(en|es)[/.]/.test(f)) continue;
+      // texto literal do site antigo: não se reescreve descrição para caber
+      if (ANTIGO_SET.has(f.slice("dist".length).replace(/\.html$/, ""))) continue;
       const m = readFileSync(f, "utf8").match(/<meta name="description" content="([^"]*)"/);
       if (m && decode(m[1]!).length > 155) longas.push(`${decode(m[1]!).length} ${f}`);
     }

@@ -5,6 +5,8 @@ import { WA } from "../../web/lib/landing-links";
 import { toWebp } from "../../web/lib/images";
 import landing from "../../web/data/landing.json";
 import { ARQUIVO_SLUGS } from "../../web/lib/arquivo-slugs";
+import { ANTIGO_PATHS, ANTIGO_SET } from "../../web/lib/antigo-paths";
+import { ANTIGO_DUPLICADOS } from "../../web/lib/antigo-types";
 import { seoKey } from "../../web/lib/seo-pages";
 import { seoDocsFrom, type PageOverrides } from "../../web/lib/seo-overrides";
 
@@ -28,6 +30,7 @@ export const PAGE_LASTMOD: Record<string, string> = {
   "/": "2026-11-09", // H1 novo
   ...Object.fromEntries(LANDING_SLUGS.map((slug) => [`/${slug}`, "2026-11-10"])), // texto do Marketing publicado em 10/11
   ...Object.fromEntries(ARQUIVO_SLUGS.map((slug) => [`/${slug}`, "2026-12-04"])), // páginas do site antigo
+  ...Object.fromEntries(ANTIGO_PATHS.map((path) => [path, "2026-12-04"])),
 };
 export const PRODUCTS_LASTMOD = "2026-11-09"; // titles e schema Product com offers
 /** Posts que mudaram depois da data de publicação (valem no lugar dela). */
@@ -56,6 +59,7 @@ const STATIC_PAGES = [
   ...segmentLps.map((s) => `/segmentos/${s.slug}`),
   // endereços do site antigo recriados como páginas próprias (fora do menu)
   ...ARQUIVO_SLUGS.map((slug) => `/${slug}`),
+  ...ANTIGO_PATHS,
 ];
 
 type Doc = { collection: string; key: string; data: unknown; deleted: boolean; updatedAt: Date };
@@ -134,7 +138,7 @@ export function buildAllEntries(docs: Doc[], openJobs: { slug: string; updatedAt
   ];
   return entries
     .flatMap((e): SitemapEntry[] => {
-      if (PT_ONLY.test(e.path)) return [{ ...e, alternates: [] }];
+      if (PT_ONLY.test(e.path) || ANTIGO_SET.has(e.path)) return [{ ...e, alternates: [] }];
       // uma linha por idioma, cada uma listando as três versões (hreflang no sitemap)
       const alternates = [...LANGS.map((l) => ({ hreflang: l.hreflang, path: inLang(e.path, l.prefix) })), { hreflang: "x-default", path: e.path }];
       return LANGS.map((l) => ({ ...e, path: inLang(e.path, l.prefix), alternates }));
@@ -161,7 +165,7 @@ const hiddenFromSitemap = (path: string, seoDocs: Record<string, PageOverrides>)
  */
 export function buildEntries(docs: Doc[], openJobs: { slug: string; updatedAt: Date }[], seoDocs: Record<string, PageOverrides> = seoDocsFrom(docs)): SitemapEntry[] {
   return buildAllEntries(docs, openJobs)
-    .filter((e) => !hiddenFromSitemap(e.path, seoDocs))
+    .filter((e) => !(e.path in ANTIGO_DUPLICADOS) && !hiddenFromSitemap(e.path, seoDocs))
     .map((e) => ({ ...e, alternates: e.alternates.filter((a) => !hiddenFromSitemap(a.path, seoDocs)) }));
 }
 

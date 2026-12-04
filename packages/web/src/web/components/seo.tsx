@@ -11,6 +11,8 @@ type SeoProps = {
   title: string;
   description: string;
   path?: string;
+  /** canonical para outro endereço (página repetida de outra) */
+  canonicalPath?: string;
   image?: string;
   type?: "website" | "article" | "product";
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -91,6 +93,7 @@ export function Seo({
   title: baseTitle,
   description: baseDescription,
   path = "/",
+  canonicalPath,
   image,
   type = "website",
   jsonLd: baseJsonLd,
@@ -107,7 +110,7 @@ export function Seo({
   const own = readOverrides(editedDoc("seo", seoKey(localePath(path))));
   const title = own.title || tr(baseTitle);
   const description = own.description || tr(baseDescription);
-  const defaultUrl = `${site.url}${localePath(path)}`;
+  const defaultUrl = `${site.url}${localePath(canonicalPath ?? path)}`;
   const lang = givenLang ?? (here === "pt" ? undefined : localeInfo().hreflang);
   // compartilhamento usa o JPG/PNG original: LinkedIn e outros não mostram WebP
   const shareUrl = (src: string) => (/^https?:\/\//.test(src) ? src : `${site.url}${shareImage(src)}`);

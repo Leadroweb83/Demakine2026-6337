@@ -45,4 +45,8 @@ for (const p of pages) {
   index.push({ path: url, tipo: p.tipo, title, description: decode(p.description).trim(), h1 });
 }
 await writeFile(path.join(OUT, "index.json"), `${JSON.stringify(index, null, 1)}\n`);
+await writeFile(
+  path.resolve(import.meta.dir, "../../src/web/lib/antigo-paths.ts"),
+  `/** Endereços do site antigo que voltaram como páginas próprias. Gerado por vite/legado/gerar.ts. */\nexport const ANTIGO_PATHS = ${JSON.stringify(index.map((p) => p.path), null, 2)};\n\nexport const ANTIGO_SET: ReadonlySet<string> = new Set(ANTIGO_PATHS);\n`,
+);
 console.log("páginas geradas:", index.length);

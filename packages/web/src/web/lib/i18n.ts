@@ -9,6 +9,7 @@
  * O idioma vem do endereço e não muda sem recarregar a página: trocar de idioma é um link comum.
  */
 import { LANDING_SLUGS } from "./landing-slugs";
+import { ANTIGO_SET } from "./antigo-paths";
 
 export type Locale = "pt" | "en" | "es";
 
@@ -55,8 +56,9 @@ export function splitLocale(pathname: string): { locale: Locale; path: string } 
  * Páginas que só existem em português: vagas, loja, painel e as 10 categorias/páginas comerciais. A de exportação tem
  * endereço próprio em inglês e espanhol. Fora daqui, toda página declara hreflang para os 3 idiomas.
  */
-const PT_ONLY = new RegExp(`^\\/(vagas|trabalhe-conosco|loja|admin|${LANDING_SLUGS.join("|")})(\\/|$|\\?)`);
-export const isTranslatedPath = (path: string) => !PT_ONLY.test(path);
+const PT_ONLY = new RegExp(`^\\/(vagas|loja|admin|${LANDING_SLUGS.join("|")})(\\/|$|\\?)`);
+// as páginas trazidas do site antigo ainda não têm versão em inglês e espanhol
+export const isTranslatedPath = (path: string) => !PT_ONLY.test(path) && !ANTIGO_SET.has(path.split(/[?#]/)[0]!);
 
 /**
  * Endereço que o <Link> escreve no HTML: sem barra no fim ("/en/" vira "/en") e, nas páginas só em português, sem o

@@ -69,4 +69,9 @@ describe("extrator das páginas antigas", () => {
     const html = page(top(`<a class="elementor-button" href="#contato">Solicite seu orçamento</a>`));
     expect(extract(html, "")).toEqual([{ t: "link", text: "Solicite seu orçamento", href: "/contato" }]);
   });
+
+  test("legenda da galeria do WordPress fica presa à foto", () => {
+    const html = page(top(`<dl class="gallery-item"><dt><a><img src="/wp-content/uploads/a.png" width="300" height="300" alt=""></a></dt><dd class="wp-caption-text gallery-caption">Esteira inclinada</dd></dl>`));
+    expect(extract(html, "")).toEqual([{ t: "img", src: "/wp-content/uploads/a.png", alt: "Esteira inclinada", w: 300, h: 300, cap: "Esteira inclinada" }]);
+  });
 });

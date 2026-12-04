@@ -3,13 +3,9 @@
  * nova desenha no layout atual. Nenhum HTML antigo chega à tela: só texto, imagem, link e vídeo.
  * Menu, rodapé, estilos, scripts e formulários ficam de fora.
  */
-export type Block =
-  | { t: "h2" | "h3" | "p"; text: string }
-  | { t: "ul"; items: string[] }
-  | { t: "table"; rows: string[][] }
-  | { t: "img"; src: string; alt: string; w: number; h: number; cap?: string }
-  | { t: "link"; text: string; href: string }
-  | { t: "video"; id: string };
+import type { Block } from "../../src/web/lib/antigo-types";
+
+export type { Block };
 
 const ENTITIES: Record<string, string> = {
   amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", hellip: "…",
@@ -181,7 +177,7 @@ export function extract(html: string, title: string): Block[] {
     .on("h1, h2", { element: (el) => block(el, "h2") })
     .on("h3, h4, h5, h6", { element: (el) => block(el, "h3") })
     .on("li", { element: (el) => block(el, "li") })
-    .on("figcaption", { element: (el) => block(el, "cap") })
+    .on("figcaption, .wp-caption-text", { element: (el) => block(el, "cap") })
     .on("a.elementor-button", {
       element(el) {
         if (active()) href = decode(el.getAttribute("href") ?? "");
