@@ -6,6 +6,7 @@ import { PageHero, ProductCard, Section } from "@/components/kit";
 import { FaqAccordion } from "@/components/faq";
 import { LeadForm } from "@/components/lead-form";
 import { VendorCta } from "@/components/vendor-cta";
+import { Figure, YouTube, type Img } from "@/components/media";
 import { Blocks, Md } from "@/components/landing-blocks";
 import { products, type Product } from "@/lib/content";
 import { faqJsonLd } from "@/lib/faq";
@@ -29,6 +30,10 @@ export default function LandingPage() {
   const trail = l.breadcrumb.slice(1, -1).map(([name, to]) => ({ name, path: to }));
   const last = l.breadcrumb[l.breadcrumb.length - 1]![0];
   const [first, ...more] = l.intro;
+  const photos = (l.media ?? []).filter((m): m is Img => m.t === "img");
+  const videos = (l.media ?? []).filter((m) => m.t === "video");
+  // quantas faixas vêm antes das perguntas: define a alternância de fundo
+  const bands = l.sections.length + (l.media ? 1 : 0);
   const heroImage = l.heroImage ?? list[0]?.images[0] ?? l.heroFallback ?? FALLBACK_HERO;
 
   return (
@@ -87,8 +92,22 @@ export default function LandingPage() {
         </Section>
       ))}
 
-      {l.faq.length > 0 && (
+      {l.media && (
         <Section tone={l.sections.length % 2 === 0 ? "surface" : "white"}>
+          <h2 className="h2 max-w-3xl">Fotos e vídeos</h2>
+          {videos.map((v) => (
+            <YouTube key={v.id} id={v.id} />
+          ))}
+          <div className="mt-8 grid grid-cols-2 items-start gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {photos.map((img) => (
+              <Figure key={img.src} img={img} />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {l.faq.length > 0 && (
+        <Section tone={bands % 2 === 0 ? "surface" : "white"}>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
             <Reveal>
               <h2 className="h2">Perguntas frequentes</h2>
@@ -103,7 +122,7 @@ export default function LandingPage() {
         </Section>
       )}
 
-      <Section tone={l.sections.length % 2 === 0 ? "white" : "surface"} id="orcamento">
+      <Section tone={bands % 2 === 0 ? "white" : "surface"} id="orcamento">
         <div className="grid items-start gap-10 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow text-dm-blue">Orçamento</p>

@@ -13,10 +13,10 @@ const dir = join(import.meta.dir, "..", "src", "web", "data", "antigo");
 const file = (path: string) => join(dir, `${path.slice(1).replaceAll("/", "__")}.json`);
 const blocks = (path: string) => JSON.parse(readFileSync(file(path), "utf8")) as { t: string; src?: string; w?: number; h?: number; href?: string }[];
 
-describe("100 páginas do site antigo: dados", () => {
-  test("100 caminhos únicos, cada um com arquivo, título e H1", () => {
-    expect(index).toHaveLength(100);
-    expect(new Set(index.map((p) => p.path)).size).toBe(100);
+describe("97 páginas do site antigo: dados", () => {
+  test("97 caminhos únicos, cada um com arquivo, título e H1", () => {
+    expect(index).toHaveLength(97);
+    expect(new Set(index.map((p) => p.path)).size).toBe(97);
     for (const p of index) {
       expect(p.path).toMatch(/^\/[a-z0-9/-]+$/);
       expect(existsSync(file(p.path))).toBe(true);
@@ -40,7 +40,7 @@ const dist = join(import.meta.dir, "..", "dist");
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const sitemap = buildSitemap([], []);
 
-describe("100 páginas do site antigo: endereços", () => {
+describe("97 páginas do site antigo: endereços", () => {
   test("a lista de rotas é a mesma do índice", () => expect([...ANTIGO_PATHS].sort()).toEqual(index.map((p) => p.path).sort()));
   test("só português: sem versão em inglês ou espanhol", () => {
     for (const path of ANTIGO_PATHS) {
@@ -56,7 +56,7 @@ describe("100 páginas do site antigo: endereços", () => {
 });
 
 // precisa do build (dist/)
-describe("100 páginas do site antigo: HTML pronto", () => {
+describe("97 páginas do site antigo: HTML pronto", () => {
   const html = (path: string) => readFileSync(join(dist, `${path.slice(1)}.html`), "utf8");
   const mainOf = (h: string) => h.slice(h.indexOf("<main"), h.indexOf("</main>"));
 
@@ -78,7 +78,7 @@ describe("100 páginas do site antigo: HTML pronto", () => {
       for (const img of imgs) expect(img).toMatch(/width="\d+" height="\d+"/);
     }
   });
-  test("nenhuma fica órfã: toda página recebe link de outra das 100", () => {
+  test("nenhuma fica órfã: toda página recebe link de outra das 97", () => {
     const linked = new Set(index.flatMap((p) => [...mainOf(html(p.path)).matchAll(/href="([^"#?]+)"/g)].map((m) => m[1]!).filter((h) => h !== p.path)));
     expect(ANTIGO_PATHS.filter((path) => !linked.has(path))).toEqual([]);
   });
@@ -88,8 +88,8 @@ describe("100 páginas do site antigo: HTML pronto", () => {
   });
 });
 
-describe("100 páginas do site antigo: nada redireciona mais", () => {
-  test("nenhum dos 100 endereços tem regra no vercel.json", () => {
+describe("97 páginas do site antigo: nada redireciona mais", () => {
+  test("nenhum dos 97 endereços tem regra no vercel.json", () => {
     expect(ANTIGO_PATHS.filter((p) => follow(p).hops.length)).toEqual([]);
   });
   test("com barra no final e parâmetro de anúncio: no máximo 1 salto, direto para a página", () => {
@@ -125,7 +125,7 @@ describe("100 páginas do site antigo: nada redireciona mais", () => {
     ] as const)
       expect(follow(from).final).toBe(to);
   });
-  test("o painel não entrega mais regra com origem nos 100; as outras ficam", () => {
+  test("o painel não entrega mais regra com origem nos 97; as outras ficam", () => {
     const row = (fromPath: string) => ({ fromPath, toPath: "/produtos", permanent: true });
     expect(redirectItems([row("/gallery/seara"), row("/esteira-industrial"), row("/vagas/vendedor")])).toEqual([
       { from: "/vagas/vendedor", to: "/produtos", permanent: true },

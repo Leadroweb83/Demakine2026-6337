@@ -15,7 +15,7 @@ function nodes(list: Inline[], dark = false): ReactNode[] {
     if (n.t === "b") return <strong key={i} className={dark ? "font-bold text-white" : "font-bold text-dm-ink"}>{nodes(n.kids, dark)}</strong>;
     if (n.t === "i") return <em key={i}>{nodes(n.kids, dark)}</em>;
     const cls = dark ? LINK_ON_DARK : LINK;
-    return n.href.startsWith("/") ? (
+    return n.href.startsWith("/") && !n.href.startsWith("/downloads/") ? (
       <Link key={i} href={n.href} className={cls}>
         {nodes(n.kids, dark)}
       </Link>

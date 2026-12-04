@@ -29,6 +29,10 @@ const PT_ONLY = new RegExp(`^\\/(vagas|${LANDING_SLUGS.join("|")})(\\/|$|\\?)`);
 export const PAGE_LASTMOD: Record<string, string> = {
   "/": "2026-11-09", // H1 novo
   ...Object.fromEntries(LANDING_SLUGS.map((slug) => [`/${slug}`, "2026-11-10"])), // texto do Marketing publicado em 10/11
+  // piloto do lote 4: texto novo
+  "/rosca-chupim": "2026-12-04",
+  "/elevador-de-canecas": "2026-12-04",
+  "/esteira-transportadora-para-granel": "2026-12-04",
   ...Object.fromEntries(ARQUIVO_SLUGS.map((slug) => [`/${slug}`, "2026-12-04"])), // páginas do site antigo
   ...Object.fromEntries(ANTIGO_PATHS.map((path) => [path, "2026-12-04"])),
 };

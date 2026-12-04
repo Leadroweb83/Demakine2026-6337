@@ -49,13 +49,6 @@
   "h1": "Cartrans Carrinho Transportador"
  },
  {
-  "path": "/elevador-de-canecas",
-  "tipo": "page",
-  "title": "Elevador de Canecas - Demakine",
-  "description": "Eleve a eficiência em movimentação de materiais com o Elevador de Canecas Demakine. Projetado para proporcionar robustez e precisão.",
-  "h1": "Elevador de Canecas"
- },
- {
   "path": "/elevador-de-sacaria",
   "tipo": "page",
   "title": "Elevador de Sacaria - Demakine",
@@ -301,13 +294,6 @@
   "h1": "Esteira Transportadora para Cesta Básica"
  },
  {
-  "path": "/esteira-transportadora-para-granel",
-  "tipo": "page",
-  "title": "Esteira Transportadora para Granel - Demakine",
-  "description": "Maximize a eficiência no transporte de materiais a granel com a Esteira Transportadora para Granel da Demakine.",
-  "h1": "Esteira Transportadora para Granel"
- },
- {
   "path": "/esteira-transportadora-para-sacaria",
   "tipo": "page",
   "title": "Esteira Transportadora para Sacaria - Demakine",
@@ -411,13 +397,6 @@
   "title": "Produtos e Serviços - Demakine",
   "description": "Conheça nossos produtos e serviços práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
   "h1": "Conheça nossos produtos e serviços"
- },
- {
-  "path": "/rosca-chupim",
-  "tipo": "page",
-  "title": "Rosca Chupim - Demakine",
-  "description": "Descubra a Rosca Chupim da Demakine: ideal para o transporte eficiente de grãos. Robusta, durável e de alta qualidade.",
-  "h1": "Rosca Chupim"
  },
  {
   "path": "/rosca-helicoidal-inox",
