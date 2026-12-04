@@ -33,6 +33,7 @@
 		"src/server.ts",
 		"middleware.ts",
 		"vite/prerender.ts",
-		"vite/optimize-images.ts"
+		"vite/optimize-images.ts",
+		"vite/legado/*.ts"
 	]
 }
