@@ -6,7 +6,7 @@ description: "Rosca transportadora helicoidal de 4″ a 16″ e até 135 t/h: ro
 h1: "Roscas Transportadoras helicoidais para grãos, ração e granel"
 keyword: roscas transportadoras
 nao_disputar: "rosca transportadora" (singular, termo de produto) fica com /produtos/rosca-transportadora e "rosca chupim" com /produtos/rosca-transportadora-chupim. Esta página mira o plural, os tipos e a capacidade por diâmetro.
-secundarias: [rosca transportadora helicoidal, rosca sem fim transportadora, rosca chupim, rosca transportadora para grãos, transportador helicoidal, capacidade de rosca transportadora]
+secundarias: [rosca transportadora helicoidal, rosca sem fim transportadora, rosca chupim, transportador helicoidal, capacidade de rosca transportadora]
 breadcrumb: [["Início","/"],["Produtos","/produtos"],["Roscas Transportadoras","/roscas-transportadoras"]]
 itens: [rosca-transportadora, rosca-transportadora-chupim, calha-transportadora]
 ---
@@ -91,7 +91,7 @@ Veja o detalhamento em **[Rosca transportadora: preço e o que muda o valor](/ro
 
 ## Onde a rosca transportadora é usada
 
-- **Agro e grãos:** descarga de carreta, transferência para silo e tulha, recolhimento de sobra. Veja a [linha agro](/agro).
+- **Agro e grãos:** descarga de carreta, transferência para silo e tulha, recolhimento de sobra. Veja a [linha agro](/agro). Veja a [rosca transportadora para grãos](/rosca-transportadora-para-graos).
 - **Fertilizantes:** com helicoide temperado para material abrasivo. Veja [fertilizantes e insumos](/segmentos/fertilizantes-e-insumos).
 - **Ração e alimentos:** alimentação de misturador e transporte de farelo. Veja [alimentos e ração](/segmentos/alimentos-e-racao).
 - **Plástico:** alimentação de extrusora e injetora com resina granulada. Veja [plástico e embalagens](/segmentos/plastico-e-embalagens).

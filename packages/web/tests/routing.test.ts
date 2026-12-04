@@ -13,8 +13,8 @@ describe("sitemap das 10 páginas novas", () => {
   for (const l of landingPages) {
     test(`/${l.slug} entra uma vez, só em português, sem hreflang e com lastmod`, () => {
       expect(count(`<loc>https://www.demakine.com.br/${l.slug}</loc>`)).toBe(1);
-      expect(sitemap).not.toContain(`/en/${l.slug}`);
-      expect(sitemap).not.toContain(`/es/${l.slug}`);
+      expect(sitemap).not.toContain(`/en/${l.slug}<`);
+      expect(sitemap).not.toContain(`/es/${l.slug}<`);
       expect(entry(`/${l.slug}`)).not.toContain("xhtml:link");
       expect(entry(`/${l.slug}`)).toMatch(/<lastmod>2026-\d\d-\d\d<\/lastmod>/);
     });

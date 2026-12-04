@@ -162,7 +162,7 @@ export function expectedSchema(path: string): string[] {
   if (base === "/") return ["Organization", "WebSite"];
   if (base.startsWith("/produtos/")) return ["Product", "BreadcrumbList"];
   if (base === "/produtos") return ["ItemList", "BreadcrumbList"];
-  if (CATEGORY_PATHS.has(base)) return ["CollectionPage", "BreadcrumbList"];
+  if (CATEGORY_PATHS.has(base) || base === "/informacoes") return ["CollectionPage", "BreadcrumbList"];
   if (landingSlugs.has(base)) return ["Service", "BreadcrumbList"];
   if (base.startsWith("/blog/") || base.startsWith("/cases/")) return ["Article", "BreadcrumbList"];
   if (base.startsWith("/segmentos/")) return ["Service", "BreadcrumbList"];

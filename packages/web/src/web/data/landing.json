@@ -1,5 +1,541 @@
 [
  {
+  "slug": "canecas-para-elevador",
+  "kind": "comercial",
+  "title": "Canecas para Elevador de Grãos: Reposição | Demakine",
+  "description": "Canecas plásticas para elevador de grãos e granel, resistentes ao atrito e à umidade, para reposição em elevadores Demakine. Fábrica em Limeira/SP.",
+  "h1": "Canecas para elevador de grãos e granel",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Elevadores",
+    "/elevadores"
+   ],
+   [
+    "Canecas para Elevador",
+    "/canecas-para-elevador"
+   ]
+  ],
+  "items": [],
+  "heroImage": "/img/produtos/elevador-de-canecas/1.webp",
+  "heroNote": "resposta em até 1 dia útil",
+  "intro": [
+   {
+    "t": "p",
+    "md": "A caneca é o item de desgaste do elevador: ela recolhe o produto no pé, sobe presa à correia e descarrega no topo. Caneca quebrada, gasta ou solta derruba a vazão e devolve produto para o pé."
+   },
+   {
+    "t": "p",
+    "md": "A Demakine fabrica elevadores de canecas e fornece **canecas para elevador separadamente**, para reposição por conjunto nos elevadores Demakine."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Como são as canecas Demakine",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Plástico resistente ao atrito e à umidade",
+        "sub": []
+       },
+       {
+        "md": "**Formato e medida conforme o produto** transportado: grão, farelo, pó ou material úmido pedem canecas diferentes",
+        "sub": []
+       },
+       {
+        "md": "**5 canecas por metro** de correia nos elevadores Demakine",
+        "sub": []
+       },
+       {
+        "md": "**Reposição por conjunto**, pela janela de manutenção que todo elevador Demakine tem em um dos módulos",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Como escolher a caneca de reposição",
+    "blocks": [
+     {
+      "t": "ol",
+      "items": [
+       {
+        "md": "Produto: soja, milho, açúcar, farelo, areia, adubo. O formato da caneca muda com o material.",
+        "sub": []
+       },
+       {
+        "md": "**Medida da caneca atual:** largura, projeção e altura. Mande foto com uma trena encostada.",
+        "sub": []
+       },
+       {
+        "md": "**Passo na correia:** quantas canecas por metro. Nos elevadores Demakine, 5.",
+        "sub": []
+       },
+       {
+        "md": "**Furação:** posição e diâmetro dos furos de fixação na correia.",
+        "sub": []
+       },
+       {
+        "md": "**Quantidade:** troque o conjunto, não só as quebradas, para manter a vazão igual em toda a correia.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Quando trocar as canecas",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Sinal",
+       "O que significa"
+      ],
+      "rows": [
+       [
+        "Vazão menor com a mesma alimentação",
+        "Canecas gastas ou quebradas carregam menos"
+       ],
+       [
+        "Produto voltando para o pé",
+        "Caneca trincada ou deformada derrama na subida"
+       ],
+       [
+        "Ruído de batida dentro do elevador",
+        "Caneca solta ou raspando na caixa"
+       ],
+       [
+        "Canecas faltando na correia",
+        "Fixação rompida: confira as demais"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Cuidados que aumentam a vida da caneca",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Alimentação constante** no pé: caneca meio cheia derruba a vazão e aumenta o retorno de produto.",
+        "sub": []
+       },
+       {
+        "md": "**Correia bem tensionada:** correia frouxa faz a caneca bater na caixa.",
+        "sub": []
+       },
+       {
+        "md": "**Limpeza:** remover detritos que grudam, com mais frequência em material com muita impureza. A base tem gavetas de limpeza.",
+        "sub": []
+       },
+       {
+        "md": "**Fim do turno:** deixar o elevador ligado até sair todo o material pela bica.",
+        "sub": []
+       },
+       {
+        "md": "**Segurança:** nunca abrir a janela de manutenção com o elevador ligado.",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Rotina completa no [checklist do elevador de canecas em PDF](/downloads/checklist-manutencao-elevador-de-canecas.pdf)."
+     }
+    ]
+   },
+   {
+    "title": "O elevador de canecas Demakine",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Até **30 m de altura** e **100 t/h**",
+        "sub": []
+       },
+       {
+        "md": "Aço carbono pintado ou inox",
+        "sub": []
+       },
+       {
+        "md": "Módulos de **2 m** entre a cabeça e a base",
+        "sub": []
+       },
+       {
+        "md": "Transmissão por motorredutor ou polias, com opção de inversor de frequência",
+        "sub": []
+       },
+       {
+        "md": "Garantia de 12 meses",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Veja o [elevador de canecas](/elevador-de-canecas) e a linha de [elevadores](/elevadores)."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "A Demakine vende canecas para elevador separadamente?",
+    "a": "Sim. As canecas são vendidas avulsas para reposição em elevadores Demakine. Não vendemos canecas para elevadores de outras marcas.",
+    "md": "Sim. As canecas são vendidas avulsas para reposição em elevadores Demakine. Não vendemos canecas para elevadores de outras marcas."
+   },
+   {
+    "q": "De que material são as canecas?",
+    "a": "De plástico resistente ao atrito e à umidade.",
+    "md": "De plástico resistente ao atrito e à umidade."
+   },
+   {
+    "q": "Quantas canecas vão por metro de correia?",
+    "a": "Nos elevadores Demakine, 5 canecas por metro.",
+    "md": "Nos elevadores Demakine, 5 canecas por metro."
+   },
+   {
+    "q": "Preciso trocar todas as canecas de uma vez?",
+    "a": "O recomendado é trocar por conjunto, para manter a mesma capacidade em toda a correia.",
+    "md": "O recomendado é trocar por conjunto, para manter a mesma capacidade em toda a correia."
+   },
+   {
+    "q": "Como faço para cotar canecas?",
+    "a": "Envie a foto da caneca com a medida, a quantidade e o produto transportado. A cotação sai em até 1 dia útil.",
+    "md": "Envie a foto da caneca com a medida, a quantidade e o produto transportado. A cotação sai em até 1 dia útil."
+   }
+  ],
+  "cta": {
+   "title": "Peça a cotação das suas canecas",
+   "blocks": [],
+   "contact": "(19) 3033-9397 · WhatsApp (19) 99884-2717"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/canecas-para-elevador#servico",
+    "url": "https://www.demakine.com.br/canecas-para-elevador",
+    "name": "Canecas para elevador de grãos e granel",
+    "description": "Canecas plásticas para elevador de grãos e granel, resistentes ao atrito e à umidade, para reposição em elevadores Demakine. Fábrica em Limeira/SP.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "canecas para elevador"
+   }
+  ]
+ },
+ {
+  "slug": "correia-transportadora",
+  "kind": "comercial",
+  "title": "Correia Transportadora: Tipos e Qual Usar | Demakine",
+  "description": "Correia transportadora lisa, taliscada, em V, PVC sanitária, atóxica, de borracha reforçada ou modular: qual usar em cada material e reposição.",
+  "h1": "Correia transportadora: tipos, aplicações e reposição",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Esteiras Transportadoras",
+    "/esteiras-transportadoras"
+   ],
+   [
+    "Correia Transportadora",
+    "/correia-transportadora"
+   ]
+  ],
+  "items": [],
+  "heroImage": "/img/projetos/esteira-inclinada-correia-pvc/1.webp",
+  "heroNote": "resposta em até 1 dia útil",
+  "intro": [
+   {
+    "t": "p",
+    "md": "A **correia transportadora** é a peça que mais influencia o resultado de uma esteira: segura a carga na subida, define a capacidade, resiste (ou não) ao material e é o principal item de manutenção. Escolher a correia certa evita produto voltando na rampa, transbordando nas laterais ou contaminando alimento."
+   },
+   {
+    "t": "p",
+    "md": "A Demakine fabrica esteiras transportadoras em Limeira/SP e especifica a correia de cada projeto pelo material, pela inclinação e pelo ambiente. Também fornece **correia de reposição** para os equipamentos Demakine."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Tipos de correia transportadora",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Tipo de correia",
+       "Onde se aplica bem",
+       "Por que funciona",
+       "Evite quando"
+      ],
+      "rows": [
+       [
+        "Lisa (PVC ou borracha)",
+        "Sacaria, caixa, pacote e linha de montagem",
+        "Superfície contínua, fácil de limpar e de emendar",
+        "Material solto em inclinação forte: a carga volta"
+       ],
+       [
+        "Taliscada",
+        "Grão, fertilizante, resíduo e material solto em subida",
+        "As taliscas seguram a carga e permitem trabalhar inclinado",
+        "Linha com higienização pesada: a talisca acumula resíduo"
+       ],
+       [
+        "Perfil em V",
+        "Granel fino e seco: grão, semente, areia, farelo",
+        "Forma calha e leva mais volume na mesma largura, com menos perda lateral",
+        "Volume fechado, como saco e caixa"
+       ],
+       [
+        "PVC sanitária branca",
+        "Alimento embalado, hortifrúti, ambiente com limpeza frequente",
+        "Lisa e clara, fácil de higienizar e inspecionar",
+        "Material abrasivo ou cortante"
+       ],
+       [
+        "Atóxica (contato direto)",
+        "Alimento sem embalagem, seleção de fruta e legume",
+        "Material adequado ao contato com alimento",
+        "Carga pesada e abrasiva"
+       ],
+       [
+        "Borracha reforçada",
+        "Reciclagem, entulho, brita, carvão, material com aresta",
+        "Resiste a impacto, corte e abrasão",
+        "Linha de alimento"
+       ],
+       [
+        "Modular / de grade",
+        "Lavagem, drenagem, fruta com água",
+        "Drena líquido e permite lavar no próprio equipamento",
+        "Granel fino, que passa pelos vãos"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "**Regra prática:** material solto em subida pede [esteira taliscada](/esteira-taliscada); granel fino rende mais em perfil em V; alimento pede correia clara e higienizável; carga com aresta viva pede borracha reforçada."
+     },
+     {
+      "t": "p",
+      "md": "[Baixar o guia de correias em PDF](/downloads/tabela-de-correias-demakine.pdf)"
+     }
+    ]
+   },
+   {
+    "title": "Correia transportadora de cada esteira Demakine",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Esteira",
+       "Correia",
+       "Largura",
+       "Velocidade"
+      ],
+      "rows": [
+       [
+        "[Esteira para sacaria](/produtos/esteira-transportadora-para-sacaria)",
+        "Emborrachada tipo pneu de trator ou pirâmide",
+        "0,5 m",
+        "40 m/min"
+       ],
+       [
+        "[Esteira em V para granel](/produtos/esteira-transportadora-para-granel)",
+        "Emborrachada em V com taliscas",
+        "50 cm",
+        "60 m/min"
+       ],
+       [
+        "[Esteira de caixas e pacotes](/produtos/esteira-transportadora-de-caixas)",
+        "Corrugada, frisada ou quadriculada",
+        "0,5 m",
+        "40 m/min"
+       ],
+       [
+        "[Esteira horizontal](/produtos/esteira-transportadora-horizontal)",
+        "PVC lisa, sanitária, corrugada ou áspera",
+        "50 ou 60 cm",
+        "conforme projeto"
+       ],
+       [
+        "[Esteira de reciclagem e triagem](/produtos/esteira-transportadora-para-reciclagem-triagem)",
+        "Borracha lisa preta",
+        "90 cm ou 1 m",
+        "20 m/min"
+       ],
+       [
+        "[Elevador de sacaria](/produtos/elevador-de-sacaria)",
+        "Laminada de 3 lonas",
+        "",
+        ""
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Valores de referência de fábrica. Largura e tipo de correia mudam conforme o projeto."
+     }
+    ]
+   },
+   {
+    "title": "Como escolher a correia transportadora",
+    "blocks": [
+     {
+      "t": "ol",
+      "items": [
+       {
+        "md": "**O que vai passar:** saco, caixa, granel fino, granel grosso, resíduo ou alimento sem embalagem.",
+        "sub": []
+       },
+       {
+        "md": "**Inclinação:** quanto mais íngreme, mais a correia precisa segurar a carga (talisca, pneu de trator, pirâmide ou V).",
+        "sub": []
+       },
+       {
+        "md": "**Peça maior e pico de volume:** definem a largura. Correia escolhida pelo preço, e não pela carga, faz o produto transbordar na lateral.",
+        "sub": []
+       },
+       {
+        "md": "**Ambiente:** lavagem e contato com alimento pedem PVC sanitária ou atóxica; material abrasivo pede borracha reforçada.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Reposição e troca de correia",
+    "blocks": [
+     {
+      "t": "p",
+      "md": "A correia é item de desgaste. A Demakine fornece **correias, roletes, raspadores, rolamentos, redutores e motores** de reposição para os equipamentos Demakine, com a especificação correta para o modelo."
+     },
+     {
+      "t": "p",
+      "md": "Sinais de que a correia pede atenção:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Corte, rasgo ou desgaste fora do normal na inspeção diária",
+        "sub": []
+       },
+       {
+        "md": "Emenda abrindo: programe a troca antes que rompa",
+        "sub": []
+       },
+       {
+        "md": "Correia desalinhada mesmo depois do ajuste dos mancais",
+        "sub": []
+       },
+       {
+        "md": "Produto vazando fora do ponto de descarga",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Para cotar, mande a foto da correia e da placa do equipamento para a [assistência técnica](/assistencia-tecnica). Veja também a rotina completa em [manutenção de esteira transportadora](/manutencao-de-esteira-transportadora)."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Qual a diferença entre correia transportadora e esteira transportadora?",
+    "a": "A esteira transportadora é o equipamento completo: estrutura, motor, tambores, roletes e correia. A correia é a faixa que gira e carrega o material.",
+    "md": "A esteira transportadora é o equipamento completo: estrutura, motor, tambores, roletes e correia. A correia é a faixa que gira e carrega o material."
+   },
+   {
+    "q": "Qual correia usar para transportar sacos em subida?",
+    "a": "Correia emborrachada tipo pneu de trator ou pirâmide, que segura o saco na rampa. É a correia padrão da esteira para sacaria Demakine.",
+    "md": "Correia emborrachada tipo pneu de trator ou pirâmide, que segura o saco na rampa. É a correia padrão da esteira para sacaria Demakine."
+   },
+   {
+    "q": "Qual correia é indicada para alimentos?",
+    "a": "PVC sanitária branca para alimento embalado e hortifrúti, e correia atóxica quando o alimento toca a correia sem embalagem.",
+    "md": "PVC sanitária branca para alimento embalado e hortifrúti, e correia atóxica quando o alimento toca a correia sem embalagem."
+   },
+   {
+    "q": "Correia lisa serve para granel?",
+    "a": "Só na horizontal ou em inclinação suave. Em subida, granel solto volta na correia lisa; o indicado é correia em V ou taliscada.",
+    "md": "Só na horizontal ou em inclinação suave. Em subida, granel solto volta na correia lisa; o indicado é correia em V ou taliscada."
+   },
+   {
+    "q": "A Demakine vende correia de reposição?",
+    "a": "Sim. A assistência técnica fornece correia e as demais peças de desgaste dos equipamentos Demakine. Não vendemos correia para esteiras de outras marcas. Envie a foto da correia e do equipamento para a cotação.",
+    "md": "Sim. A assistência técnica fornece correia e as demais peças de desgaste dos equipamentos Demakine. Não vendemos correia para esteiras de outras marcas. Envie a foto da correia e do equipamento para a cotação."
+   },
+   {
+    "q": "Qual a largura de correia mais comum?",
+    "a": "Nas esteiras móveis de linha da Demakine, 50 cm. Esteiras de triagem usam 90 cm ou 1 m, e a largura pode mudar em projeto especial.",
+    "md": "Nas esteiras móveis de linha da Demakine, 50 cm. Esteiras de triagem usam 90 cm ou 1 m, e a largura pode mudar em projeto especial."
+   }
+  ],
+  "cta": {
+   "title": "Peça a indicação da correia certa",
+   "blocks": [
+    {
+     "t": "p",
+     "md": "Mande a foto do material e do local. A engenharia indica o tipo de correia, a largura e a inclinação de trabalho junto com o orçamento."
+    }
+   ],
+   "contact": "(19) 3033-9397 · vendas@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/correia-transportadora#servico",
+    "url": "https://www.demakine.com.br/correia-transportadora",
+    "name": "Correia transportadora: tipos, aplicações e reposição",
+    "description": "Correia transportadora lisa, taliscada, em V, PVC sanitária, atóxica, de borracha reforçada ou modular: qual usar em cada material e reposição.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "correia transportadora"
+   }
+  ],
+  "media": [
+   {
+    "t": "img",
+    "src": "/img/produtos/esteira-transportadora-para-granel/1.webp",
+    "alt": "Correia transportadora em V com taliscas para granel",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "t": "img",
+    "src": "/img/produtos/esteira-transportadora-para-reciclagem-triagem/1.webp",
+    "alt": "Correia transportadora de borracha lisa preta para triagem",
+    "w": 540,
+    "h": 540
+   }
+  ]
+ },
+ {
   "slug": "elevador-de-canecas",
   "kind": "comercial",
   "title": "Elevador de Canecas para Grãos e Granel | Demakine",
@@ -113,7 +649,7 @@
      },
      {
       "t": "p",
-      "md": "Ficha técnica, fotos 360° e peças na [página do produto](/produtos/elevador-de-canecas)."
+      "md": "Ficha técnica, fotos 360° e peças na [página do produto](/produtos/elevador-de-canecas). Canecas de reposição em [canecas para elevador](/canecas-para-elevador)."
      }
     ]
    },
@@ -210,8 +746,8 @@
    },
    {
     "q": "O elevador chega montado?",
-    "a": "Chega em módulos de 2 m e é montado no local.",
-    "md": "Chega em módulos de 2 m e é montado no local."
+    "a": "Chega em módulos de 2 m e é montado no local. Veja o que preparar em instalação de esteira transportadora.",
+    "md": "Chega em módulos de 2 m e é montado no local. Veja o que preparar em [instalação de esteira transportadora](/instalacao-de-esteira-transportadora)."
    }
   ],
   "cta": {
@@ -1126,7 +1662,7 @@
      },
      {
       "t": "p",
-      "md": "Aço carbono com pintura PU para ambiente seco. **Galvanizado** para umidade e fertilizante. **Inox** para alimento, farmacêutico e lavagem."
+      "md": "Aço carbono com pintura PU para ambiente seco. **Galvanizado** para umidade e fertilizante. [Esteira transportadora inox](/esteira-transportadora-inox) para alimento, farmacêutico e lavagem."
      },
      {
       "t": "h3",
@@ -1296,6 +1832,263 @@
   ]
  },
  {
+  "slug": "esteira-transportadora-inox",
+  "kind": "comercial",
+  "title": "Esteira Transportadora Inox para Alimentos | Demakine",
+  "description": "Esteira transportadora em aço inox com correia sanitária ou atóxica para alimentos, ração e farmacêutico. Inclinada, horizontal ou taliscada, sob medida.",
+  "h1": "Esteira transportadora inox para indústria alimentícia",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Esteiras Transportadoras",
+    "/esteiras-transportadoras"
+   ],
+   [
+    "Esteira Inox",
+    "/esteira-transportadora-inox"
+   ]
+  ],
+  "items": [],
+  "heroImage": "/img/projetos/aco-inox-fixa-correia-taliscada/1.webp",
+  "heroNote": "resposta em até 1 dia útil",
+  "intro": [
+   {
+    "t": "p",
+    "md": "Na indústria de alimentos, ração e farmacêutica, a esteira precisa de material de contato adequado, limpeza fácil e transporte suave. A **esteira transportadora inox** da Demakine junta estrutura em aço inox com a correia certa para o produto: PVC sanitária, atóxica, taliscada ou modular."
+   },
+   {
+    "t": "p",
+    "md": "Cada esteira inox é projetada pela engenharia da fábrica em Limeira/SP para o seu produto, o seu layout e a sua rotina de higienização."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Quando a esteira precisa ser de inox",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Situação",
+       "Por que inox"
+      ],
+      "rows": [
+       [
+        "Contato com alimento ou ração",
+        "Não oxida e não contamina o produto"
+       ],
+       [
+        "Lavagem frequente ou ambiente úmido",
+        "Resiste à água e aos produtos de limpeza"
+       ],
+       [
+        "Farmacêutico e embalados sensíveis",
+        "Superfície fácil de inspecionar e higienizar"
+       ],
+       [
+        "Material corrosivo (sal, alguns químicos)",
+        "Dura mais que aço carbono pintado"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Para ambiente externo e úmido **sem** contato com alimento, a estrutura **galvanizada** costuma resolver com custo menor. Para ambiente seco, aço carbono com pintura PU. A engenharia indica o material no orçamento."
+     }
+    ]
+   },
+   {
+    "title": "Correia para esteira inox",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Correia",
+       "Indicada para"
+      ],
+      "rows": [
+       [
+        "PVC sanitária branca",
+        "Alimento embalado, hortifrúti e linhas com limpeza frequente"
+       ],
+       [
+        "Atóxica",
+        "Alimento sem embalagem e seleção de fruta e legume"
+       ],
+       [
+        "Taliscada",
+        "Subida de produto solto, como grão, farelo e ração"
+       ],
+       [
+        "Modular / de grade",
+        "Lavagem e drenagem no próprio equipamento"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Veja todos os tipos em [correia transportadora](/correia-transportadora)."
+     }
+    ]
+   },
+   {
+    "title": "Configurações já fabricadas em inox",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Esteira em aço inox com correia taliscada:** para elevar produto solto em ambiente sanitário.",
+        "sub": []
+       },
+       {
+        "md": "**Esteira inclinada em inox com torre de sustentação:** elevação até o ponto de alimentação de outra máquina.",
+        "sub": []
+       },
+       {
+        "md": "**Esteira inclinada com correia PVC sanitária:** produto embalado em subida.",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Fotos e desenhos em [projetos especiais](/projetos-especiais)."
+     }
+    ]
+   },
+   {
+    "title": "Outros equipamentos Demakine em inox",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "[Rosca transportadora](/produtos/rosca-transportadora) com helicoide e estrutura em inox, para ração e alimento que exigem higienização.",
+        "sub": []
+       },
+       {
+        "md": "[Elevador de canecas](/elevador-de-canecas) em inox, para açúcar, sal, farinha, cacau e cereais.",
+        "sub": []
+       },
+       {
+        "md": "[Esteira para frutas e legumes](/produtos/esteira-para-transporte-de-frutas-e-legumes), para cooperativas, hortifrútis e CEASAs.",
+        "sub": []
+       },
+       {
+        "md": "[Esteira para cesta básica](/produtos/esteira-transportadora-para-cesta-basica), para montagem de kits em linha.",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Veja também o segmento de [alimentos e ração](/segmentos/alimentos-e-racao) e o [farmacêutico](/segmentos/farmaceutico)."
+     }
+    ]
+   },
+   {
+    "title": "O que entra no projeto de uma esteira inox",
+    "blocks": [
+     {
+      "t": "ol",
+      "items": [
+       {
+        "md": "Produto: embalado ou a granel, peso, se amassa e se toca a correia.",
+        "sub": []
+       },
+       {
+        "md": "**Limpeza:** frequência e método (seco, úmido, lavagem com água). Acesso e drenagem entram no projeto, não depois.",
+        "sub": []
+       },
+       {
+        "md": "**Layout:** comprimento, altura de entrada e saída, curvas e mudanças de nível.",
+        "sub": []
+       },
+       {
+        "md": "**Ritmo:** o inversor de velocidade ajusta a esteira ao ritmo da equipe ou da máquina seguinte.",
+        "sub": []
+       },
+       {
+        "md": "**Segurança:** informe os requisitos de NR-12 da planta para que entrem no projeto.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "A Demakine fabrica esteira transportadora em aço inox?",
+    "a": "Sim. A estrutura em inox é feita sob medida, com correia sanitária, atóxica, taliscada ou modular conforme o produto.",
+    "md": "Sim. A estrutura em inox é feita sob medida, com correia sanitária, atóxica, taliscada ou modular conforme o produto."
+   },
+   {
+    "q": "Esteira inox serve para ração?",
+    "a": "Sim. Para ração e farelo a granel em subida, a correia taliscada segura o produto; para ração ensacada, a correia lisa ou corrugada atende.",
+    "md": "Sim. Para ração e farelo a granel em subida, a correia taliscada segura o produto; para ração ensacada, a correia lisa ou corrugada atende."
+   },
+   {
+    "q": "Qual a diferença entre correia sanitária e atóxica?",
+    "a": "A sanitária é lisa e clara, fácil de limpar, indicada para alimento embalado e hortifrúti. A atóxica é para alimento que toca a correia sem embalagem.",
+    "md": "A sanitária é lisa e clara, fácil de limpar, indicada para alimento embalado e hortifrúti. A atóxica é para alimento que toca a correia sem embalagem."
+   },
+   {
+    "q": "Esteira galvanizada pode substituir a inox?",
+    "a": "Em ambiente úmido sem contato com alimento, sim. Onde há contato com alimento ou exigência sanitária, o indicado é inox.",
+    "md": "Em ambiente úmido sem contato com alimento, sim. Onde há contato com alimento ou exigência sanitária, o indicado é inox."
+   },
+   {
+    "q": "Dá para regular a velocidade da esteira inox?",
+    "a": "Sim, com inversor de frequência, padrão em linhas de seleção, inspeção e montagem.",
+    "md": "Sim, com inversor de frequência, padrão em linhas de seleção, inspeção e montagem."
+   }
+  ],
+  "cta": {
+   "title": "Peça o projeto da sua esteira inox",
+   "blocks": [
+    {
+     "t": "p",
+     "md": "Informe o produto, a capacidade por hora, as dimensões disponíveis e a rotina de limpeza."
+    }
+   ],
+   "contact": "(19) 3033-9397 · vendas@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/esteira-transportadora-inox#servico",
+    "url": "https://www.demakine.com.br/esteira-transportadora-inox",
+    "name": "Esteira transportadora inox para indústria alimentícia",
+    "description": "Esteira transportadora em aço inox com correia sanitária ou atóxica para alimentos, ração e farmacêutico. Inclinada, horizontal ou taliscada, sob medida.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "esteira transportadora inox"
+   }
+  ],
+  "media": [
+   {
+    "t": "video",
+    "id": "j53AoWVr1D8"
+   },
+   {
+    "t": "img",
+    "src": "/img/projetos-3d/09.webp",
+    "alt": "Projeto de esteira transportadora inox inclinada com torre",
+    "w": 1600,
+    "h": 1280
+   }
+  ]
+ },
+ {
   "slug": "esteira-transportadora-para-granel",
   "kind": "comercial",
   "title": "Esteira Transportadora para Granel e Grãos | Demakine",
@@ -1389,7 +2182,7 @@
      },
      {
       "t": "p",
-      "md": "Para material pesado e abrasivo em subida forte, veja a [esteira taliscada](/esteira-taliscada)."
+      "md": "Para material pesado e abrasivo em subida forte, veja a [esteira taliscada](/esteira-taliscada). Para escolher outro tipo de correia, veja [correia transportadora](/correia-transportadora)."
      }
     ]
    },
@@ -1524,7 +2317,7 @@
      },
      {
       "t": "p",
-      "md": "Veja em [projetos especiais](/projetos-especiais)."
+      "md": "Veja em [projetos especiais](/projetos-especiais) e [esteira transportadora sob medida](/esteira-transportadora-sob-medida)."
      }
     ]
    },
@@ -2207,6 +3000,305 @@
      "name": "Brasil"
     },
     "serviceType": "esteira transportadora preço"
+   }
+  ]
+ },
+ {
+  "slug": "esteira-transportadora-sob-medida",
+  "kind": "comercial",
+  "title": "Esteira Transportadora Sob Medida: Projeto | Demakine",
+  "description": "Esteira transportadora sob medida: projeto da engenharia Demakine para o seu material, layout e capacidade. Inox, galvanizada, em Z, com moega e mais.",
+  "h1": "Esteira transportadora sob medida, do projeto à fabricação",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Esteiras Transportadoras",
+    "/esteiras-transportadoras"
+   ],
+   [
+    "Esteira Sob Medida",
+    "/esteira-transportadora-sob-medida"
+   ]
+  ],
+  "items": [],
+  "heroImage": "/img/projetos-3d/01.webp",
+  "heroNote": "resposta em até 1 dia útil",
+  "intro": [
+   {
+    "t": "p",
+    "md": "Nem toda operação cabe num equipamento de catálogo. Desnível em escada, moega para pá carregadeira, dois lances com descarga em sequência, ambiente sanitário, material abrasivo: nesses casos, a resposta é uma **esteira transportadora sob medida**."
+   },
+   {
+    "t": "p",
+    "md": "A Demakine tem engenharia própria em Limeira/SP e desenha cada projeto desde o início, a partir do material, do espaço e da capacidade da sua operação. Projeto, fabricação e teste ficam na mesma fábrica."
+   }
+  ],
+  "sections": [
+   {
+    "title": "O que pode ser feito sob medida",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Necessidade",
+       "Solução já fabricada"
+      ],
+      "rows": [
+       [
+        "Ganhar altura em espaço curto",
+        "Esteira em Z: elevação em dois estágios com ponta horizontal de descarga"
+       ],
+       [
+        "Receber de pá carregadeira",
+        "**Moega de recebimento** com esteira inclinada, ou esteira longa sobre pórticos treliçados"
+       ],
+       [
+        "Volume e material específicos",
+        "**Granel com moega especial**, dimensionada para o volume e o material"
+       ],
+       [
+        "Material abrasivo e regime pesado",
+        "Granel reforçada"
+       ],
+       [
+        "Operação externa e ambiente agressivo",
+        "Galvanizada, com correia lisa ou taliscada"
+       ],
+       [
+        "Ambiente sanitário e alimentício",
+        "**Aço inox** com correia taliscada. Veja [esteira transportadora inox](/esteira-transportadora-inox)"
+       ],
+       [
+        "Queda de material em subida de alto volume",
+        "**Guias laterais** na elevação"
+       ],
+       [
+        "Vencer desnível de escada",
+        "Esteira para escada"
+       ],
+       [
+        "Carregamento contínuo de caminhão",
+        "Dalla reforçada com guias laterais"
+       ],
+       [
+        "Desviar fluxo na linha",
+        "Desvio com trilho flow rack"
+       ],
+       [
+        "Conferência de produção",
+        "Contador de sacos e esteira de inspeção com corrimão"
+       ],
+       [
+        "Transporte sobre a água",
+        "Balsa com moega, rosca transportadora e motor de popa"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Fotos e desenhos em [projetos especiais](/projetos-especiais)."
+     }
+    ]
+   },
+   {
+    "title": "Como funciona o projeto sob medida",
+    "blocks": [
+     {
+      "t": "ol",
+      "items": [
+       {
+        "md": "Entendimento da operação: material, capacidade, espaço disponível, condições de trabalho e objetivo.",
+        "sub": []
+       },
+       {
+        "md": "**Projeto pela engenharia interna:** dimensões, estrutura, correia, motorização e segurança, desenhados do zero.",
+        "sub": []
+       },
+       {
+        "md": "**Desenho para aprovação** antes de qualquer corte de aço.",
+        "sub": []
+       },
+       {
+        "md": "Fabricação na unidade de Limeira/SP.",
+        "sub": []
+       },
+       {
+        "md": "Teste de funcionamento antes do envio.",
+        "sub": []
+       },
+       {
+        "md": "**Entrega em todo o Brasil**, com [assistência técnica](/assistencia-tecnica) e peças de reposição.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Materiais e acabamentos",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Aço carbono com pintura PU, para ambiente seco",
+        "sub": []
+       },
+       {
+        "md": "**Galvanizado**, para operação externa e umidade",
+        "sub": []
+       },
+       {
+        "md": "**Aço inox**, para alimento, farmacêutico e lavagem",
+        "sub": []
+       },
+       {
+        "md": "**Alumínio, borracha** e outros materiais conforme a aplicação",
+        "sub": []
+       },
+       {
+        "md": "**Correia** escolhida pelo material: lisa, taliscada, em V, PVC sanitária, atóxica, borracha reforçada ou modular. Veja [correia transportadora](/correia-transportadora)",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "O que enviar para começar",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "O que vai ser transportado (com foto, se possível)",
+        "sub": []
+       },
+       {
+        "md": "Capacidade no pico, em t/h, sacos por minuto ou caixas por hora",
+        "sub": []
+       },
+       {
+        "md": "Medidas do local: comprimento, altura de entrada e de saída, obstáculos",
+        "sub": []
+       },
+       {
+        "md": "Ambiente: seco, úmido, externo, sanitário",
+        "sub": []
+       },
+       {
+        "md": "Tensão elétrica disponível",
+        "sub": []
+       },
+       {
+        "md": "Equipamentos antes e depois da esteira",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Quanto mais concreto o dado, mais preciso o projeto. Fotos e vídeo do local ajudam muito."
+     }
+    ]
+   },
+   {
+    "title": "Sob medida ou modelo de linha?",
+    "blocks": [
+     {
+      "t": "p",
+      "md": "Se o seu caso cabe num modelo de linha, ele sai mais rápido e geralmente mais barato. Veja primeiro as [esteiras transportadoras](/esteiras-transportadoras) de linha e o [configurador de esteiras](/ferramentas). Os modelos de linha também aceitam ajuste de comprimento, largura de correia e motorização."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "A Demakine fabrica esteira transportadora sob medida?",
+    "a": "Sim. A engenharia própria projeta a esteira para o seu material, espaço e capacidade, e a fábrica em Limeira/SP fabrica e testa antes do envio.",
+    "md": "Sim. A engenharia própria projeta a esteira para o seu material, espaço e capacidade, e a fábrica em Limeira/SP fabrica e testa antes do envio."
+   },
+   {
+    "q": "Quanto custa uma esteira transportadora sob medida?",
+    "a": "Depende do comprimento, da largura da correia, da estrutura, da motorização e dos acessórios. Veja os fatores em esteira transportadora: preço.",
+    "md": "Depende do comprimento, da largura da correia, da estrutura, da motorização e dos acessórios. Veja os fatores em [esteira transportadora: preço](/esteira-transportadora-preco)."
+   },
+   {
+    "q": "Vocês enviam o desenho antes de fabricar?",
+    "a": "Sim. O desenho da engenharia é feito antes de qualquer corte de aço, para conferir o encaixe no seu layout.",
+    "md": "Sim. O desenho da engenharia é feito antes de qualquer corte de aço, para conferir o encaixe no seu layout."
+   },
+   {
+    "q": "A esteira sob medida pode ser integrada a outros equipamentos?",
+    "a": "Sim. A Demakine projeta linhas com esteira, rosca, elevador e costura de sacaria a partir da mesma fábrica.",
+    "md": "Sim. A Demakine projeta linhas com esteira, rosca, elevador e costura de sacaria a partir da mesma fábrica."
+   },
+   {
+    "q": "Atendem fora de São Paulo?",
+    "a": "Sim. A Demakine entrega em todo o Brasil e tem parcerias técnicas em todo o território nacional.",
+    "md": "Sim. A Demakine entrega em todo o Brasil e tem parcerias técnicas em todo o território nacional."
+   }
+  ],
+  "cta": {
+   "title": "Conte o seu processo para a engenharia",
+   "blocks": [],
+   "contact": "(19) 3033-9397 · vendas@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/esteira-transportadora-sob-medida#servico",
+    "url": "https://www.demakine.com.br/esteira-transportadora-sob-medida",
+    "name": "Esteira transportadora sob medida, do projeto à fabricação",
+    "description": "Esteira transportadora sob medida: projeto da engenharia Demakine para o seu material, layout e capacidade. Inox, galvanizada, em Z, com moega e mais.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "esteira transportadora sob medida"
+   }
+  ],
+  "media": [
+   {
+    "t": "img",
+    "src": "/img/projetos/esteira-em-z/1.webp",
+    "alt": "Esteira em Z",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "t": "img",
+    "src": "/img/projetos/granel-reforcada/1.webp",
+    "alt": "Esteira para granel reforçada",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "t": "img",
+    "src": "/img/projetos/galvanizada-correia-lisa/1.webp",
+    "alt": "Esteira galvanizada com correia lisa",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "t": "img",
+    "src": "/img/projetos/aco-inox-fixa-correia-taliscada/1.webp",
+    "alt": "Esteira em aço inox com correia taliscada",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "t": "img",
+    "src": "/img/projetos/dalla-com-guias-laterais/1.webp",
+    "alt": "Esteira Dalla com guias laterais",
+    "w": 1080,
+    "h": 1080
    }
   ]
  },
@@ -3017,6 +4109,763 @@
   ]
  },
  {
+  "slug": "informacoes",
+  "kind": "indice",
+  "title": "Informações sobre Esteiras, Roscas e Elevadores | Demakine",
+  "description": "Guias da Demakine sobre esteiras transportadoras, roscas, elevadores e costura de sacaria: tipos, preço, cálculo, correias, instalação e manutenção.",
+  "h1": "Informações sobre esteiras, roscas, elevadores e costura de sacaria",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Informações",
+    "/informacoes"
+   ]
+  ],
+  "items": [],
+  "intro": [
+   {
+    "t": "p",
+    "md": "Guias da fábrica Demakine para quem vai escolher, orçar, instalar ou manter equipamentos de movimentação de carga. Cada página responde a uma dúvida específica, com as especificações dos nossos modelos."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Esteiras transportadoras",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "[Esteiras transportadoras](/esteiras-transportadoras): tipos, modelos e como escolher.",
+        "sub": []
+       },
+       {
+        "md": "[Esteira transportadora: preço](/esteira-transportadora-preco): o que define o valor e como pedir orçamento.",
+        "sub": []
+       },
+       {
+        "md": "[Esteira transportadora industrial](/esteira-transportadora-industrial): para linha de produção, expedição e triagem.",
+        "sub": []
+       },
+       {
+        "md": "[Esteira para carga e descarga de caminhão](/esteira-para-carga-e-descarga-de-caminhao): sacaria, granel e caixas na doca.",
+        "sub": []
+       },
+       {
+        "md": "[Esteira transportadora inox](/esteira-transportadora-inox): para indústria alimentícia, ração e farmacêutico.",
+        "sub": []
+       },
+       {
+        "md": "[Esteira transportadora sob medida](/esteira-transportadora-sob-medida): projeto da engenharia para o que não cabe no catálogo.",
+        "sub": []
+       },
+       {
+        "md": "[Correia transportadora](/correia-transportadora): tipos de correia e qual usar em cada material.",
+        "sub": []
+       },
+       {
+        "md": "[Fabricante de esteira transportadora](/fabricante-de-esteira-transportadora): a fábrica Demakine em Limeira/SP.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Esteiras por aplicação",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "[Esteira transportadora para granel](/esteira-transportadora-para-granel): grãos, adubo, areia e brita com correia em V.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Roscas transportadoras",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "[Roscas transportadoras](/roscas-transportadoras): modelos, capacidade por diâmetro e aplicações.",
+        "sub": []
+       },
+       {
+        "md": "[Rosca chupim](/rosca-chupim): rosca móvel para tulha, silo e carreta.",
+        "sub": []
+       },
+       {
+        "md": "[Rosca transportadora para grãos](/rosca-transportadora-para-graos): milho, soja e ração na fazenda e na cerealista.",
+        "sub": []
+       },
+       {
+        "md": "[Rosca transportadora: preço](/rosca-transportadora-preco): o que muda o valor.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Elevadores",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "[Elevadores para grãos e sacaria](/elevadores): elevador de canecas e elevador de sacaria.",
+        "sub": []
+       },
+       {
+        "md": "[Elevador de canecas](/elevador-de-canecas): transporte vertical de granel até 30 m e 100 t/h.",
+        "sub": []
+       },
+       {
+        "md": "[Canecas para elevador](/canecas-para-elevador): reposição de canecas para elevador de grãos.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Costura e ensaque",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "[Máquinas de costurar sacos](/maquinas-de-costurar-sacos): modelos portáteis e sistemas de costura.",
+        "sub": []
+       },
+       {
+        "md": "[Máquina de costurar sacos: preço](/maquina-de-costurar-sacos-preco): o que define o valor.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Instalação e manutenção",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "[Instalação de esteira transportadora](/instalacao-de-esteira-transportadora): o que preparar antes da entrega.",
+        "sub": []
+       },
+       {
+        "md": "[Manutenção de esteira transportadora](/manutencao-de-esteira-transportadora): checklist, falhas comuns e peças.",
+        "sub": []
+       },
+       {
+        "md": "[Assistência técnica](/assistencia-tecnica): chamado, peças de reposição e manutenção preventiva.",
+        "sub": []
+       },
+       {
+        "md": "[Downloads](/downloads): catálogo, checklists e guia de correias em PDF.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "faq": [],
+  "cta": {
+   "title": "Não encontrou o que procura?",
+   "blocks": [
+    {
+     "t": "p",
+     "md": "Descreva o material, a distância e a altura. A engenharia indica o equipamento certo."
+    }
+   ],
+   "contact": "(19) 3033-9397 · vendas@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "CollectionPage",
+    "@id": "https://www.demakine.com.br/informacoes#pagina",
+    "url": "https://www.demakine.com.br/informacoes",
+    "name": "Informações sobre esteiras, roscas, elevadores e costura de sacaria",
+    "description": "Guias da Demakine sobre esteiras transportadoras, roscas, elevadores e costura de sacaria: tipos, preço, cálculo, correias, instalação e manutenção.",
+    "isPartOf": {
+     "@id": "https://www.demakine.com.br/#website"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "instalacao-de-esteira-transportadora",
+  "kind": "comercial",
+  "title": "Instalação de Esteira Transportadora: Checklist | Demakine",
+  "description": "O que deixar pronto antes da esteira transportadora chegar: espaço, piso, ponto elétrico, acesso e pontos de carga. Checklist da fábrica Demakine.",
+  "h1": "Instalação de esteira transportadora: o que preparar antes da entrega",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Informações",
+    "/informacoes"
+   ],
+   [
+    "Instalação de Esteira",
+    "/instalacao-de-esteira-transportadora"
+   ]
+  ],
+  "items": [],
+  "heroNote": "resposta em até 1 dia útil",
+  "intro": [
+   {
+    "t": "p",
+    "md": "Quando o local está preparado, a esteira transportadora entra em operação no mesmo dia da chegada. Quando não está, a máquina espera dias por um ponto elétrico, um portão estreito ou uma moega que ninguém previu."
+   },
+   {
+    "t": "p",
+    "md": "Esta é a lista que a Demakine passa ao cliente no fechamento do pedido, para esteiras, roscas e elevadores."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Esteira transportadora: checklist de instalação",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "#",
+       "O que preparar",
+       "Por quê"
+      ],
+      "rows": [
+       [
+        "1",
+        "**Espaço e altura livre:** comprimento total com a estrutura, área para operar em volta e altura livre até telhado, viga ou tubulação no ponto de descarga",
+        "Esteira inclinada sobe a ponta: falta de altura obriga a trabalhar com ângulo menor"
+       ],
+       [
+        "2",
+        "**Piso firme e nivelado** nos pés de apoio",
+        "Piso irregular desalinha a correia e faz a estrutura trabalhar torcida"
+       ],
+       [
+        "3",
+        "**Ponto elétrico** na tensão do pedido, com disjuntor e aterramento",
+        "O motor sai de fábrica na tensão informada: confirme se a rede é trifásica antes da fabricação"
+       ],
+       [
+        "4",
+        "**Acesso para a descarga:** portão, corredor e pé-direito do caminho até o ponto de montagem",
+        "Equipamento longo pode chegar em partes"
+       ],
+       [
+        "5",
+        "**Pontos de entrada e saída definidos:** onde o produto entra e onde cai",
+        "Moega, mesa de alimentação ou bica de descarga precisam estar previstas antes de fixar a esteira"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Rosca transportadora: checklist de instalação",
+    "blocks": [
+     {
+      "t": "ol",
+      "items": [
+       {
+        "md": "Espaço para o tubo e a boca de carga: confira o vão do tubo inteiro e a posição das bocas de carga e de descarga.",
+        "sub": []
+       },
+       {
+        "md": "**Base firme nos apoios:** apoios nivelados evitam esforço no eixo e desgaste desigual no helicoide.",
+        "sub": []
+       },
+       {
+        "md": "**Ponto elétrico na tensão correta:** disjuntor, aterramento e tensão conferidos antes da entrega do motor. Sem rede perto do silo, peça a versão com **tomada de força para trator**.",
+        "sub": []
+       },
+       {
+        "md": "**Altura livre e acesso** até o ponto de descarga e o caminho até o local de montagem.",
+        "sub": []
+       },
+       {
+        "md": "**Alimentação constante:** defina como o produto chega à moega. Alimentação irregular derruba a vazão.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Elevador de canecas: checklist de instalação",
+    "blocks": [
+     {
+      "t": "ol",
+      "items": [
+       {
+        "md": "Altura livre confirmada: do piso até a estrutura mais baixa acima do ponto de instalação.",
+        "sub": []
+       },
+       {
+        "md": "**Base e fixação:** piso firme, fixação prevista e amarração da estrutura quando a altura pede.",
+        "sub": []
+       },
+       {
+        "md": "**Ponto elétrico:** motor, disjuntor e aterramento conforme a rede da planta.",
+        "sub": []
+       },
+       {
+        "md": "**Acesso para montagem:** o elevador chega em partes (módulos de 2 m entre a cabeça e a base). Confira acesso, espaço de içamento e área de montagem.",
+        "sub": []
+       },
+       {
+        "md": "**Pontos de carga e descarga:** defina a moega no pé e o destino no topo antes de fixar. A altura útil considera onde o produto cai, não só o topo do equipamento.",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Veja o [elevador de canecas](/elevador-de-canecas)."
+     }
+    ]
+   },
+   {
+    "title": "Antes da partida",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Teste de fábrica:** nenhuma máquina Demakine sai da fábrica sem teste de funcionamento.",
+        "sub": []
+       },
+       {
+        "md": "**Sentido de giro:** confira na primeira partida, com a esteira vazia. Para reverter, coloque a chave em 0, espere parar e só então reverta.",
+        "sub": []
+       },
+       {
+        "md": "**Primeira carga:** comece com carga leve e observe alinhamento da correia, ruído e aquecimento.",
+        "sub": []
+       },
+       {
+        "md": "**Proteções:** todas no lugar antes de liberar a operação. Informe no pedido os requisitos de NR-12 da sua planta.",
+        "sub": []
+       },
+       {
+        "md": "**Equipe:** treine quem vai operar no [checklist diário de manutenção](/manutencao-de-esteira-transportadora).",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Montagem no local",
+    "blocks": [
+     {
+      "t": "p",
+      "md": "Equipamentos maiores chegam em partes e são montados no local conforme a orientação que a Demakine envia junto com a máquina."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "A esteira transportadora chega pronta para usar?",
+    "a": "Sim. Nada sai da fábrica sem teste de funcionamento. Equipamentos maiores podem chegar em partes e são montados conforme a orientação enviada junto.",
+    "md": "Sim. Nada sai da fábrica sem teste de funcionamento. Equipamentos maiores podem chegar em partes e são montados conforme a orientação enviada junto."
+   },
+   {
+    "q": "Que tensão elétrica a esteira precisa?",
+    "a": "Os motores saem em 220, 380 ou 440 V trifásico e, em casos especiais, monofásico. Informe a rede da planta no pedido.",
+    "md": "Os motores saem em 220, 380 ou 440 V trifásico e, em casos especiais, monofásico. Informe a rede da planta no pedido."
+   },
+   {
+    "q": "Preciso de base de concreto para instalar a esteira?",
+    "a": "As esteiras móveis trabalham sobre rodas e rodízios, em piso firme e nivelado. Esteiras fixas longas e elevadores pedem base e fixação previstas no projeto.",
+    "md": "As esteiras móveis trabalham sobre rodas e rodízios, em piso firme e nivelado. Esteiras fixas longas e elevadores pedem base e fixação previstas no projeto."
+   },
+   {
+    "q": "Quanto tempo leva a instalação?",
+    "a": "Com o local preparado, a esteira entra em operação no mesmo dia da chegada. Elevadores e projetos especiais montados em partes levam mais tempo.",
+    "md": "Com o local preparado, a esteira entra em operação no mesmo dia da chegada. Elevadores e projetos especiais montados em partes levam mais tempo."
+   }
+  ],
+  "cta": {
+   "title": "Planeje a instalação com a engenharia",
+   "blocks": [
+    {
+     "t": "p",
+     "md": "Envie a foto do local, as medidas e o ponto de entrada e de saída do produto. A engenharia confere o encaixe e envia o desenho dimensional antes da fabricação."
+    }
+   ],
+   "contact": "(19) 3033-9397 · vendas@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/instalacao-de-esteira-transportadora#servico",
+    "url": "https://www.demakine.com.br/instalacao-de-esteira-transportadora",
+    "name": "Instalação de esteira transportadora: o que preparar antes da entrega",
+    "description": "O que deixar pronto antes da esteira transportadora chegar: espaço, piso, ponto elétrico, acesso e pontos de carga. Checklist da fábrica Demakine.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "instalação de esteira transportadora"
+   }
+  ]
+ },
+ {
+  "slug": "manutencao-de-esteira-transportadora",
+  "kind": "comercial",
+  "form": "sac",
+  "title": "Manutenção de Esteira Transportadora e Peças | Demakine",
+  "description": "Manutenção de esteira transportadora: checklist diário, semanal e mensal, falhas comuns, peças de reposição e assistência técnica da fábrica Demakine.",
+  "h1": "Manutenção de esteira transportadora: rotina, falhas e peças",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Informações",
+    "/informacoes"
+   ],
+   [
+    "Manutenção de Esteira",
+    "/manutencao-de-esteira-transportadora"
+   ]
+  ],
+  "items": [],
+  "heroImage": "/img/site/assistencia-video.webp",
+  "heroNote": "SAC (19) 99941-4129",
+  "intro": [
+   {
+    "t": "p",
+    "md": "A maior parte das paradas de esteira que a assistência da Demakine atende poderia ter sido vista antes, numa volta rápida na máquina. **Manutenção de esteira transportadora** não exige equipe grande: exige rotina. Cinco minutos por dia, uma conferência por semana e uma revisão por mês evitam correia rompida, redutor queimado e linha parada no pico."
+   },
+   {
+    "t": "p",
+    "md": "Esta página reúne a rotina recomendada pela fábrica, as falhas mais comuns e como pedir peças e assistência."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Checklist de manutenção preventiva",
+    "blocks": [
+     {
+      "t": "h3",
+      "text": "Todo dia (5 minutos)"
+     },
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Olhar a correia procurando corte, rasgo e desgaste fora do normal",
+        "sub": []
+       },
+       {
+        "md": "Conferir se o raspador está encostado e se há acúmulo de material embaixo da esteira",
+        "sub": []
+       },
+       {
+        "md": "Ouvir ruído diferente em rolamento, motor e redutor com a máquina vazia",
+        "sub": []
+       },
+       {
+        "md": "Verificar se há produto vazando fora do ponto de descarga",
+        "sub": []
+       },
+       {
+        "md": "Checar se as proteções estão no lugar antes de liberar a operação",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Toda semana"
+     },
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Conferir tensionamento e alinhamento da correia, sem apertar mais do que o necessário",
+        "sub": []
+       },
+       {
+        "md": "Limpar tambor, roletes e a área do raspador",
+        "sub": []
+       },
+       {
+        "md": "Verificar o aperto dos parafusos da estrutura, dos mancais e da base do motor",
+        "sub": []
+       },
+       {
+        "md": "Conferir se a estrutura continua nivelada e apoiada",
+        "sub": []
+       },
+       {
+        "md": "Testar botoeira, parada de emergência e comando",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Todo mês"
+     },
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Lubrificar rolamentos e mancais conforme o manual",
+        "sub": []
+       },
+       {
+        "md": "Revisar o redutor: nível de óleo, vazamento e temperatura de trabalho",
+        "sub": []
+       },
+       {
+        "md": "Inspecionar a emenda da correia e programar a troca antes que rompa",
+        "sub": []
+       },
+       {
+        "md": "Revisar o motor: corrente, aquecimento, ventilação e fixação",
+        "sub": []
+       },
+       {
+        "md": "Registrar o que foi trocado e programar as peças de desgaste para a próxima safra",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "[Baixar o checklist em PDF](/downloads/checklist-manutencao-demakine.pdf), com folha de registro, para pendurar perto da máquina."
+     },
+     {
+      "t": "quote",
+      "md": "**Segurança:** qualquer inspeção com contato na máquina só com o equipamento desligado e bloqueado."
+     }
+    ]
+   },
+   {
+    "title": "Falhas comuns e o que fazer",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Sintoma",
+       "Causa provável",
+       "O que fazer"
+      ],
+      "rows": [
+       [
+        "Correia desalinhada, correndo para um lado",
+        "Piso irregular, estrutura torcida ou mancais desregulados",
+        "Nivelar a estrutura e realinhar pelos mancais de regulagem"
+       ],
+       [
+        "Correia patinando no tambor",
+        "Tensão baixa ou material grudado no tambor",
+        "Limpar o tambor e retensionar, sem exagerar"
+       ],
+       [
+        "Produto transbordando na lateral",
+        "Correia estreita para a carga ou alimentação em excesso",
+        "Regularizar a alimentação; rever a largura da correia"
+       ],
+       [
+        "Material voltando na subida",
+        "Correia lisa com material solto em inclinação",
+        "Trocar por correia taliscada ou em V, ou reduzir o ângulo"
+       ],
+       [
+        "Motor esquenta e desarma",
+        "Motor no limite, sobrecarga ou partida com carga",
+        "Reduzir a carga na partida; rever a motorização"
+       ],
+       [
+        "Ruído em rolete",
+        "Rolamento do rolete gasto ou travado",
+        "Trocar o rolete; rolete travado desgasta a correia"
+       ],
+       [
+        "Emenda abrindo",
+        "Fim da vida da emenda ou tensão excessiva",
+        "Programar a troca da correia antes que rompa"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Peças de reposição",
+    "blocks": [
+     {
+      "t": "p",
+      "md": "A Demakine fornece peças originais, com a especificação correta para cada modelo:"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Peça",
+       "Quando trocar"
+      ],
+      "rows": [
+       [
+        "Correia",
+        "Corte, rasgo, emenda abrindo ou desgaste da cobertura. Veja os tipos em [correia transportadora](/correia-transportadora)"
+       ],
+       [
+        "Roletes",
+        "Ruído, travamento ou folga"
+       ],
+       [
+        "Raspador",
+        "Quando deixa de encostar e o material acumula embaixo"
+       ],
+       [
+        "Rolamentos e mancais",
+        "Ruído, aquecimento ou folga"
+       ],
+       [
+        "Motorredutor",
+        "Aquecimento, vazamento de óleo ou ruído interno"
+       ],
+       [
+        "Itens de costura de sacaria",
+        "Agulhas, linha e fio. Veja [linha e fio para costura](/produtos/linha-fio-para-costura-de-sacaria)"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Para cotar, mande a foto da peça e da placa de identificação. A foto acelera o atendimento: com ela o técnico já identifica o modelo."
+     }
+    ]
+   },
+   {
+    "title": "Assistência técnica Demakine",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Manutenção e reparo:** diagnóstico e correção de falhas em esteiras, roscas, elevadores e máquinas de costura.",
+        "sub": []
+       },
+       {
+        "md": "**Manutenção preventiva:** planos de inspeção com alinhamento de correia, lubrificação, tensionamento e conferência elétrica.",
+        "sub": []
+       },
+       {
+        "md": "**Parcerias técnicas** em todo o Brasil, para atendimento onde a sua planta estiver.",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Para abrir o chamado, tenha em mãos: modelo e número de série, o sintoma (ruído, desalinhamento, superaquecimento, parada), há quanto tempo acontece e, se possível, foto ou vídeo do equipamento em operação."
+     },
+     {
+      "t": "p",
+      "md": "Atendimento de segunda a quinta, das 7h30 às 17h30, e sexta, das 7h30 às 16h30."
+     }
+    ]
+   },
+   {
+    "title": "Manutenção de outros equipamentos",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Rosca transportadora:** lubrificação mensal dos mancais e atenção a cabos de aço e roldanas do levante.",
+        "sub": []
+       },
+       {
+        "md": "**Elevador de canecas:** correia bem tensionada, rolamentos lubrificados e canecas em bom estado. Veja [canecas para elevador](/canecas-para-elevador).",
+        "sub": []
+       },
+       {
+        "md": "**Checklists por equipamento** (peneira de carvão, rosca chupim, esteira Dalla, elevador de canecas, elevador de sacaria) em [downloads](/downloads).",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Mais dicas no blog: [10 dicas para manutenção preventiva de esteiras transportadoras](/blog/10-dicas-para-manutencao-preventiva-de-esteiras-transportadoras)."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "De quanto em quanto tempo fazer a manutenção da esteira transportadora?",
+    "a": "Inspeção visual todo dia, conferência de correia, limpeza e parafusos toda semana, e lubrificação, redutor, motor e emenda da correia todo mês.",
+    "md": "Inspeção visual todo dia, conferência de correia, limpeza e parafusos toda semana, e lubrificação, redutor, motor e emenda da correia todo mês."
+   },
+   {
+    "q": "Como saber se a correia da esteira precisa ser trocada?",
+    "a": "Quando há corte, rasgo, desgaste fora do normal ou a emenda começa a abrir. Programe a troca antes que a correia rompa em operação.",
+    "md": "Quando há corte, rasgo, desgaste fora do normal ou a emenda começa a abrir. Programe a troca antes que a correia rompa em operação."
+   },
+   {
+    "q": "Por que a correia da esteira sai do lugar?",
+    "a": "Na maioria dos casos, por estrutura fora de nível ou mancais desregulados. Nivele a esteira e realinhe pelos mancais de regulagem.",
+    "md": "Na maioria dos casos, por estrutura fora de nível ou mancais desregulados. Nivele a esteira e realinhe pelos mancais de regulagem."
+   },
+   {
+    "q": "Como pedir peça de reposição?",
+    "a": "Mande a foto da peça e da placa do equipamento pelo WhatsApp (19) 99884-2717 ou pelo formulário da assistência técnica. A cotação sai direto com o SAC.",
+    "md": "Mande a foto da peça e da placa do equipamento pelo WhatsApp (19) 99884-2717 ou pelo formulário da assistência técnica. A cotação sai direto com o SAC."
+   }
+  ],
+  "cta": {
+   "title": "Precisa de manutenção ou de peça?",
+   "blocks": [],
+   "contact": "SAC (19) 99941-4129 · qualidade@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/manutencao-de-esteira-transportadora#servico",
+    "url": "https://www.demakine.com.br/manutencao-de-esteira-transportadora",
+    "name": "Manutenção de esteira transportadora: rotina, falhas e peças",
+    "description": "Manutenção de esteira transportadora: checklist diário, semanal e mensal, falhas comuns, peças de reposição e assistência técnica da fábrica Demakine.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "manutenção de esteira transportadora"
+   }
+  ]
+ },
+ {
   "slug": "maquina-de-costurar-sacos-preco",
   "kind": "comercial",
   "title": "Máquina de Costurar Sacos: Preço e Qual Escolher | Demakine",
@@ -3758,8 +5607,8 @@
    },
    {
     "q": "Qual rosca chupim comprar para descarregar carreta?",
-    "a": "O mais comum são roscas de 8″ a 10″, que movimentam de 25 a 50 t/h.",
-    "md": "O mais comum são roscas de 8″ a 10″, que movimentam de 25 a 50 t/h."
+    "a": "O mais comum são roscas de 8″ a 10″, que movimentam de 25 a 50 t/h. Veja rosca transportadora para grãos.",
+    "md": "O mais comum são roscas de 8″ a 10″, que movimentam de 25 a 50 t/h. Veja [rosca transportadora para grãos](/rosca-transportadora-para-graos)."
    },
    {
     "q": "Qual a diferença entre rosca chupim e rosca transportadora?",
@@ -3908,6 +5757,336 @@
    {
     "t": "video",
     "id": "7TZnY2zvgNo"
+   }
+  ]
+ },
+ {
+  "slug": "rosca-transportadora-para-graos",
+  "kind": "comercial",
+  "title": "Rosca Transportadora para Grãos, Milho e Ração | Demakine",
+  "description": "Rosca transportadora para grãos, milho, soja e ração: de 4″ a 16″, até 135 t/h, móvel com moega ou fixa, motor elétrico ou trator. Fábrica em Limeira/SP.",
+  "h1": "Rosca transportadora para grãos, milho e ração",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Roscas Transportadoras",
+    "/roscas-transportadoras"
+   ],
+   [
+    "Rosca para Grãos",
+    "/rosca-transportadora-para-graos"
+   ]
+  ],
+  "items": [],
+  "heroImage": "/img/produtos/rosca-transportadora/1.webp",
+  "heroNote": "resposta em até 1 dia útil",
+  "intro": [
+   {
+    "t": "p",
+    "md": "A **rosca transportadora para grãos** leva soja, milho, trigo, arroz, café e ração dentro de um tubo fechado, sem perda pelo vento e com pouca poeira. É o equipamento mais usado na fazenda e na cerealista para descarregar carreta, abastecer silo e tulha, recolher sobra e alimentar misturador."
+   },
+   {
+    "t": "p",
+    "md": "A Demakine fabrica roscas de **4″ a 16″**, com capacidade de **5 a 135 t/h**, móveis com moega e rodas ou fixas, com motor elétrico ou acionamento pelo trator."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Qual rosca para cada uso no agro",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Uso",
+       "Rosca indicada",
+       "Diâmetro comum"
+      ],
+      "rows": [
+       [
+        "Descarregar carreta",
+        "Rosca móvel com moega",
+        "8″ a 10″ (25 a 50 t/h)"
+       ],
+       [
+        "Puxar grão de tulha e silo, recolher sobra",
+        "[Rosca chupim](/rosca-chupim)",
+        "conforme o volume"
+       ],
+       [
+        "Abastecer silo e tulha",
+        "[Rosca helicoidal](/produtos/rosca-transportadora) móvel ou fixa",
+        "6″ a 12″"
+       ],
+       [
+        "Alimentar misturador de ração",
+        "Rosca fixa, com inversor para dosar",
+        "4″ a 6″"
+       ],
+       [
+        "Recebimento de safra em cerealista",
+        "Rosca fixa de alta capacidade",
+        "12″ a 16″"
+       ],
+       [
+        "Inspeção visual e limpeza frequente",
+        "[Calha transportadora](/calha-transportadora)",
+        "conforme projeto"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Capacidade por diâmetro",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Diâmetro",
+       "Capacidade",
+       "Uso típico"
+      ],
+      "rows": [
+       [
+        "4″",
+        "5 a 10 t/h",
+        "Pequena propriedade, ração, transferência curta"
+       ],
+       [
+        "6″",
+        "15 a 20 t/h",
+        "Fazenda, tulha, alimentação de misturador"
+       ],
+       [
+        "8″",
+        "25 a 30 t/h",
+        "Descarga de carreta, silo de médio porte"
+       ],
+       [
+        "10″",
+        "45 a 50 t/h",
+        "Cerealista, cooperativa"
+       ],
+       [
+        "12″",
+        "70 a 75 t/h",
+        "Recebimento de safra"
+       ],
+       [
+        "14″",
+        "90 a 100 t/h",
+        "Alto volume"
+       ],
+       [
+        "16″",
+        "125 a 135 t/h",
+        "Grandes unidades armazenadoras"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Referência para grão seco. A vazão cai com a inclinação e com a umidade."
+     }
+    ]
+   },
+   {
+    "title": "Altura de descarga: silo, tulha e carreta",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Modelo",
+       "Comprimento",
+       "Altura máxima",
+       "Altura mínima"
+      ],
+      "rows": [
+       [
+        "RTC5",
+        "5 m",
+        "3,5 m",
+        "1,8 m"
+       ],
+       [
+        "RTC6",
+        "6 m",
+        "4,1 m",
+        "1,9 m"
+       ],
+       [
+        "RTC8",
+        "8 m",
+        "5,5 m",
+        "2,0 m"
+       ],
+       [
+        "RTC10",
+        "10 m",
+        "6,9 m",
+        "2,2 m"
+       ],
+       [
+        "RTC12",
+        "12 m",
+        "8,3 m",
+        "2,5 m"
+       ],
+       [
+        "RTC15",
+        "15 m",
+        "10,4 m",
+        "2,8 m"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Meça a boca do silo ou da tulha e escolha o modelo com altura máxima acima dela."
+     }
+    ]
+   },
+   {
+    "title": "Como é a rosca Demakine para grãos",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Helicoide **laminado** para grão limpo; **temperado** quando passa adubo ou calcário na mesma rosca; **inox** para ração com exigência de higiene",
+        "sub": []
+       },
+       {
+        "md": "**Moega móvel** para receber da carreta ou da bica",
+        "sub": []
+       },
+       {
+        "md": "**Mancal intermediário a cada 3 m**, para o helicoide não raspar o tubo",
+        "sub": []
+       },
+       {
+        "md": "**Rodas e pneus aro 13″** e levante na catraca ou elétrico",
+        "sub": []
+       },
+       {
+        "md": "**Motor blindado** 220, 380 ou 440 V trifásico, ou monofásico 110/220 V",
+        "sub": []
+       },
+       {
+        "md": "**Tomada de força para trator (cardan)**, para silo e tulha longe da rede elétrica",
+        "sub": []
+       },
+       {
+        "md": "**Inversor de velocidade** opcional, para dosar a ração",
+        "sub": []
+       },
+       {
+        "md": "Pintura em PU e garantia de 12 meses",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Cuidados na safra",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Dimensione pelo **pico da colheita**, não pela média: rosca pequena vira fila de caminhão.",
+        "sub": []
+       },
+       {
+        "md": "Mantenha a **alimentação constante** na moega; entrada irregular derruba a vazão.",
+        "sub": []
+       },
+       {
+        "md": "**Lubrifique os mancais todo mês** e confira **cabos de aço e roldanas** do levante.",
+        "sub": []
+       },
+       {
+        "md": "Antes da safra, deixe **helicoide, mancais e rolamentos** de reposição em estoque.",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Roteiro completo no [checklist da rosca chupim em PDF](/downloads/checklist-manutencao-rosca-transportadora-chupim.pdf). Veja também a [linha agro](/agro) e o case de [recebimento e ensaque de grãos](/cases/recebimento-e-ensaque-de-graos)."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Qual rosca usar para descarregar carreta de grãos?",
+    "a": "O mais comum são roscas móveis de 8″ a 10″, que movimentam de 25 a 50 t/h. Confira pela quantidade de carretas por dia no pico da safra.",
+    "md": "O mais comum são roscas móveis de 8″ a 10″, que movimentam de 25 a 50 t/h. Confira pela quantidade de carretas por dia no pico da safra."
+   },
+   {
+    "q": "Qual a diferença entre rosca chupim e rosca transportadora?",
+    "a": "A rosca chupim é uma rosca móvel usada para puxar grão de tulha, silo e carreta e recolher sobra. A rosca transportadora helicoidal pode ser móvel ou fixa e atende transferências contínuas.",
+    "md": "A rosca chupim é uma rosca móvel usada para puxar grão de tulha, silo e carreta e recolher sobra. A rosca transportadora helicoidal pode ser móvel ou fixa e atende transferências contínuas."
+   },
+   {
+    "q": "A rosca para grãos pode ser ligada no trator?",
+    "a": "Sim. A opção de tomada de força (cardan) dispensa ponto elétrico perto do silo.",
+    "md": "Sim. A opção de tomada de força (cardan) dispensa ponto elétrico perto do silo."
+   },
+   {
+    "q": "Rosca transportadora quebra o grão?",
+    "a": "Pode quebrar grão sensível se a rotação ou o enchimento estiverem errados. Para semente e grão delicado, informe o produto para a engenharia ajustar a rosca ou indicar esteira.",
+    "md": "Pode quebrar grão sensível se a rotação ou o enchimento estiverem errados. Para semente e grão delicado, informe o produto para a engenharia ajustar a rosca ou indicar esteira."
+   },
+   {
+    "q": "A mesma rosca serve para milho e ração?",
+    "a": "Sim, desde que seja dimensionada para o material mais exigente. Ração com exigência de higiene pede helicoide inox.",
+    "md": "Sim, desde que seja dimensionada para o material mais exigente. Ração com exigência de higiene pede helicoide inox."
+   }
+  ],
+  "cta": {
+   "title": "Peça a rosca certa para a sua safra",
+   "blocks": [
+    {
+     "t": "p",
+     "md": "Informe o grão, a capacidade no pico, a altura do silo ou da tulha e a fonte de energia (rede ou trator)."
+    }
+   ],
+   "contact": "(19) 3033-9397 · vendas@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/rosca-transportadora-para-graos#servico",
+    "url": "https://www.demakine.com.br/rosca-transportadora-para-graos",
+    "name": "Rosca transportadora para grãos, milho e ração",
+    "description": "Rosca transportadora para grãos, milho, soja e ração: de 4″ a 16″, até 135 t/h, móvel com moega ou fixa, motor elétrico ou trator. Fábrica em Limeira/SP.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "rosca transportadora para grãos"
+   }
+  ],
+  "media": [
+   {
+    "t": "video",
+    "id": "IcCjsKHfVns"
+   },
+   {
+    "t": "img",
+    "src": "/img/produtos/rosca-transportadora-chupim/1.webp",
+    "alt": "Rosca chupim descarregando grão de tulha",
+    "w": 1080,
+    "h": 1080
    }
   ]
  },
@@ -4494,7 +6673,7 @@
       "t": "ul",
       "items": [
        {
-        "md": "**Agro e grãos:** descarga de carreta, transferência para silo e tulha, recolhimento de sobra. Veja a [linha agro](/agro).",
+        "md": "**Agro e grãos:** descarga de carreta, transferência para silo e tulha, recolhimento de sobra. Veja a [linha agro](/agro). Veja a [rosca transportadora para grãos](/rosca-transportadora-para-graos).",
         "sub": []
        },
        {

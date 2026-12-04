@@ -389,6 +389,13 @@ export default function Produto() {
                   Tirar dúvida de instalação
                 </BtnPrimary>
               </div>
+              {pt && (
+                <p className="mt-5 text-[14.5px] font-semibold">
+                  <Link href="/instalacao-de-esteira-transportadora" className="text-dm-blue hover:underline">
+                    Ver o guia completo de instalação
+                  </Link>
+                </p>
+              )}
             </Reveal>
 
             <Reveal i={1}>

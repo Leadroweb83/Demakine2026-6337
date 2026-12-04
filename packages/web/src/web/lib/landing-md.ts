@@ -26,7 +26,9 @@ export type Media = Extract<AntigoBlock, { t: "img" | "video" }>;
 
 export type LandingDoc = {
   slug: string;
-  kind: "categoria" | "comercial";
+  kind: "categoria" | "comercial" | "indice";
+  /** "sac": os botões levam ao chamado da assistência técnica, e a página não tem formulário de vendas */
+  form?: "sac";
   title: string;
   description: string;
   h1: string;
@@ -48,7 +50,7 @@ export type LandingDoc = {
 
 export type ParseResult = { doc: LandingDoc; droppedFaq: string[] };
 
-const isCtaLine = (md: string) => /^\*\*\[[^\]]+\]\(\/contato\?[^)]*\)\*\*/.test(md);
+const isCtaLine = (md: string) => /^\*\*\[[^\]]+\]\((\/contato\?|\/assistencia-tecnica#)[^)]*\)\*\*/.test(md);
 
 function frontmatter(raw: string): { meta: Record<string, string>; body: string } {
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?/);
@@ -194,7 +196,8 @@ export function parseLandingMd(raw: string, opts: { imageExists?: (path: string)
   return {
     doc: {
       slug,
-      kind: meta.tipo === "categoria" ? "categoria" : "comercial",
+      kind: meta.tipo === "categoria" || meta.tipo === "indice" ? meta.tipo : "comercial",
+      ...(meta.formulario === "sac" ? { form: "sac" as const } : {}),
       title: unquote(meta.title),
       description: unquote(meta.description),
       h1: unquote(meta.h1),

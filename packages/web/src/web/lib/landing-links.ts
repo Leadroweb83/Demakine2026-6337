@@ -20,6 +20,14 @@ export const WA: Record<string, string> = {
   "rosca-chupim": "Olá! Quero falar com um vendedor sobre rosca chupim.",
   "elevador-de-canecas": "Olá! Quero falar com um vendedor sobre elevador de canecas.",
   "esteira-transportadora-para-granel": "Olá! Quero falar com um vendedor sobre esteira para granel.",
+  "informacoes": "Olá! Quero falar com um vendedor sobre um equipamento.",
+  "correia-transportadora": "Olá! Quero falar com um vendedor sobre correia transportadora.",
+  "canecas-para-elevador": "Olá! Quero falar com um vendedor sobre canecas para elevador.",
+  "rosca-transportadora-para-graos": "Olá! Quero falar com um vendedor sobre rosca transportadora para grãos.",
+  "esteira-transportadora-sob-medida": "Olá! Quero falar com um vendedor sobre esteira transportadora sob medida.",
+  "esteira-transportadora-inox": "Olá! Quero falar com um vendedor sobre esteira transportadora inox.",
+  "manutencao-de-esteira-transportadora": "Olá! Preciso de assistência para a minha esteira transportadora.",
+  "instalacao-de-esteira-transportadora": "Olá! Quero falar com um vendedor sobre instalação de esteira transportadora.",
 };
 
 /** Página de categoria de cada categoria do catálogo (content.json), para breadcrumb, menu e rodapé. */
@@ -53,19 +61,24 @@ export const SOLUTIONS: { label: string; to: string }[] = [
   { label: "Esteira para carga e descarga", to: "/esteira-para-carga-e-descarga-de-caminhao" },
   { label: "Rosca transportadora: preço", to: "/rosca-transportadora-preco" },
   { label: "Máquina de costurar sacos: preço", to: "/maquina-de-costurar-sacos-preco" },
+  { label: "Informações", to: "/informacoes" },
 ];
 
 const ROLETES = "/produtos/esteira-de-roletes-livres";
 const clean = (path: string) => path.split("?")[0]!.replace(/\/+$/, "");
 
-/** Páginas que mostram os dois chamados (WhatsApp e orçamento): as 10 páginas próprias e a roletes livres. */
+/** Manutenção fala com o SAC (assistência técnica), então não mostra os chamados de vendedor. */
+const SAC_PAGES = new Set(["manutencao-de-esteira-transportadora"]);
+
+/** Páginas que mostram os dois chamados (WhatsApp e orçamento): as páginas próprias (menos a do SAC) e a roletes livres. */
 export function isVendorPage(path: string): boolean {
-  return clean(path).slice(1) in WA || clean(path) === ROLETES;
+  const slug = clean(path).slice(1);
+  return (slug in WA && !SAC_PAGES.has(slug)) || clean(path) === ROLETES;
 }
 
 /** Mensagem pronta do WhatsApp para a página, ou undefined fora dessas páginas. */
 export function vendorMessage(path: string): string | undefined {
   const c = clean(path);
   if (c === ROLETES) return "Olá! Quero falar com um vendedor sobre a Esteira de Roletes Livres.";
-  return WA[c.slice(1)];
+  return SAC_PAGES.has(c.slice(1)) ? undefined : WA[c.slice(1)];
 }
