@@ -3,14 +3,14 @@
   "path": "/nossos-produtos",
   "tipo": "page",
   "title": "Arquivo Páginas - Demakine",
-  "description": "Conheça a nossa página produtos.",
+  "description": "Lista de produtos do arquivo Demakine: esteiras, roscas, elevadores e outros equipamentos agroindustriais fabricados em Limeira/SP.",
   "h1": "Arquivo Páginas"
  },
  {
   "path": "/pagina-produtos",
   "tipo": "page",
   "title": "Página Produtos - Demakine",
-  "description": "Conheça todas as nossas linhas.",
+  "description": "Página de produtos do arquivo Demakine, fabricante de equipamentos agroindustriais para carga, descarga e transporte em Limeira/SP.",
   "h1": "Produtos"
  },
  {
@@ -86,7 +86,7 @@
  {
   "path": "/esteira-de-carregamento",
   "tipo": "page",
-  "title": "Esteira de Carregamento | Agilidade e Eficiência com a Demakine",
+  "title": "Esteira de Carregamento para Cargas | Demakine",
   "description": "Otimize suas operações logísticas com a esteira de carregamento Demakine. Soluções robustas e personalizadas.",
   "h1": "Esteira de Carregamento"
  },
@@ -100,7 +100,7 @@
  {
   "path": "/esteira-de-linha-de-producao",
   "tipo": "page",
-  "title": "Esteira de Linha de Produção | Soluções Personalizadas Demakine",
+  "title": "Esteira de Linha de Produção sob Medida | Demakine",
   "description": "Aumente a eficiência de sua fábrica com uma esteira de linha de produção da Demakine. Equipamentos sob medida. Solicite um orçamento!",
   "h1": "Esteira de Linha de Produção"
  },
@@ -163,7 +163,7 @@
  {
   "path": "/esteira-industrial",
   "tipo": "page",
-  "title": "Esteira Industrial | Eficiência e Durabilidade com a Demakine",
+  "title": "Esteira Industrial Durável | Demakine",
   "description": "Encontre a esteira industrial ideal na Demakine. Soluções sob medida e preço competitivo. Aumente a eficiência da sua produção!",
   "h1": "Esteira Industrial"
  },
@@ -177,7 +177,7 @@
  {
   "path": "/esteira-para-carregar-caminhao",
   "tipo": "page",
-  "title": "Esteira para Carregar Caminhão | Soluções de Logística Demakine",
+  "title": "Esteira para Carregar Caminhão | Demakine",
   "description": "Conheça a esteira para carregar caminhão da Demakine. Projetos sob medida para máxima eficiência logística. Solicite um orçamento!",
   "h1": "Esteira para Carregar Caminhão"
  },
@@ -226,7 +226,7 @@
  {
   "path": "/esteira-transportadora",
   "tipo": "page",
-  "title": "Esteira Transportadora | Personalização e Eficiência Demakine",
+  "title": "Esteira Transportadora sob Medida | Demakine",
   "description": "Adquira a melhor esteira transportadora com a Demakine. Alta eficiência e preço competitivo para sua indústria. Solicite um orçamento hoje!",
   "h1": "Esteira Transportadora"
  },
@@ -247,7 +247,7 @@
  {
   "path": "/esteira-transportadora-de-aco-inox",
   "tipo": "page",
-  "title": "Esteira Transportadora de Aço Inox | Soluções Duráveis Demakine",
+  "title": "Esteira Transportadora de Aço Inox | Demakine",
   "description": "Aumente a eficiência e a durabilidade da sua operação com uma esteira transportadora de aço inox da Demakine. Qualidade e resistência.",
   "h1": "Esteira Transportadora de Aço Inox"
  },
@@ -289,14 +289,14 @@
  {
   "path": "/esteira-transportadora-para-cama-de-frango",
   "tipo": "page",
-  "title": "Esteira Transportadora para Cama de Frango (Aviário) - Demakine",
+  "title": "Esteira para Cama de Frango (Aviário) | Demakine",
   "description": "Otimize o transporte na produção avícola com a Esteira Transportadora para Cama de Frango (Aviário) da Demakine.",
   "h1": "Esteira Transportadora para Cama de Frango (Aviário)"
  },
  {
   "path": "/esteira-transportadora-para-cesta-basica",
   "tipo": "page",
-  "title": "Esteira Transportadora para Cesta Básica - Demakine Equipamentos",
+  "title": "Esteira Transportadora para Cesta Básica | Demakine",
   "description": "Facilite a logística com a Esteira Transportadora para Cesta Básica da Demakine. Projetada para eficiência e praticidade.",
   "h1": "Esteira Transportadora para Cesta Básica"
  },
@@ -464,7 +464,7 @@
  {
   "path": "/transportador-de-roletes",
   "tipo": "page",
-  "title": "Transportador de Roletes | Soluções Industriais Personalizadas",
+  "title": "Transportador de Roletes Industrial | Demakine",
   "description": "Conheça o transportador de roletes da Demakine. Equipamentos robustos e personalizados. Solicite um orçamento agora mesmo!",
   "h1": "Transportador de Roletes"
  },
@@ -472,7 +472,7 @@
   "path": "/transportador-de-roletes-livres",
   "tipo": "page",
   "title": "Transportador de Roletes Livres - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Transportador de roletes livres para mover caixas e volumes com a mão ou por inclinação. Veja fotos, vídeo e peça orçamento à Demakine.",
   "h1": "Transportador de Roletes Livres"
  },
  {
@@ -493,98 +493,98 @@
   "path": "/gallery",
   "tipo": "gallery",
   "title": "Arquivo Gallery - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Galeria de fotos do arquivo Demakine, com imagens de equipamentos agroindustriais e registros feitos pela fábrica de Limeira/SP.",
   "h1": "Arquivo Gallery"
  },
  {
   "path": "/gallery/produtos",
   "tipo": "gallery",
   "title": "Produtos - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Seção Produtos da galeria de fotos Demakine, fabricante de equipamentos agroindustriais em Limeira/SP.",
   "h1": "Produtos"
  },
  {
   "path": "/gallery/seara",
   "tipo": "gallery",
   "title": "Seara - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Seara na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Seara"
  },
  {
   "path": "/gallery/marata",
   "tipo": "gallery",
   "title": "Marata - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Marata na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Marata"
  },
  {
   "path": "/gallery/votorantim",
   "tipo": "gallery",
   "title": "Votorantim - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Votorantim na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Votorantim"
  },
  {
   "path": "/gallery/cromex",
   "tipo": "gallery",
   "title": "Cromex - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Cromex na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Cromex"
  },
  {
   "path": "/gallery/master",
   "tipo": "gallery",
   "title": "Master - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Master na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Master"
  },
  {
   "path": "/gallery/augusto-veloso",
   "tipo": "gallery",
   "title": "Augusto Veloso - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Augusto Veloso na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Augusto Veloso"
  },
  {
   "path": "/gallery/goias",
   "tipo": "gallery",
   "title": "Goiás - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Goiás na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Goiás"
  },
  {
   "path": "/gallery/umoe",
   "tipo": "gallery",
   "title": "Umoe - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Umoe na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Umoe"
  },
  {
   "path": "/gallery/adecoagro",
   "tipo": "gallery",
   "title": "Adecoagro - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Adecoagro na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Adecoagro"
  },
  {
   "path": "/gallery/interportos",
   "tipo": "gallery",
   "title": "Interportos - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Interportos na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Interportos"
  },
  {
   "path": "/gallery/85",
   "tipo": "gallery",
   "title": "Esteira Elevatória para Sacarias - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Registro de esteira elevatória para sacarias na galeria da Demakine, fabricante de equipamentos para carga e descarga em Limeira/SP.",
   "h1": "Esteira Elevatória para Sacarias"
  },
  {
   "path": "/gallery/nestle",
   "tipo": "gallery",
   "title": "Nestle - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Página Nestle da galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Nestle"
  },
  {
@@ -626,7 +626,7 @@
   "path": "/gallery/elevador-de-sacos",
   "tipo": "gallery",
   "title": "Elevador de Sacos - Demakine",
-  "description": "O elevador de sacos é uma máquina destinada a auxiliar no trabalho pesado e contribuindo para o bem estar do operador, reduzindo esforços e acidentes de trabalho.",
+  "description": "Foto de elevador de sacos na galeria da Demakine, fabricante de equipamentos para carga e descarga de sacaria em Limeira/SP.",
   "h1": "Elevador de Sacos"
  },
  {
@@ -654,42 +654,42 @@
   "path": "/gallery/louis-dreyfus",
   "tipo": "gallery",
   "title": "Louis Dreyfus - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto Louis Dreyfus na galeria da Demakine, fabricante de esteiras transportadoras e equipamentos agroindustriais em Limeira/SP.",
   "h1": "Louis Dreyfus"
  },
  {
   "path": "/gallery/cartrans-carrinho-transportador",
   "tipo": "gallery",
   "title": "Cartrans – Carrinho Transportador - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Foto do carrinho transportador Cartrans na galeria da Demakine, fabricante de equipamentos agroindustriais em Limeira/SP.",
   "h1": "Cartrans – Carrinho Transportador"
  },
  {
   "path": "/event",
   "tipo": "event",
   "title": "Arquivo Events - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Arquivo de eventos da Demakine, fabricante de esteiras transportadoras, roscas e elevadores em Limeira/SP.",
   "h1": "Arquivo Events"
  },
  {
   "path": "/event/safras",
   "tipo": "event",
   "title": "Safras 01 - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Registro Safras 01 no arquivo de eventos da Demakine, fabricante de equipamentos agroindustriais em Limeira/SP.",
   "h1": "Safras 01"
  },
  {
   "path": "/event/safra-02",
   "tipo": "event",
   "title": "Safra 02 - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Registro Safra 02 no arquivo de eventos da Demakine, fabricante de equipamentos agroindustriais em Limeira/SP.",
   "h1": "Safra 02"
  },
  {
   "path": "/event/safra-03",
   "tipo": "event",
   "title": "Safra 03 - Demakine",
-  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "description": "Registro Safra 03 no arquivo de eventos da Demakine, fabricante de equipamentos agroindustriais em Limeira/SP.",
   "h1": "Safra 03"
  },
  {

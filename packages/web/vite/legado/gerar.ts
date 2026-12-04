@@ -23,6 +23,9 @@ const root = process.argv[2];
 if (!root) throw new Error("uso: bun vite/legado/gerar.ts <pasta do export>");
 const OUT = path.resolve(import.meta.dir, "../../src/web/data/antigo");
 
+// título e descrição reescritos para a busca; o resto vem do site antigo
+const SEO: Record<string, { title?: string; description?: string }> = await Bun.file(path.join(import.meta.dir, "seo.json")).json();
+
 type Old = { path: string; tipo: string; title: string; description: string; h1: string; arquivo: string };
 const pages = (await Bun.file(path.join(root, "paginas.json")).json()) as Old[];
 
@@ -49,7 +52,7 @@ for (const p of pages) {
     b.h = Math.round((b.w * h) / w);
   }
   await writeFile(path.join(OUT, `${url.slice(1).replaceAll("/", "__")}.json`), `${JSON.stringify(blocks)}\n`);
-  index.push({ path: url, tipo: p.tipo, title, description: decode(p.description).trim(), h1 });
+  index.push({ path: url, tipo: p.tipo, title, description: decode(p.description).trim(), h1, ...SEO[url] });
 }
 await writeFile(path.join(OUT, "index.json"), `${JSON.stringify(index, null, 1)}\n`);
 await writeFile(
