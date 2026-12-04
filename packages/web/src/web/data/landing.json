@@ -1,5 +1,432 @@
 [
  {
+  "slug": "elevador-de-canecas",
+  "kind": "comercial",
+  "title": "Elevador de Canecas para Grãos e Granel | Demakine",
+  "description": "Elevador de canecas de até 30 m de altura e 100 t/h para grãos, açúcar, fertilizante, areia e pó. Aço carbono ou inox, em módulos. Fábrica em Limeira/SP.",
+  "h1": "Elevador de canecas para grãos e granel",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Elevadores",
+    "/elevadores"
+   ],
+   [
+    "Elevador de Canecas",
+    "/elevador-de-canecas"
+   ]
+  ],
+  "items": [],
+  "heroImage": "/img/produtos/elevador-de-canecas/1.webp",
+  "heroNote": "resposta em até 1 dia útil",
+  "intro": [
+   {
+    "t": "p",
+    "md": "O **elevador de canecas** (também chamado de elevador de caçambas) faz o transporte **vertical** de material a granel: as canecas presas a uma correia recolhem o produto no pé, sobem dentro de uma estrutura fechada e descarregam no topo. Ganha altura ocupando pouco espaço no piso, coisa que esteira e rosca não fazem."
+   },
+   {
+    "t": "p",
+    "md": "A Demakine fabrica elevadores de canecas de até **30 metros de altura** e **100 toneladas por hora**, em aço carbono ou inox, com garantia de 12 meses."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Onde o elevador de canecas é usado",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Setor",
+       "Materiais"
+      ],
+      "rows": [
+       [
+        "Agro e armazenagem",
+        "Soja, milho, cereais e grãos"
+       ],
+       [
+        "Alimentícia",
+        "Açúcar, sal, farinha, cacau, cereais"
+       ],
+       [
+        "Química e fertilizantes",
+        "Sais, enxofre, ureia, adubos, sulfatos"
+       ],
+       [
+        "Mineração",
+        "Carvão, pedra, minério de ferro, areia, cal"
+       ],
+       [
+        "Cerâmica e construção",
+        "Cimento, massa de concreto, areia úmida"
+       ],
+       [
+        "Tratamento de efluentes",
+        "Água e esgoto"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Atende também massa, produto úmido, lodo, argila, pó e material que precisa ficar isolado do ambiente."
+     }
+    ]
+   },
+   {
+    "title": "Como é o elevador de canecas Demakine",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Altura:** até 30 m, definida pelo pé-direito e pelo ponto de descarga",
+        "sub": []
+       },
+       {
+        "md": "**Capacidade:** até 100 t/h",
+        "sub": []
+       },
+       {
+        "md": "**Material:** aço carbono pintado em PU ou aço inox",
+        "sub": []
+       },
+       {
+        "md": "**Módulos de 2 m** entre a cabeça e a base, o que facilita transporte e montagem",
+        "sub": []
+       },
+       {
+        "md": "**Canecas plásticas** resistentes ao atrito e à umidade, **5 por metro**, com formato conforme o produto",
+        "sub": []
+       },
+       {
+        "md": "**Transmissão** por motorredutor ou polias, com opção de inversor de frequência",
+        "sub": []
+       },
+       {
+        "md": "**Gavetas de limpeza** na base e **janela de manutenção** para trocar canecas",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Ficha técnica, fotos 360° e peças na [página do produto](/produtos/elevador-de-canecas)."
+     }
+    ]
+   },
+   {
+    "title": "Como dimensionar o elevador",
+    "blocks": [
+     {
+      "t": "ol",
+      "items": [
+       {
+        "md": "**Altura útil:** meça até onde o produto cai, não só até o topo do equipamento. Errar isso obriga adaptar bica depois.",
+        "sub": []
+       },
+       {
+        "md": "**Capacidade no pico:** o elevador é o gargalo no recebimento de safra. Dimensione pela hora mais cheia, não pela média.",
+        "sub": []
+       },
+       {
+        "md": "**Produto:** grão, pó ou material úmido definem o formato da caneca e o acabamento. Abrasivo ou corrosivo muda a especificação.",
+        "sub": []
+       },
+       {
+        "md": "**Alimentação no pé:** precisa ser constante. Caneca meio cheia derruba a vazão.",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Elevador de canecas, esteira ou rosca?",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Necessidade",
+       "Equipamento"
+      ],
+      "rows": [
+       [
+        "Subir granel na vertical, em pouco espaço",
+        "**Elevador de canecas**"
+       ],
+       [
+        "Subir granel com espaço no piso",
+        "Esteira inclinada ou [rosca transportadora](/rosca-transportadora)"
+       ],
+       [
+        "Subir sacos",
+        "[Elevador de sacaria](/elevador-de-sacaria)"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Veja todos em [elevadores para grãos e sacaria](/elevadores)."
+     }
+    ]
+   },
+   {
+    "title": "Manutenção do elevador de canecas",
+    "blocks": [
+     {
+      "t": "p",
+      "md": "Do manual técnico: lubrificar a graxeira dos mancais toda semana (nos modelos com mancal) e os rolamentos todo mês; reapertar parafusos e fazer limpeza criteriosa todo mês; manter a correia bem tensionada. **Nunca abrir a janela de manutenção com o elevador ligado.** No fim do turno, deixar ligado até sair todo o material pela bica."
+     },
+     {
+      "t": "p",
+      "md": "[Baixe o checklist do elevador de canecas em PDF](/downloads/checklist-manutencao-elevador-de-canecas.pdf)."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Qual a altura máxima do elevador de canecas?",
+    "a": "A Demakine fabrica até 30 m. A altura de cada projeto é definida pelo pé-direito e pelo ponto de descarga.",
+    "md": "A Demakine fabrica até 30 m. A altura de cada projeto é definida pelo pé-direito e pelo ponto de descarga."
+   },
+   {
+    "q": "Qual a capacidade do elevador de canecas?",
+    "a": "Até 100 toneladas por hora, conforme o produto e o tamanho das canecas.",
+    "md": "Até 100 toneladas por hora, conforme o produto e o tamanho das canecas."
+   },
+   {
+    "q": "Elevador de canecas e elevador de caçambas são a mesma coisa?",
+    "a": "Sim. São nomes diferentes para o mesmo equipamento, também chamado de elevador de grãos.",
+    "md": "Sim. São nomes diferentes para o mesmo equipamento, também chamado de elevador de grãos."
+   },
+   {
+    "q": "O elevador de canecas serve para fertilizante?",
+    "a": "Sim, com acabamento adequado. Produto abrasivo ou corrosivo muda a especificação de canecas e revestimento.",
+    "md": "Sim, com acabamento adequado. Produto abrasivo ou corrosivo muda a especificação de canecas e revestimento."
+   },
+   {
+    "q": "O elevador chega montado?",
+    "a": "Chega em módulos de 2 m e é montado no local.",
+    "md": "Chega em módulos de 2 m e é montado no local."
+   }
+  ],
+  "cta": {
+   "title": "Peça o orçamento do seu elevador",
+   "blocks": [
+    {
+     "t": "p",
+     "md": "Informe o produto, a capacidade no pico, a altura útil e se há foto do local."
+    }
+   ],
+   "contact": "(19) 3033-9397 · vendas@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/elevador-de-canecas#servico",
+    "url": "https://www.demakine.com.br/elevador-de-canecas",
+    "name": "Elevador de canecas para grãos e granel",
+    "description": "Elevador de canecas de até 30 m de altura e 100 t/h para grãos, açúcar, fertilizante, areia e pó. Aço carbono ou inox, em módulos. Fábrica em Limeira/SP.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "elevador de canecas"
+   }
+  ],
+  "media": [
+   {
+    "t": "img",
+    "src": "/img/produtos/elevador-de-canecas/1.webp",
+    "alt": "Elevador de canecas Demakine para grãos",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/1-12-qfsbft7o9yknfizx6ynip6bnd1ki5cg3vbc84udwk8.png",
+    "alt": "Imagem de Elevador de Canecas",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/5-12-qg2m9z6ng9xzsf4xln88cb2wloaudroi0i1f7vyn14.png",
+    "alt": "Imagem de Elevador de Canecas",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/7-10-qg2mae82hmiky6j35tq9g7aa3u8psxc7ekh6wbcc9k.png",
+    "alt": "3",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/1-18-qg2m99t0bqz92y5spu9ayzhgk9rxlxvqx0fb9f09p4.png",
+    "alt": "4",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/3-17-qg2m9myqzfh9lhmokzy2xw5wvnz2lpbzmtk3zagra0.png",
+    "alt": "5",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/4-15-qg2m9tjmb9q9urd4iksgxci51d2n3l23zq4ic8702g.png",
+    "alt": "6",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/2-12-qfsbfzsjlstnosqd4jhwomnviqo2n86887wmhs45co.png",
+    "alt": "Imagem de Elevador de Canecas",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/3-12-qfsbg893bb58lae2r55jt2j0v7idki3t9drzt9rlso.png",
+    "alt": "Imagem de Elevador de Canecas",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/2-18-qg2m9gdvnl89c7w8nf3oyftopyvi3tlv9wzpmcqihk.png",
+    "alt": "9",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/4-10-qfsbgdw4gbcyiy5vu7lb813sfiqkuoq7a5owoxj8rc.png",
+    "alt": "10",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/6-11-qg2ma4tola5pq2wqopnzr9no5zj1nyaw19yc3jq9zs.png",
+    "alt": "11",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/8-7-qg2maksxtgrl7g9j3eknfnmi9jcaat2brh1l992l20.png",
+    "alt": "12",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/1-12-100x100.png",
+    "alt": "Imagem de Elevador de Canecas",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/5-12-100x100.png",
+    "alt": "Imagem de Elevador de Canecas",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/7-10-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/1-18-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/3-17-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/4-15-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/2-12-100x100.png",
+    "alt": "Imagem de Elevador de Canecas",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/3-12-100x100.png",
+    "alt": "Imagem de Elevador de Canecas",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/2-18-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/4-10-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/6-11-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/8-7-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/Solicite-seu-orcamento-3-qojlg0s1b90h7b0tpx403td1isfkgdddbhq5ybbiae.png",
+    "alt": "Solicite seu orçamento",
+    "w": 250,
+    "h": 47
+   }
+  ]
+ },
+ {
   "slug": "elevadores",
   "kind": "categoria",
   "title": "Elevadores para Grãos e Sacaria: Canecas e Sacos | Demakine",
@@ -865,6 +1292,656 @@
      "name": "Brasil"
     },
     "serviceType": "esteira transportadora industrial"
+   }
+  ]
+ },
+ {
+  "slug": "esteira-transportadora-para-granel",
+  "kind": "comercial",
+  "title": "Esteira Transportadora para Granel e Grãos | Demakine",
+  "description": "Esteira transportadora para granel com correia em V e taliscas: grãos, adubo, areia, brita, carvão. De 5 a 12 m e até 6 m de altura. Fábrica em Limeira/SP.",
+  "h1": "Esteira transportadora para granel: grãos, adubo, areia e brita",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Esteiras Transportadoras",
+    "/esteiras-transportadoras"
+   ],
+   [
+    "Esteira para Granel",
+    "/esteira-transportadora-para-granel"
+   ]
+  ],
+  "items": [],
+  "heroImage": "/img/produtos/esteira-transportadora-para-granel/1.webp",
+  "heroNote": "resposta em até 1 dia útil",
+  "intro": [
+   {
+    "t": "p",
+    "md": "A **esteira transportadora para granel** leva material solto (grão, adubo, areia, brita, carvão, sal, minério, café) do caminhão para o armazém, da moega para a máquina ou da pilha para a carreta. Na Demakine, ela sai com **correia em V com taliscas**: a correia forma uma calha que leva mais volume e as taliscas seguram o material na subida."
+   },
+   {
+    "t": "p",
+    "md": "Fabricada em Limeira/SP, com modelos de 5 a 12 m, rodas para mudar de ponto no pátio e altura regulável."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Materiais que a esteira para granel transporta",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Setor",
+       "Materiais"
+      ],
+      "rows": [
+       [
+        "Agro",
+        "Soja, milho, café, cereais, grãos em geral"
+       ],
+       [
+        "Fertilizantes",
+        "Adubo, calcário, sal"
+       ],
+       [
+        "Construção e mineração",
+        "Areia, pedra, brita, pedrisco, concreto, minério de ferro"
+       ],
+       [
+        "Energia e carvão",
+        "Carvão"
+       ],
+       [
+        "Avicultura",
+        "Cama de frango. Veja a [esteira para cama de frango](/esteira-transportadora-para-cama-de-frango)"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "A capacidade real depende do tipo e do peso do material."
+     }
+    ]
+   },
+   {
+    "title": "Por que correia em V com taliscas",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Perfil em V:** a correia forma calha e transporta mais volume na mesma largura, com menos perda pela lateral.",
+        "sub": []
+       },
+       {
+        "md": "**Taliscas emborrachadas:** seguram o material em subida, sem retorno para o pé da esteira.",
+        "sub": []
+       },
+       {
+        "md": "**Roletes de apoio duplos:** sustentam o formato em V da correia.",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Para material pesado e abrasivo em subida forte, veja a [esteira taliscada](/esteira-taliscada)."
+     }
+    ]
+   },
+   {
+    "title": "Modelos e medidas",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Modelo",
+       "Comprimento",
+       "Altura máxima",
+       "Altura mínima",
+       "Motor"
+      ],
+      "rows": [
+       [
+        "EV5",
+        "5 m",
+        "2,5 m",
+        "1,0 m",
+        "1 cv"
+       ],
+       [
+        "EV6",
+        "6 m",
+        "3,0 m",
+        "1,2 m",
+        "1,5 cv"
+       ],
+       [
+        "EV7",
+        "7 m",
+        "3,5 m",
+        "1,3 m",
+        "1,5 cv"
+       ],
+       [
+        "EV8",
+        "8 m",
+        "4,0 m",
+        "1,3 m",
+        "2 cv"
+       ],
+       [
+        "EV10",
+        "10 m",
+        "5,0 m",
+        "1,3 m",
+        "3 cv"
+       ],
+       [
+        "EV12",
+        "12 m",
+        "6,0 m",
+        "1,3 m",
+        "3 cv"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Correia de 50 cm, velocidade de 60 m/min. Comprimento, largura e motor podem ser ajustados no projeto. Fotos 360° e ficha completa na [página do produto](/produtos/esteira-transportadora-para-granel)."
+     }
+    ]
+   },
+   {
+    "title": "Como é a esteira para granel Demakine",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Estrutura em tubos retangulares de aço SAE 1020, leve e resistente",
+        "sub": []
+       },
+       {
+        "md": "Motorredutor blindado na tração da correia e no levante",
+        "sub": []
+       },
+       {
+        "md": "**Moega** para receber o material de pá carregadeira, bica ou caminhão",
+        "sub": []
+       },
+       {
+        "md": "**Reversão** na chave: a mesma esteira carrega e descarrega",
+        "sub": []
+       },
+       {
+        "md": "Altura regulável por chave elétrica ou manivela com catraca",
+        "sub": []
+       },
+       {
+        "md": "Rodas e pneus aro 13″ e rodízios giratórios na traseira",
+        "sub": []
+       },
+       {
+        "md": "Motor 220, 380 ou 440 V trifásico (monofásico em casos especiais)",
+        "sub": []
+       },
+       {
+        "md": "Pintura em PU",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Configurações especiais para granel",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Granel com moega especial**, dimensionada para o volume e o material",
+        "sub": []
+       },
+       {
+        "md": "**Granel reforçada**, para material abrasivo e regime pesado",
+        "sub": []
+       },
+       {
+        "md": "**Esteira longa sobre pórticos**, com moega para pá carregadeira",
+        "sub": []
+       },
+       {
+        "md": "**Galvanizada**, para operação externa",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Veja em [projetos especiais](/projetos-especiais)."
+     }
+    ]
+   },
+   {
+    "title": "Esteira ou rosca para granel?",
+    "blocks": [
+     {
+      "t": "p",
+      "md": "A esteira é melhor para material grosso e pesado (brita, pedra, carvão) e para carregar caminhão. A [rosca transportadora](/rosca-transportadora) é melhor para grão, farelo e pó, porque transporta em tubo fechado, com menos poeira."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Qual esteira usar para descarregar caminhão de grãos?",
+    "a": "A esteira em V com moega, posicionada na traseira do caminhão. Para grão fino com pouca poeira, compare com a rosca. Veja também esteira para carga e descarga de caminhão.",
+    "md": "A esteira em V com moega, posicionada na traseira do caminhão. Para grão fino com pouca poeira, compare com a rosca. Veja também [esteira para carga e descarga de caminhão](/esteira-para-carga-e-descarga-de-caminhao)."
+   },
+   {
+    "q": "Até que altura a esteira para granel chega?",
+    "a": "Nos modelos de linha, até 6 m de altura de descarga (EV12, com 12 m de comprimento).",
+    "md": "Nos modelos de linha, até 6 m de altura de descarga (EV12, com 12 m de comprimento)."
+   },
+   {
+    "q": "A esteira para granel serve para areia e brita?",
+    "a": "Sim. Para uso pesado e contínuo, a versão reforçada ou galvanizada é indicada.",
+    "md": "Sim. Para uso pesado e contínuo, a versão reforçada ou galvanizada é indicada."
+   },
+   {
+    "q": "A esteira para granel pode ser movida no pátio?",
+    "a": "Sim. Tem rodas e pneus aro 13″ e rodízios giratórios.",
+    "md": "Sim. Tem rodas e pneus aro 13″ e rodízios giratórios."
+   },
+   {
+    "q": "Qual a velocidade da esteira para granel?",
+    "a": "60 metros por minuto nos modelos de linha.",
+    "md": "60 metros por minuto nos modelos de linha."
+   }
+  ],
+  "cta": {
+   "title": "Peça o orçamento",
+   "blocks": [
+    {
+     "t": "p",
+     "md": "Informe o material, o volume por hora, a altura de descarga e se a esteira será móvel ou fixa."
+    }
+   ],
+   "contact": "(19) 3033-9397 · vendas@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/esteira-transportadora-para-granel#servico",
+    "url": "https://www.demakine.com.br/esteira-transportadora-para-granel",
+    "name": "Esteira transportadora para granel",
+    "description": "Esteira transportadora para granel com correia em V e taliscas: grãos, adubo, areia, brita, carvão. De 5 a 12 m e até 6 m de altura. Fábrica em Limeira/SP.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "esteira transportadora para granel"
+   }
+  ],
+  "media": [
+   {
+    "t": "img",
+    "src": "/img/produtos/esteira-transportadora-para-granel/1.webp",
+    "alt": "Esteira transportadora para granel com correia em V e moega",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "t": "img",
+    "src": "/img/projetos/esteira-granel-movel/1.webp",
+    "alt": "Esteira de granel móvel sobre rodas Demakine",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-01-qm4jmg2e5apa6e7ucmtdpghm76m02d067fk87yiwpk.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-02-qm4jmpgs1n25ehu6tqvnee4851bo7c1hkq330q4yzc.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-03-qm4jmw1ndhb5nrkmrbq1duggaqf8p7rlxmnhdnv7rs.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-04-qm4jn3kcw5lg8n9pjez1xsk51te6eslgmnvd7vk2e0.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-05-qm4jna587zughx05gztfx8wd7ihqwobkzkfrktab6g.png",
+    "alt": "esteira-para-granel-em-v-05",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-06-qm4jnkhgb68m1ml4smac6oafqr2s9cgmozm3uuuza0.png",
+    "alt": "esteira-para-granel-em-v-06",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-07-qm4jnsy00ok6y48uf7xzb45l37x36me7q5hh6cifq0.png",
+    "alt": "esteira-para-granel-em-v-07",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-08-qm4jo3a83uychtttquevkjjnmgi4jaj9fkntge33tk.png",
+    "alt": "esteira-para-granel-em-v-08",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-09-qm4jogfyrjgd0dapm03njg83xup9j1zi5dsm69jleg.png",
+    "alt": "esteira-para-granel-em-v-09",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-10-1-qmufoi7kzjohmn2o7k6kp7hjp2x7kiamslvdgrl4bc.png",
+    "alt": "esteira-para-granel-em-v-10",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-11-1-qmufoosgbdxhvwt4550yontrus0s2e0r5ifrtpbd3s.png",
+    "alt": "esteira-para-granel-em-v-11",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-12-1-qmufowb5u27sgsi6x89z8lxgluzpryulujnnnx07q0.png",
+    "alt": "esteira-para-granel-em-v-12",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-13-1-qmufp2w15wgsq28mut4d829ork3a9ukq7g820uqgig.png",
+    "alt": "esteira-para-granel-em-v-13",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-14-1-qmufp9gwhqpszbz2sdyr7ilwx96urqaukcsgdsgpaw.png",
+    "alt": "esteira-para-granel-em-v-14",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-15-1-qmufpf3xmqxiwzqvvgeimh6ohkf21wx8l4pd9g8c9k.png",
+    "alt": "esteira-para-granel-em-v-15",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-16-1-qmufpnkhc993theli225qx1tu19cz6utmakqkxvspk.png",
+    "alt": "esteira-para-granel-em-v-16",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-17-1-qmufpv36uxjeed3oa5b6av5il48aoroobbsmf5knbs.png",
+    "alt": "esteira-para-granel-em-v-17",
+    "w": 540,
+    "h": 540
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/Solicite-seu-orcamento-3-qojlg0s1b90h7b0tpx403td1isfkgdddbhq5ybbiae.png",
+    "alt": "Solicite seu orçamento",
+    "w": 250,
+    "h": 47
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-01-100x100.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-02-100x100.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-03-100x100.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-04-100x100.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-05-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-06-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-07-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-08-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-09-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-10-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-11-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-12-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-13-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-14-100x100.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-15-100x100.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-16-100x100.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-17-100x100.png",
+    "alt": "Esteira Transportadora para Granel",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2024/04/esteira-para-granel-em-v-08-1-100x100.png",
+    "alt": "",
+    "w": 100,
+    "h": 100
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-18-qm4ist7h55otsvw463bk7ez82pyuyvro9nqukf05s4.png",
+    "alt": "Esteira Transportadora em \"V\" Sem Abas",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira Transportadora em \"V\" Sem Abas"
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-19-qm4iswytwhtz3bqnk4y2he12g9gbto6lm6cshiul38.png",
+    "alt": "Esteira Transportadora em \"V\" Com Pés Fixos",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira Transportadora em \"V\" Com Pés Fixos"
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-20-qm4iszscgzxu25mk3o5y6vbg8f2fgrhsmkb8xcqekk.png",
+    "alt": "Esteira em V Sem Pés",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira em V Sem Pés"
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-21-qm4it2lv1i1p0zign7dtwclu0koj3uszmy9pd6m81w.png",
+    "alt": "Esteira Transportadora em \"V\" Com Fechamento Superior e Inferior",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira Transportadora em \"V\" Com Fechamento Superior e Inferior"
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-para-granel-em-v-22-qm4it5fdm05jzted6qlpltw7sqamqy46nc85t0i1j8.png",
+    "alt": "Esteira com Moega Rasga Sacos",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira com Moega Rasga Sacos"
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/esteira-granel-movel-1-r82mzetsjrmikceu9nv7sydfkqmwy7h0kkaunhxmbo.png",
+    "alt": "Esteira Granel Móvel",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira Granel Móvel"
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/Esteira-Cardan-r8elkit6xvh6ls6mo3px7axdjjmv85t2fxrwlaa69w.png",
+    "alt": "Esteira Granel Tracionada por Cardan",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira Granel Tracionada por Cardan"
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/1-ratwiza0w6g472n3ts5jeot38p5c8oeeywn57gwhfo.png",
+    "alt": "Esteira para Granel Galvanizada com Pés Fixos",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira Galvanizada com pés Fixos"
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/2-ratwj23jgojz5wj0dbdf463h0urfvrplzallnasax0.png",
+    "alt": "Esteira em V com Correia Lisa",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira em V com Correia Lisa"
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/elementor/thumbs/3-ratwj4x216nu4qewwulatndut0djiv0szok234o4ec.png",
+    "alt": "Esteira em V Sem Pés com Moega Especial",
+    "w": 250,
+    "h": 250,
+    "cap": "Esteira em V Sem Pés com Moega Especial"
+   },
+   {
+    "t": "video",
+    "id": "a-NygthhN6s"
    }
   ]
  },
@@ -2430,6 +3507,407 @@
       }
      ]
     }
+   }
+  ]
+ },
+ {
+  "slug": "rosca-chupim",
+  "kind": "comercial",
+  "title": "Rosca Chupim para Grãos, Tulha e Silo | Demakine",
+  "description": "Rosca chupim para puxar grão de tulha, silo e carreta e recolher sobras: móvel, com moega, levante na catraca e opção de trator. De 4″ a 16″.",
+  "h1": "Rosca chupim: rosca transportadora móvel para grãos",
+  "breadcrumb": [
+   [
+    "Início",
+    "/"
+   ],
+   [
+    "Roscas Transportadoras",
+    "/roscas-transportadoras"
+   ],
+   [
+    "Rosca Chupim",
+    "/rosca-chupim"
+   ]
+  ],
+  "items": [],
+  "heroImage": "/img/produtos/rosca-transportadora-chupim/1.webp",
+  "heroNote": "resposta em até 1 dia útil",
+  "intro": [
+   {
+    "t": "p",
+    "md": "A **rosca chupim** é a rosca transportadora móvel da fazenda: vai até a tulha, o silo ou a carreta, puxa o grão pela moega e descarrega onde precisa. É usada para transferir grão, recolher sobra no fundo do silo e limpar carreta."
+   },
+   {
+    "t": "p",
+    "md": "A Demakine fabrica a rosca chupim em Limeira/SP com moega, rodas, levante na catraca e opção de acionamento pelo trator, para quem não tem ponto elétrico perto do silo."
+   }
+  ],
+  "sections": [
+   {
+    "title": "Para que serve a rosca chupim",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Descarregar tulha e silo** para o caminhão ou outro silo",
+        "sub": []
+       },
+       {
+        "md": "**Recolher sobra de grão** no fundo do silo e no pátio",
+        "sub": []
+       },
+       {
+        "md": "**Limpar carreta** depois da descarga",
+        "sub": []
+       },
+       {
+        "md": "**Transferir grão** entre armazéns, secador e moega",
+        "sub": []
+       },
+       {
+        "md": "**Alimentar** moinho, misturador e ensacadeira",
+        "sub": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Como é a rosca chupim Demakine",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Item",
+       "Especificação"
+      ],
+      "rows": [
+       [
+        "Diâmetro do helicoide",
+        "4″ a 16″"
+       ],
+       [
+        "Capacidade",
+        "5 a 135 t/h, conforme diâmetro"
+       ],
+       [
+        "Recepção",
+        "Moega móvel"
+       ],
+       [
+        "Descarga",
+        "Coifa"
+       ],
+       [
+        "Levante",
+        "Manual na catraca ou elétrico"
+       ],
+       [
+        "Rodas",
+        "Pneus de automóvel aro 13″"
+       ],
+       [
+        "Apoio do helicoide",
+        "Mancal intermediário a cada 3 m"
+       ],
+       [
+        "Acionamento",
+        "Motor blindado 220/380/440 V, monofásico 110/220 V ou **tomada de força para trator**"
+       ],
+       [
+        "Opcional",
+        "Inversor de velocidade"
+       ],
+       [
+        "Acabamento",
+        "Pintura em PU"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Modelos: comprimento e altura",
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "Modelo",
+       "Comprimento",
+       "Altura máxima",
+       "Altura mínima"
+      ],
+      "rows": [
+       [
+        "RTC5",
+        "5 m",
+        "3,5 m",
+        "1,8 m"
+       ],
+       [
+        "RTC6",
+        "6 m",
+        "4,1 m",
+        "1,9 m"
+       ],
+       [
+        "RTC8",
+        "8 m",
+        "5,5 m",
+        "2,0 m"
+       ],
+       [
+        "RTC10",
+        "10 m",
+        "6,9 m",
+        "2,2 m"
+       ],
+       [
+        "RTC12",
+        "12 m",
+        "8,3 m",
+        "2,5 m"
+       ],
+       [
+        "RTC15",
+        "15 m",
+        "10,4 m",
+        "2,8 m"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "md": "Capacidade por diâmetro, fotos 360° e ficha na [página do produto rosca chupim](/produtos/rosca-transportadora-chupim)."
+     }
+    ]
+   },
+   {
+    "title": "Chupim no trator ou elétrica?",
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "**Tomada de força (cardan):** usa o trator, ideal para tulha e silo longe da rede elétrica.",
+        "sub": []
+       },
+       {
+        "md": "**Motor elétrico:** mais prático no uso diário, onde há ponto trifásico ou monofásico.",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "As duas opções entram no orçamento para comparação."
+     }
+    ]
+   },
+   {
+    "title": "Cuidados com a rosca chupim",
+    "blocks": [
+     {
+      "t": "p",
+      "md": "Do manual técnico:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       {
+        "md": "Lubrificar os rolamentos pelas graxeiras dos mancais **todo mês**, com graxa comum",
+        "sub": []
+       },
+       {
+        "md": "Conferir **cabos de aço e roldanas** do levante: cabo sem inspeção pode romper",
+        "sub": []
+       },
+       {
+        "md": "Examinar a rosca procurando dano ou desgaste e reapertar parafusos",
+        "sub": []
+       },
+       {
+        "md": "**Nunca reverter a chave com o motor girando:** posição 0, esperar parar e só então reverter",
+        "sub": []
+       },
+       {
+        "md": "Desligar e bloquear a energia antes de qualquer manutenção",
+        "sub": []
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "md": "[Baixe o checklist da rosca chupim em PDF](/downloads/checklist-manutencao-rosca-transportadora-chupim.pdf)."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "O que é rosca chupim?",
+    "a": "É uma rosca transportadora móvel, com moega e rodas, usada para puxar grão de tulha, silo e carreta e recolher sobras.",
+    "md": "É uma rosca transportadora móvel, com moega e rodas, usada para puxar grão de tulha, silo e carreta e recolher sobras."
+   },
+   {
+    "q": "A rosca chupim pode ser ligada no trator?",
+    "a": "Sim. A opção de tomada de força (cardan) dispensa motor elétrico.",
+    "md": "Sim. A opção de tomada de força (cardan) dispensa motor elétrico."
+   },
+   {
+    "q": "Qual rosca chupim comprar para descarregar carreta?",
+    "a": "O mais comum são roscas de 8″ a 10″, que movimentam de 25 a 50 t/h.",
+    "md": "O mais comum são roscas de 8″ a 10″, que movimentam de 25 a 50 t/h."
+   },
+   {
+    "q": "Qual a diferença entre rosca chupim e rosca transportadora?",
+    "a": "A chupim é sempre móvel e voltada ao agro. A rosca transportadora helicoidal pode ser móvel ou fixa e atende também indústria.",
+    "md": "A chupim é sempre móvel e voltada ao agro. A [rosca transportadora](/rosca-transportadora) helicoidal pode ser móvel ou fixa e atende também indústria."
+   },
+   {
+    "q": "Quanto custa uma rosca chupim?",
+    "a": "Depende do diâmetro, do comprimento e do acionamento. Veja rosca transportadora: preço.",
+    "md": "Depende do diâmetro, do comprimento e do acionamento. Veja [rosca transportadora: preço](/rosca-transportadora-preco)."
+   }
+  ],
+  "cta": {
+   "title": "Peça o orçamento da sua chupim",
+   "blocks": [
+    {
+     "t": "p",
+     "md": "Informe o grão, a capacidade, a altura da tulha ou do silo e se vai usar trator ou motor elétrico."
+    }
+   ],
+   "contact": "(19) 3033-9397 · vendas@demakine.com.br"
+  },
+  "jsonLd": [
+   {
+    "@type": "Service",
+    "@id": "https://www.demakine.com.br/rosca-chupim#servico",
+    "url": "https://www.demakine.com.br/rosca-chupim",
+    "name": "Rosca chupim para grãos",
+    "description": "Rosca chupim para puxar grão de tulha, silo e carreta e recolher sobras: móvel, com moega, levante na catraca e opção de trator. De 4″ a 16″.",
+    "provider": {
+     "@id": "https://www.demakine.com.br/#empresa"
+    },
+    "areaServed": {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    "serviceType": "rosca chupim"
+   }
+  ],
+  "media": [
+   {
+    "t": "img",
+    "src": "/img/produtos/rosca-transportadora-chupim/1.webp",
+    "alt": "Rosca chupim Demakine com moega e rodas",
+    "w": 1080,
+    "h": 1080
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/2-9-300x300.png",
+    "alt": "Rosca Transportadora Roscas Transportadoras Helicoidais Rosca Transportadora para Grãos Milho e Ração​ Rosca Helicoidal: Onde Comprar e Preços",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/1-9-300x300.png",
+    "alt": "Rosca Transportadora Rosca Transportadora para Grãos Milho e Ração​ Rosca Helicoidal: Onde Comprar e Preços",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/1-10-300x300.png",
+    "alt": "Roscas Transportadoras Helicoidais",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/2-10-300x300.png",
+    "alt": "Roscas Transportadoras Helicoidais",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/3-8-300x300.png",
+    "alt": "Roscas Transportadoras Helicoidais",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/11/8-5-300x300.png",
+    "alt": "Rosca Transportadora para Grãos Milho e Ração​ Rosca Transportadora Roscas Transportadoras Helicoidais",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/1-5-300x300.png",
+    "alt": "",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/2-5-300x300.png",
+    "alt": "Rosca Transportadora",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/3-4-300x300.png",
+    "alt": "Rosca Transportadora para Grãos Milho e Ração​ Rosca Transportadora Roscas Transportadoras Helicoidais Rosca Helicoidal: Onde Comprar e Preços",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/4-4-300x300.png",
+    "alt": "Rosca Transportadora Roscas Transportadoras Helicoidais Rosca Transportadora para Grãos Milho e Ração​ Rosca Helicoidal: Onde Comprar e Preços",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/5-4-300x300.png",
+    "alt": "Rosca Transportadora Roscas Transportadoras Helicoidais Rosca Helicoidal: Onde Comprar e Preços",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/6-4-300x300.png",
+    "alt": "Rosca Transportadora",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/7-4-300x300.png",
+    "alt": "Rosca Transportadora para Grãos Milho e Ração​ Rosca Transportadora Roscas Transportadoras Helicoidais",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "img",
+    "src": "/wp-content/uploads/2023/12/8-4-300x300.png",
+    "alt": "Rosca Transportadora Rosca Transportadora para Grãos Milho e Ração​ Rosca Helicoidal: Onde Comprar e Preços",
+    "w": 300,
+    "h": 300
+   },
+   {
+    "t": "video",
+    "id": "7TZnY2zvgNo"
    }
   ]
  },

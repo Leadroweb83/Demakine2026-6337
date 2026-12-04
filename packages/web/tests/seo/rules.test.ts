@@ -14,10 +14,10 @@ describe("regras da nota de SEO", () => {
     expect(DEFAULT_RULES.minOutlinks).toBe(3);
   });
 
-  test("as páginas prioritárias padrão são as 10 comerciais e os produtos", () => {
+  test("as páginas prioritárias padrão são as páginas com URL própria e os produtos", () => {
     expect(DEFAULT_RULES.priorityPaths).toContain("/produtos/*");
     expect(DEFAULT_RULES.priorityPaths).toContain("/esteira-transportadora-preco");
-    expect(DEFAULT_RULES.priorityPaths).toHaveLength(11);
+    expect(DEFAULT_RULES.priorityPaths).toHaveLength(14);
     expect(isPriorityPath("/produtos/rosca-transportadora", DEFAULT_RULES)).toBe(true);
     expect(isPriorityPath("/esteiras-transportadoras", DEFAULT_RULES)).toBe(true);
     expect(isPriorityPath("/blog/x", DEFAULT_RULES)).toBe(false);

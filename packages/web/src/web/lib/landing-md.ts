@@ -10,6 +10,7 @@
  */
 
 import { plainText } from "./markdown-inline";
+import type { Block as AntigoBlock } from "./antigo-types";
 
 export type Block =
   | { t: "p"; md: string }
@@ -20,6 +21,8 @@ export type Block =
   | { t: "table"; head: string[]; rows: string[][] }
   | { t: "quote"; md: string }
   | { t: "code"; text: string };
+
+export type Media = Extract<AntigoBlock, { t: "img" | "video" }>;
 
 export type LandingDoc = {
   slug: string;
@@ -39,6 +42,8 @@ export type LandingDoc = {
   faq: { q: string; a: string; md: string }[];
   cta: { title: string; blocks: Block[]; contact: string };
   jsonLd: Record<string, unknown>[];
+  /** fotos e vídeos mantidos da página antiga (content/landing/<slug>.fotos.json) */
+  media?: Media[];
 };
 
 export type ParseResult = { doc: LandingDoc; droppedFaq: string[] };

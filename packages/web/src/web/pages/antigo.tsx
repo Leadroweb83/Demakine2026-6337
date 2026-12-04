@@ -7,11 +7,11 @@ import { Link, useLocation } from "wouter";
 import { BtnPrimary, PageHero, Section } from "@/components/kit";
 import { Seo } from "@/components/seo";
 import { cachedAntigo, loadAntigo } from "@/lib/antigo";
+import { Figure, YouTube, type Img } from "@/components/media";
 import { ANTIGO_DUPLICADOS, antigoMinusculo, type Block } from "@/lib/antigo-types";
 import index from "@/data/antigo/index.json";
 
 type Page = (typeof index)[number];
-type Img = Extract<Block, { t: "img" }>;
 const RELATED = 6;
 // páginas antigas que listavam produtos: ganham um caminho para o catálogo atual
 const COM_CATALOGO = new Set(["/nossos-produtos", "/pagina-produtos", "/gallery/produtos"]);
@@ -24,15 +24,6 @@ function family(p: Page) {
   return "empresa";
 }
 const EYEBROW: Record<string, string> = { gallery: "Galeria", event: "Eventos", "event-category": "Eventos" };
-
-function Figure({ img }: { img: Img }) {
-  return (
-    <figure>
-      <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="h-auto w-full rounded-xl" style={{ maxWidth: img.w }} />
-      {img.cap && <figcaption className="mt-2 text-[13.5px] leading-snug text-dm-gray">{img.cap}</figcaption>}
-    </figure>
-  );
-}
 
 function content(blocks: Block[]) {
   const out: ReactNode[] = [];
@@ -93,17 +84,7 @@ function content(blocks: Block[]) {
         </div>,
       );
     } else if (b.t === "video") {
-      out.push(
-        <iframe
-          key={i}
-          src={`https://www.youtube-nocookie.com/embed/${b.id}`}
-          title="Vídeo da Demakine no YouTube"
-          loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="mt-8 aspect-video w-full max-w-3xl rounded-xl border-0"
-        />,
-      );
+      out.push(<YouTube key={i} id={b.id} />);
     }
   }
   return out;

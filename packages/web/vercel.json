@@ -127,7 +127,7 @@
       ]
     },
     {
-      "source": "/:lang(en|es)/:slug(esteiras-transportadoras|roscas-transportadoras|elevadores|maquinas-de-costurar-sacos|fabricante-de-esteira-transportadora|esteira-transportadora-industrial|esteira-para-carga-e-descarga-de-caminhao|esteira-transportadora-preco|rosca-transportadora-preco|maquina-de-costurar-sacos-preco)",
+      "source": "/:lang(en|es)/:slug(esteiras-transportadoras|roscas-transportadoras|elevadores|maquinas-de-costurar-sacos|fabricante-de-esteira-transportadora|esteira-transportadora-industrial|esteira-para-carga-e-descarga-de-caminhao|esteira-transportadora-preco|rosca-transportadora-preco|maquina-de-costurar-sacos-preco|rosca-chupim|elevador-de-canecas|esteira-transportadora-para-granel)",
       "destination": "/:slug",
       "permanent": true
     },

@@ -17,6 +17,9 @@ export const WA: Record<string, string> = {
   "esteira-transportadora-preco": "Olá! Quero saber o preço de uma esteira transportadora.",
   "rosca-transportadora-preco": "Olá! Quero saber o preço de uma rosca transportadora.",
   "maquina-de-costurar-sacos-preco": "Olá! Quero saber o preço de uma máquina de costurar sacos.",
+  "rosca-chupim": "Olá! Quero falar com um vendedor sobre rosca chupim.",
+  "elevador-de-canecas": "Olá! Quero falar com um vendedor sobre elevador de canecas.",
+  "esteira-transportadora-para-granel": "Olá! Quero falar com um vendedor sobre esteira para granel.",
 };
 
 /** Página de categoria de cada categoria do catálogo (content.json), para breadcrumb, menu e rodapé. */

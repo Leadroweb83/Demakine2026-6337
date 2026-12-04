@@ -22,7 +22,7 @@ const crumbs = (t: string) => {
   return b?.itemListElement.map((i: { name: string; item: string }) => [i.name, i.item.replace("https://www.demakine.com.br", "")]);
 };
 
-const exists = (to: string) => to === "/" ? existsSync("dist/index.html") : existsSync(`dist${to}.html`) || existsSync(`dist${to}/index.html`);
+const exists = (to: string) => to === "/" ? existsSync("dist/index.html") : existsSync(`dist${to}.html`) || existsSync(`dist${to}/index.html`) || (to.startsWith("/downloads/") && existsSync(`dist${to}`));
 
 describe.each(landingPages.map((l) => [l.slug, l] as const))("página pré-renderizada /%s", (slug, l) => {
   const path = `/${slug}`;

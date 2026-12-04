@@ -5,7 +5,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseLandingMd, type LandingDoc } from "../src/web/lib/landing-md";
+import { parseLandingMd, type LandingDoc, type Media } from "../src/web/lib/landing-md";
 
 const root = join(import.meta.dir, "..");
 
@@ -17,7 +17,8 @@ export function buildLanding(): { docs: LandingDoc[]; dropped: Record<string, st
     const { doc, droppedFaq } = parseLandingMd(readFileSync(join(dir, file), "utf8"), {
       imageExists: (p) => existsSync(join(root, "public", p)),
     });
-    docs.push(doc);
+    const fotos = join(dir, file.replace(/\.md$/, ".fotos.json"));
+    docs.push(existsSync(fotos) ? { ...doc, media: JSON.parse(readFileSync(fotos, "utf8")) as Media[] } : doc);
     if (droppedFaq.length) dropped[doc.slug] = droppedFaq;
   }
   return { docs, dropped };

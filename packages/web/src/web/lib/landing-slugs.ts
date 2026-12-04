@@ -13,4 +13,8 @@ export const LANDING_SLUGS = [
   "esteira-transportadora-preco",
   "rosca-transportadora-preco",
   "maquina-de-costurar-sacos-preco",
+  // piloto do lote 4 (palavra-chave)
+  "rosca-chupim",
+  "elevador-de-canecas",
+  "esteira-transportadora-para-granel",
 ] as const;

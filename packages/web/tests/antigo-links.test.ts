@@ -4,6 +4,7 @@ import { join } from "node:path";
 import content from "../src/web/data/content.json";
 import { ANTIGO_SET } from "../src/web/lib/antigo-paths";
 import { ANTIGO_LINKS } from "../src/web/lib/antigo-links";
+import { landingFor } from "../src/web/lib/landing-pages";
 
 const PRINCIPAIS = [
   "/rosca-transportadora", "/esteira-transportadora-para-granel", "/rosca-chupim", "/elevador-de-canecas",
@@ -21,7 +22,8 @@ describe("links para as 12 páginas antigas com mais cliques", () => {
   });
   test("todo destino é uma página antiga que existe, e as 12 recebem link", () => {
     const destinos = new Set(origens.flatMap(([, l]) => l.map((x) => x.href)));
-    expect([...destinos].filter((d) => !ANTIGO_SET.has(d))).toEqual([]);
+    // três ganharam texto novo (piloto do lote 4) e hoje são páginas de content/landing
+    expect([...destinos].filter((d) => !ANTIGO_SET.has(d) && !landingFor(d))).toEqual([]);
     expect(PRINCIPAIS.filter((p) => !destinos.has(p))).toEqual([]);
   });
   // precisa do build (dist/)

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import content from "../src/web/data/content.json";
+import { ANTIGO_SET } from "../src/web/lib/antigo-paths";
 import { landingPages, landingFor } from "../src/web/lib/landing-pages";
 import { parseLandingMd, type Block } from "../src/web/lib/landing-md";
 import { internalLinks, plainText } from "../src/web/lib/markdown-inline";
@@ -11,7 +12,7 @@ import { buildLanding, serialize } from "../vite/landing-from-md";
 const c = content as { products: { slug: string; category: string }[]; posts: { slug: string }[]; categories: { slug: string }[] };
 const sitemapPaths = new Set([...buildSitemap([], []).matchAll(/<loc>https:\/\/www\.demakine\.com\.br([^<]*)<\/loc>/g)].map((m) => m[1]!.split("?")[0]!));
 const exists = (to: string) =>
-  to === "/" || sitemapPaths.has(to) || c.posts.some((p) => `/blog/${p.slug}` === to) || c.products.some((p) => `/produtos/${p.slug}` === to) || to === "/ferramentas";
+  to === "/" || sitemapPaths.has(to) || c.posts.some((p) => `/blog/${p.slug}` === to) || c.products.some((p) => `/produtos/${p.slug}` === to) || to === "/ferramentas" || (to.startsWith("/downloads/") && existsSync(`public${to}`)) || ANTIGO_SET.has(to);
 
 /** todo texto em markdown de uma página: blocos, FAQ, orçamento */
 function mdOf(l: (typeof landingPages)[number]): string[] {
@@ -43,7 +44,9 @@ describe("as 10 páginas com URL própria (texto do Marketing)", () => {
     expect(landingPages.filter((l) => l.kind === "comercial").map((l) => l.slug).sort()).toEqual([
       "esteira-para-carga-e-descarga-de-caminhao", "esteira-transportadora-industrial", "esteira-transportadora-preco",
       "fabricante-de-esteira-transportadora", "maquina-de-costurar-sacos-preco", "rosca-transportadora-preco",
-    ]);
+      // piloto do lote 4 (palavra-chave)
+      "elevador-de-canecas", "esteira-transportadora-para-granel", "rosca-chupim",
+    ].sort());
   });
 
   test("data/landing.json está em dia com os arquivos de content/landing (rode: bun run landing:build)", () => {
@@ -52,7 +55,7 @@ describe("as 10 páginas com URL própria (texto do Marketing)", () => {
   });
 
   test("o H1 do frontmatter é o mesmo do corpo, em cada arquivo", () => {
-    for (const f of readdirSync("content/landing")) {
+    for (const f of readdirSync("content/landing").filter((x) => x.endsWith(".md"))) {
       const raw = readFileSync(`content/landing/${f}`, "utf8");
       const h1 = raw.match(/^h1:\s*"(.*)"$/m)![1];
       expect(raw.match(/^# (.+)$/m)![1]).toBe(h1);
@@ -61,7 +64,7 @@ describe("as 10 páginas com URL própria (texto do Marketing)", () => {
 
   test("as 3 perguntas marcadas [CONFIRMAR] ficam de fora, e nenhuma marca sobra na página", () => {
     const dropped = Object.fromEntries(
-      readdirSync("content/landing").map((f) => [f.replace(".md", ""), parseLandingMd(readFileSync(`content/landing/${f}`, "utf8")).droppedFaq]),
+      readdirSync("content/landing").filter((x) => x.endsWith(".md")).map((f) => [f.replace(".md", ""), parseLandingMd(readFileSync(`content/landing/${f}`, "utf8")).droppedFaq]),
     );
     expect(dropped["esteira-transportadora-preco"]).toEqual(["Existe financiamento?"]);
     expect(dropped["rosca-transportadora-preco"]).toEqual(["Vocês vendem helicoide de reposição?"]);

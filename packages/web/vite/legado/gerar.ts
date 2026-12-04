@@ -17,6 +17,8 @@ const FORA = new Set([
   "/blog/demakine-na-agrishow-2026", "/blog/demakine-na-agrobrasilia-2026",
   "/blog/guia-completo-sobre-esteiras-transportadoras", "/blog/guia-completo-sobre-roscas-transportadoras",
   "/evercompare",
+  // ganharam texto próprio em content/landing (piloto do lote 4)
+  "/rosca-chupim", "/elevador-de-canecas", "/esteira-transportadora-para-granel",
 ]);
 
 const root = process.argv[2];
