@@ -74,4 +74,14 @@ describe("extrator das páginas antigas", () => {
     const html = page(top(`<dl class="gallery-item"><dt><a><img src="/wp-content/uploads/a.png" width="300" height="300" alt=""></a></dt><dd class="wp-caption-text gallery-caption">Esteira inclinada</dd></dl>`));
     expect(extract(html, "")).toEqual([{ t: "img", src: "/wp-content/uploads/a.png", alt: "Esteira inclinada", w: 300, h: 300, cap: "Esteira inclinada" }]);
   });
+
+  test("foto repetida (versão de celular e miniatura) entra uma vez; selo em SVG pode repetir", () => {
+    const html = page(top(`<img src="/wp-content/uploads/a.png"><img src="/wp-content/uploads/a-100x100.png"><img src="/wp-content/uploads/s.svg"><img src="/wp-content/uploads/s.svg">`));
+    expect(extract(html, "").map((b) => (b.t === "img" ? b.src : b.t))).toEqual(["/wp-content/uploads/a.png", "/wp-content/uploads/s.svg", "/wp-content/uploads/s.svg"]);
+  });
+
+  test("botão com o prefixo /produtos-e-servicos/ do antigo vai direto para a página", () => {
+    const html = page(top(`<a class="elementor-button" href="https://antigo.demakine.com.br/produtos-e-servicos/linha-transporte/">Linha</a><a class="elementor-button" href="/produtos-e-servicos/beneficiamento-e-classificacao">Beneficiamento</a>`));
+    expect(extract(html, "").map((b) => (b.t === "link" ? b.href : b.t))).toEqual(["/linha-transporte", "/projetos-especiais"]);
+  });
 });

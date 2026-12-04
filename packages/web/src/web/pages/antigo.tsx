@@ -2,12 +2,12 @@
  * Páginas trazidas do site antigo, no mesmo endereço e com o mesmo texto, no layout atual.
  * Fora do menu, dentro do sitemap, ligadas entre si por assunto.
  */
-import { use, type ReactNode } from "react";
+import { use, useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { BtnPrimary, PageHero, Section } from "@/components/kit";
 import { Seo } from "@/components/seo";
 import { cachedAntigo, loadAntigo } from "@/lib/antigo";
-import { ANTIGO_DUPLICADOS, type Block } from "@/lib/antigo-types";
+import { ANTIGO_DUPLICADOS, antigoMinusculo, type Block } from "@/lib/antigo-types";
 import index from "@/data/antigo/index.json";
 
 type Page = (typeof index)[number];
@@ -26,7 +26,7 @@ const EYEBROW: Record<string, string> = { gallery: "Galeria", event: "Eventos", 
 function Figure({ img }: { img: Img }) {
   return (
     <figure>
-      <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="h-auto w-full rounded-xl" />
+      <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" className="h-auto w-full rounded-xl" style={{ maxWidth: img.w }} />
       {img.cap && <figcaption className="mt-2 text-[13.5px] leading-snug text-dm-gray">{img.cap}</figcaption>}
     </figure>
   );
@@ -111,6 +111,11 @@ export default function Antigo() {
   const [location] = useLocation();
   const page = index.find((p) => p.path === location);
   const blocks = cachedAntigo(location) ?? use(loadAntigo(location));
+  // a rota casa sem diferenciar maiúscula; o arquivo não: troca pelo endereço certo, com os parâmetros
+  useEffect(() => {
+    const lower = antigoMinusculo(location);
+    if (lower) window.location.replace(lower + window.location.search);
+  }, [location]);
   if (!page) return null;
   // as seguintes do mesmo assunto, em roda: todas recebem link de alguma outra
   const group = index.filter((p) => family(p) === family(page));

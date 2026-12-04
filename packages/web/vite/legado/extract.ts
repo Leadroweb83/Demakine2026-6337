@@ -23,8 +23,10 @@ function localHref(href: string) {
   // âncora do formulário que existia na própria página antiga
   if (href === "#contato") return CONTACT.href;
   const own = href.replace(/^https?:\/\/(antigo\.|www\.)?demakine\.com\.br/i, "");
-  if (own === href) return href;
-  return own.replace(/\/+(?=$|\?|#)/, "") || "/";
+  if (own === href && !href.startsWith("/")) return href;
+  // o site antigo aceitava /produtos-e-servicos/<página> e levava para a página; o clique aqui precisa ir direto
+  const path = (own.replace(/\/+(?=$|\?|#)/, "") || "/").replace(/^\/produtos-e-servicos(?=\/.)/, "");
+  return path === "/beneficiamento-e-classificacao" ? "/projetos-especiais" : path;
 }
 
 const CONTACT = { t: "link", text: "Entrar em contato", href: "/contato" } as const;
@@ -219,5 +221,11 @@ export function extract(html: string, title: string): Block[] {
   // o H1 vem do índice; não repetir como subtítulo
   const first = blocks.findIndex((b) => b.t === "h2" && b.text.toLowerCase() === title.toLowerCase());
   if (first >= 0) blocks.splice(first, 1);
-  return blocks;
+  // o antigo repetia a foto (versão de celular, miniatura de carrossel); SVG é selo e pode repetir
+  const seen = new Set<string>();
+  return blocks.filter((b) => {
+    if (b.t !== "img" || b.src.endsWith(".svg")) return true;
+    const name = b.src.slice(b.src.lastIndexOf("/") + 1).replace(/-\d+x\d+(?=\.\w+$)/, "");
+    return !seen.has(name) && Boolean(seen.add(name));
+  });
 }

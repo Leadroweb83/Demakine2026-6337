@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import index from "../src/web/data/antigo/index.json";
 import { ANTIGO_PATHS } from "../src/web/lib/antigo-paths";
-import { ANTIGO_DUPLICADOS } from "../src/web/lib/antigo-types";
+import { ANTIGO_DUPLICADOS, antigoMinusculo } from "../src/web/lib/antigo-types";
 import { redirectItems } from "../src/api/lib/redirect-items";
 import { follow, rules } from "./helpers/vercel-redirects";
 import { buildSitemap } from "../src/api/lib/sitemap";
@@ -130,5 +130,52 @@ describe("100 páginas do site antigo: nada redireciona mais", () => {
     expect(redirectItems([row("/gallery/seara"), row("/esteira-industrial"), row("/vagas/vendedor")])).toEqual([
       { from: "/vagas/vendedor", to: "/produtos", permanent: true },
     ]);
+  });
+});
+
+describe("imagens com medida errada no site antigo", () => {
+  const stars = (blocks("/nossos-clientes") as { t: string; src?: string; w?: number; h?: number }[]).filter((b) => b.src?.endsWith("Avaliacao-5-estrelas.svg"));
+  test("a medida segue a proporção do arquivo (1000x230), senão a página pula ao carregar", () => {
+    expect(stars.length).toBeGreaterThan(0);
+    for (const b of stars) expect([b.w, b.h]).toEqual([70, 16]);
+  });
+  test("imagem pequena sai no tamanho dela, não esticada na largura da coluna", () => {
+    const h = readFileSync(join(dist, "nossos-clientes.html"), "utf8");
+    const imgs = h.match(/<img[^>]+Avaliacao-5-estrelas\.svg[^>]*>/g) ?? [];
+    expect(imgs.length).toBeGreaterThan(0);
+    for (const img of imgs) expect(img).toContain('style="max-width:70px"');
+  });
+});
+
+describe("achados da revisão", () => {
+  type B = { t: string; src?: string; href?: string; w?: number };
+  const name = (src: string) => src.split("/").pop()!.replace(/-\d+x\d+(?=\.\w+$)/, "");
+  test("a mesma foto não aparece duas vezes na página (versão celular/computador e miniaturas do antigo)", () => {
+    for (const p of index) {
+      const photos = (blocks(p.path) as B[]).filter((b) => b.t === "img" && !b.src!.endsWith(".svg")).map((b) => name(b.src!));
+      expect([p.path, photos.length - new Set(photos).size]).toEqual([p.path, 0]);
+    }
+  });
+  test("todo link interno leva a uma página que existe, sem depender de redirect (o clique não passa pela Vercel)", () => {
+    const pages = new Set([...[...sitemap.matchAll(/<loc>https:\/\/www\.demakine\.com\.br([^<]*)<\/loc>/g)].map((m) => m[1] || "/"), ...ANTIGO_PATHS]);
+    const broken = index.flatMap((p) => (blocks(p.path) as B[]).filter((b) => b.t === "link" && b.href!.startsWith("/") && !pages.has(b.href!)).map((b) => `${p.path} -> ${b.href}`));
+    expect(broken).toEqual([]);
+  });
+  test("nenhuma imagem é ampliada além da própria largura", () => {
+    for (const p of index) {
+      const imgs = readFileSync(join(dist, `${p.path.slice(1)}.html`), "utf8").match(/<img[^>]+wp-content[^>]*>/g) ?? [];
+      for (const img of imgs) expect(img).toContain(`style="max-width:${img.match(/width="(\d+)"/)![1]}px"`);
+    }
+  });
+  test("o formulário de vaga do antigo leva para /vagas", () => {
+    const links = (blocks("/trabalhe-conosco") as B[]).filter((b) => b.t === "link").map((b) => b.href);
+    expect(links).toContain("/vagas");
+    expect(links).not.toContain("/contato");
+  });
+  test("endereço em MAIÚSCULA aponta para a versão minúscula; os outros, não", () => {
+    expect(antigoMinusculo("/Gallery/Seara")).toBe("/gallery/seara");
+    expect(antigoMinusculo("/ESTEIRA-INDUSTRIAL")).toBe("/esteira-industrial");
+    expect(antigoMinusculo("/esteira-industrial")).toBeUndefined();
+    expect(antigoMinusculo("/Nao-Existe")).toBeUndefined();
   });
 });

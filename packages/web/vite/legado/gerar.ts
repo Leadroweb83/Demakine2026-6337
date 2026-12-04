@@ -35,11 +35,18 @@ for (const p of pages) {
   const title = decode(p.title).trim();
   const h1 = decode(p.h1 ?? "").trim() || title.replace(/\s*[-|–]\s*Demakine$/i, "");
   const blocks = extract(await Bun.file(path.join(root, p.arquivo)).text(), h1);
+  // quem procura vaga vai para o formulário de currículo, não para o de orçamento
+  if (url === "/trabalhe-conosco")
+    for (const b of blocks) if (b.t === "link" && b.href === "/contato") Object.assign(b, { text: "Ver vagas abertas", href: "/vagas" });
   for (const b of blocks) {
-    if (b.t !== "img" || (b.w && b.h)) continue;
+    if (b.t !== "img") continue;
+    // a altura segue o arquivo: medida errada no HTML antigo faz a página pular quando a foto carrega
     const meta = await sharp(path.join(root, "arquivos", decodeURIComponent(b.src))).metadata();
-    b.w = meta.width ?? 0;
-    b.h = meta.height ?? 0;
+    const turned = (meta.orientation ?? 1) >= 5;
+    const [w, h] = turned ? [meta.height ?? 0, meta.width ?? 0] : [meta.width ?? 0, meta.height ?? 0];
+    if (b.w && b.h && Math.abs(b.w / b.h / (w / h) - 1) <= 0.02) continue;
+    b.w ||= w;
+    b.h = Math.round((b.w * h) / w);
   }
   await writeFile(path.join(OUT, `${url.slice(1).replaceAll("/", "__")}.json`), `${JSON.stringify(blocks)}\n`);
   index.push({ path: url, tipo: p.tipo, title, description: decode(p.description).trim(), h1 });
