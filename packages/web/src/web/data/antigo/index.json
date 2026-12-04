@@ -1,0 +1,702 @@
+[
+ {
+  "path": "/nossos-produtos",
+  "tipo": "page",
+  "title": "Arquivo Páginas - Demakine",
+  "description": "Conheça a nossa página produtos.",
+  "h1": "Arquivo Páginas"
+ },
+ {
+  "path": "/pagina-produtos",
+  "tipo": "page",
+  "title": "Página Produtos - Demakine",
+  "description": "Conheça todas as nossas linhas.",
+  "h1": "Produtos"
+ },
+ {
+  "path": "/blog/batatec-2024-demakine-marcou-presenca-de-sucesso",
+  "tipo": "page",
+  "title": "Batatec 2024 - Demakine marcou presença de sucesso!",
+  "description": "Confira os principais destaques da participação da Demakine na Batatec 2024, a feira tecnológica da Batata Doce!",
+  "h1": "Demakine marcou presença de sucesso na Batatec 2024"
+ },
+ {
+  "path": "/assistencia-tecnica-sac",
+  "tipo": "page",
+  "title": "Assistência Técnica - SAC - Demakine",
+  "description": "Encontre a melhor assistência técnica - SAC aqui. Nossa equipe proporciona suporte para garantir o perfeito funcionamento dos produtos.",
+  "h1": "Assistência Técnica - SAC"
+ },
+ {
+  "path": "/blog/demakine-marcou-presenca-na-agrishow-2024",
+  "tipo": "page",
+  "title": "Demakine marcou presença na Agrishow 2024 - Demakine",
+  "description": "A Demakine marcou presença na Agrishow 2024! Saiba mais sobre a Agrishow 2024 e descubra como foi o maior evento do agronegócio brasileiro.",
+  "h1": "Demakine marcou presença na Agrishow 2024"
+ },
+ {
+  "path": "/calha-transportadora",
+  "tipo": "page",
+  "title": "Calha Transportadora Demakine",
+  "description": "Melhore a eficiência logística com a calha transportadora Demakine. Solução robusta para transporte de materiais, garantindo agilidade.",
+  "h1": "Calha Transportadora"
+ },
+ {
+  "path": "/cartrans-carrinho-transportador",
+  "tipo": "page",
+  "title": "Cartrans - Carrinho Transportador - Demakine",
+  "description": "Otimize seu processo de empacotamento com o Cartrans, carrinho transportador da Demakine. Eficiência e praticidade em um único equipamento.",
+  "h1": "Cartrans Carrinho Transportador"
+ },
+ {
+  "path": "/elevador-de-canecas",
+  "tipo": "page",
+  "title": "Elevador de Canecas - Demakine",
+  "description": "Eleve a eficiência em movimentação de materiais com o Elevador de Canecas Demakine. Projetado para proporcionar robustez e precisão.",
+  "h1": "Elevador de Canecas"
+ },
+ {
+  "path": "/elevador-de-sacaria",
+  "tipo": "page",
+  "title": "Elevador de Sacaria - Demakine",
+  "description": "Otimize a movimentação de cargas com o Elevador de Sacaria da Demakine. Eficiência e segurança para o transporte vertical de materiais.",
+  "h1": "Elevador de Sacaria"
+ },
+ {
+  "path": "/esteira-automatizada",
+  "tipo": "page",
+  "title": "Esteira Automatizada | Soluções Personalizadas na Demakine",
+  "description": "Modernize sua produção com a esteira automatizada da Demakine. Personalização avançada e eficiência para diversas aplicações industriais.",
+  "h1": "Esteira Automatizada"
+ },
+ {
+  "path": "/esteira-dalla",
+  "tipo": "page",
+  "title": "Esteira Dalla - Demakine",
+  "description": "Conheça a Esteira Dalla da Demakine, referência em transporte industrial. Soluções sob medida para eficiência logística e produtiva.",
+  "h1": "Esteira Dalla"
+ },
+ {
+  "path": "/esteira-de-carga-e-descarga",
+  "tipo": "page",
+  "title": "Esteira de Carga e Descarga - Demakine",
+  "description": "Facilite o transporte de mercadorias com a esteira de carga e descarga da Demakine. Equipamentos eficientes e personalizados.",
+  "h1": "Esteira de Carga e Descarga"
+ },
+ {
+  "path": "/esteira-de-carregamento",
+  "tipo": "page",
+  "title": "Esteira de Carregamento | Agilidade e Eficiência com a Demakine",
+  "description": "Otimize suas operações logísticas com a esteira de carregamento Demakine. Soluções robustas e personalizadas.",
+  "h1": "Esteira de Carregamento"
+ },
+ {
+  "path": "/esteira-de-industria",
+  "tipo": "page",
+  "title": "Esteira de Indústria | Soluções Demakine",
+  "description": "Projetos personalizados e alta eficiência para atender às demandas industriais. Otimize seus processos com a esteira de indústria Demakine.",
+  "h1": "Esteira de Indústria"
+ },
+ {
+  "path": "/esteira-de-linha-de-producao",
+  "tipo": "page",
+  "title": "Esteira de Linha de Produção | Soluções Personalizadas Demakine",
+  "description": "Aumente a eficiência de sua fábrica com uma esteira de linha de produção da Demakine. Equipamentos sob medida. Solicite um orçamento!",
+  "h1": "Esteira de Linha de Produção"
+ },
+ {
+  "path": "/esteira-de-reciclagem",
+  "tipo": "page",
+  "title": "Esteira de Reciclagem | Esteira para Triagem de Resíduos",
+  "description": "Otimize a triagem de resíduos com a esteira de reciclagem Demakine. Soluções eficientes para facilitar o processo de separação de materiais.",
+  "h1": "Esteira de Reciclagem"
+ },
+ {
+  "path": "/esteira-de-roletes",
+  "tipo": "page",
+  "title": "Esteira de Roletes | Transporte Eficiente Demakine",
+  "description": "Descubra a esteira de roletes da Demakine. Equipamentos personalizados e robustos. Solicite um orçamento agora mesmo!",
+  "h1": "Esteira de Roletes"
+ },
+ {
+  "path": "/esteira-de-roletes-livres",
+  "tipo": "page",
+  "title": "Esteira de Roletes Livres - Demakine",
+  "description": "Encontre as melhores soluções em esteira de roletes livres na Demakine. Ideal para movimentação eficiente, otimize suas operações logísticas.",
+  "h1": "Esteira de Roletes Livres"
+ },
+ {
+  "path": "/esteira-de-rolos",
+  "tipo": "page",
+  "title": "Esteira de Rolos | Alta Eficiência e Personalização Demakine",
+  "description": "Garanta eficiência com a esteira de rolos da Demakine. Soluções personalizadas para transporte de cargas leves e pesadas em diversos setores.",
+  "h1": "Esteira de Rolos"
+ },
+ {
+  "path": "/esteira-de-selecao-de-frutas",
+  "tipo": "page",
+  "title": "Esteira de Seleção de Frutas - Demakine",
+  "description": "Otimize sua produção com a esteira de seleção de frutas Demakine. Equipamento personalizado para classificação e manuseio com eficiência.",
+  "h1": "Esteira de Seleção de Frutas"
+ },
+ {
+  "path": "/esteira-de-talisca",
+  "tipo": "page",
+  "title": "Esteira de Talisca | Soluções Demakine",
+  "description": "Conheça a Esteira de Talisca da Demakine. Ideal para transporte em inclinações, oferece eficiência e segurança. Solicite um orçamento!",
+  "h1": "Esteira de Talisca"
+ },
+ {
+  "path": "/esteira-de-transporte",
+  "tipo": "page",
+  "title": "Esteira de Transporte - Demakine",
+  "description": "Garanta eficiência nos processos com a esteira de transporte da Demakine. Soluções personalizadas para otimizar sua linha de produção.",
+  "h1": "Esteira de Transporte"
+ },
+ {
+  "path": "/esteira-de-transporte-de-carga",
+  "tipo": "page",
+  "title": "Esteira de Transporte de Carga | Soluções Demakine",
+  "description": "Otimize sua operação com a Esteira de Transporte de Carga da Demakine. Equipamento robusto e eficiente para diversas aplicações.",
+  "h1": "Esteira de Transporte de Carga"
+ },
+ {
+  "path": "/esteira-industrial",
+  "tipo": "page",
+  "title": "Esteira Industrial | Eficiência e Durabilidade com a Demakine",
+  "description": "Encontre a esteira industrial ideal na Demakine. Soluções sob medida e preço competitivo. Aumente a eficiência da sua produção!",
+  "h1": "Esteira Industrial"
+ },
+ {
+  "path": "/esteira-logistica",
+  "tipo": "page",
+  "title": "Esteira Logística | Soluções Eficientes para Transporte",
+  "description": "Conheça a esteira logística da Demakine: desempenho superior, durabilidade e projetos personalizados para otimizar suas operações.",
+  "h1": "Esteira Logística"
+ },
+ {
+  "path": "/esteira-para-carregar-caminhao",
+  "tipo": "page",
+  "title": "Esteira para Carregar Caminhão | Soluções de Logística Demakine",
+  "description": "Conheça a esteira para carregar caminhão da Demakine. Projetos sob medida para máxima eficiência logística. Solicite um orçamento!",
+  "h1": "Esteira para Carregar Caminhão"
+ },
+ {
+  "path": "/esteira-para-reciclagem",
+  "tipo": "page",
+  "title": "Esteira para Reciclagem | Soluções Sob Medida Demakine",
+  "description": "Melhore a triagem de resíduos com a esteira para reciclagem da Demakine. Equipamentos robustos, personalizados e com excelente custo.",
+  "h1": "Esteira para Reciclagem"
+ },
+ {
+  "path": "/esteira-para-sacaria",
+  "tipo": "page",
+  "title": "Esteira para Sacaria | Demakine",
+  "description": "Acelere sua operação com a Esteira Transportadora para Sacaria da Demakine. Robusta, móvel e ajustável. Eficiência e produtividade.",
+  "h1": "Esteira para Sacaria"
+ },
+ {
+  "path": "/esteira-para-transporte",
+  "tipo": "page",
+  "title": "Esteira para Transporte | Soluções de Qualidade Demakine",
+  "description": "Descubra a melhor esteira para transporte na Demakine. Alta durabilidade, eficiência e personalização. Solicite um orçamento hoje mesmo!",
+  "h1": "Esteira para Transporte"
+ },
+ {
+  "path": "/esteira-para-frutas-e-legumes",
+  "tipo": "page",
+  "title": "Esteira para Transporte de Frutas e Legumes",
+  "description": "Maximize a eficiência na manipulação de frutas e legumes com nossa Esteira para Transporte. Equipamento para otimizar a logística agrícola.",
+  "h1": "Esteira para Transporte de Frutas e Legumes"
+ },
+ {
+  "path": "/esteira-taliscada",
+  "tipo": "page",
+  "title": "Esteira Taliscada | Soluções Personalizadas Demakine",
+  "description": "Descubra os benefícios da Esteira Taliscada da Demakine. Ideal para transporte inclinado. Personalização sob medida. Consulte-nos!",
+  "h1": "Esteira Taliscada"
+ },
+ {
+  "path": "/esteira-transportadora-articulada",
+  "tipo": "page",
+  "title": "Esteira Transportadora Articulada",
+  "description": "Maximize a flexibilidade no transporte industrial com a Esteira Transportadora Articulada Demakine. Descubra mais agora!",
+  "h1": "Esteira Transportadora Articulada"
+ },
+ {
+  "path": "/esteira-transportadora",
+  "tipo": "page",
+  "title": "Esteira Transportadora | Personalização e Eficiência Demakine",
+  "description": "Adquira a melhor esteira transportadora com a Demakine. Alta eficiência e preço competitivo para sua indústria. Solicite um orçamento hoje!",
+  "h1": "Esteira Transportadora"
+ },
+ {
+  "path": "/esteira-transportadora-com-taliscas",
+  "tipo": "page",
+  "title": "Esteira Transportadora com Taliscas - Demakine",
+  "description": "Aumente a eficiência no transporte de materiais com a esteira transportadora com taliscas da Demakine. Personalização e qualidade garantidas!",
+  "h1": "Esteira Transportadora com Taliscas"
+ },
+ {
+  "path": "/esteira-transportadora-dalla",
+  "tipo": "page",
+  "title": "Esteira Transportadora Dalla - Demakine",
+  "description": "Eleve a eficiência com a Esteira Transportadora Dalla. Projetada para otimizar o transporte de cargas, oferece robustez e confiabilidade.",
+  "h1": "Esteira Transportadora Dalla"
+ },
+ {
+  "path": "/esteira-transportadora-de-aco-inox",
+  "tipo": "page",
+  "title": "Esteira Transportadora de Aço Inox | Soluções Duráveis Demakine",
+  "description": "Aumente a eficiência e a durabilidade da sua operação com uma esteira transportadora de aço inox da Demakine. Qualidade e resistência.",
+  "h1": "Esteira Transportadora de Aço Inox"
+ },
+ {
+  "path": "/esteira-transportadora-de-caixas-e-pacotes",
+  "tipo": "page",
+  "title": "Esteira Transportadora de Caixas e Pacotes - Demakine",
+  "description": "Otimize o transporte de caixas e pacotes com a Esteira Transportadora Demakine. Robusta e eficiente, proporciona agilidade e confiabilidade.",
+  "h1": "Esteira Transportadora de Caixas e Pacotes"
+ },
+ {
+  "path": "/esteira-transportadora-de-correia",
+  "tipo": "page",
+  "title": "Esteira Transportadora de Correia | Transportador de Correia",
+  "description": "Conheça a esteira transportadora de correia e os transportadores de correia da Demakine. Equipamentos robustos e personalizados.",
+  "h1": "Esteira Transportadora de Correia | Transportador de Correia"
+ },
+ {
+  "path": "/esteira-transportadora-de-graos",
+  "tipo": "page",
+  "title": "Esteira Transportadora de Grãos | Soluções Eficientes",
+  "description": "Conheça a Esteira Transportadora de Grãos Demakine. Equipamentos de alta resistência e personalizados para o setor agrícola.",
+  "h1": "Esteira Transportadora de Grãos"
+ },
+ {
+  "path": "/esteira-transportadora-em-v",
+  "tipo": "page",
+  "title": "Esteira Transportadora em \"V\" - Demakine",
+  "description": "Otimize o transporte industrial com a Esteira Transportadora em V Demakine. Projetada para oferecer eficiência e estabilidade.",
+  "h1": "Esteira Transportadora em \"V\""
+ },
+ {
+  "path": "/esteira-transportadora-horizontal",
+  "tipo": "page",
+  "title": "Esteira Transportadora Horizontal - Demakine",
+  "description": "Garanta eficiência no transporte de materiais com a Esteira Transportadora Horizontal Demakine. Clique aqui para saber mais!",
+  "h1": "Esteira Transportadora Horizontal"
+ },
+ {
+  "path": "/esteira-transportadora-para-cama-de-frango",
+  "tipo": "page",
+  "title": "Esteira Transportadora para Cama de Frango (Aviário) - Demakine",
+  "description": "Otimize o transporte na produção avícola com a Esteira Transportadora para Cama de Frango (Aviário) da Demakine.",
+  "h1": "Esteira Transportadora para Cama de Frango (Aviário)"
+ },
+ {
+  "path": "/esteira-transportadora-para-cesta-basica",
+  "tipo": "page",
+  "title": "Esteira Transportadora para Cesta Básica - Demakine Equipamentos",
+  "description": "Facilite a logística com a Esteira Transportadora para Cesta Básica da Demakine. Projetada para eficiência e praticidade.",
+  "h1": "Esteira Transportadora para Cesta Básica"
+ },
+ {
+  "path": "/esteira-transportadora-para-granel",
+  "tipo": "page",
+  "title": "Esteira Transportadora para Granel - Demakine",
+  "description": "Maximize a eficiência no transporte de materiais a granel com a Esteira Transportadora para Granel da Demakine.",
+  "h1": "Esteira Transportadora para Granel"
+ },
+ {
+  "path": "/esteira-transportadora-para-sacaria",
+  "tipo": "page",
+  "title": "Esteira Transportadora para Sacaria - Demakine",
+  "description": "Facilite o transporte de sacarias com a Esteira Transportadora para Sacaria da Demakine. Descubra mais sobre essa solução especializada.",
+  "h1": "Esteira Transportadora para Sacaria"
+ },
+ {
+  "path": "/esteira-transportadora-para-reciclagem-triagem",
+  "tipo": "page",
+  "title": "Esteira Transportadora para Reciclagem | Triagem - Demakine",
+  "description": "Otimize a triagem de materiais recicláveis com a Esteira Transportadora para Reciclagem | Triagem da Demakine. Robusta e eficiente.",
+  "h1": "Esteira Transportadora para Reciclagem | Triagem"
+ },
+ {
+  "path": "/esteiras-industriais",
+  "tipo": "page",
+  "title": "Esteiras Industriais - Demakine",
+  "description": "Descubra as esteiras industriais da Demakine. Equipamentos robustos e adaptáveis às mais diversas aplicações. Solicite já seu orçamento!",
+  "h1": "Esteiras Industriais"
+ },
+ {
+  "path": "/esteirastransportadoras",
+  "tipo": "page",
+  "title": "Esteiras Transportadoras | Soluções Personalizadas Demakine",
+  "description": "Descubra as esteiras transportadoras da Demakine. Projetos sob medida, alta durabilidade e eficiência para a sua linha de produção.",
+  "h1": "Esteiras Transportadoras"
+ },
+ {
+  "path": "/esteiras-transportadoras-especiais",
+  "tipo": "page",
+  "title": "Esteiras Transportadoras Especiais - Demakine",
+  "description": "Descubra as soluções da Demakine para esteiras transportadoras especiais, projetadas para atender às suas necessidades específicas.",
+  "h1": "Esteiras Transportadoras Especiais"
+ },
+ {
+  "path": "/fabrica-de-esteiras-transportadoras",
+  "tipo": "page",
+  "title": "Fábrica de Esteiras | Soluções de Alta Qualidade Demakine",
+  "description": "Conheça a Demakine, fábrica de esteiras transportadoras com mais de 15 anos de experiência. Equipamentos personalizados para todas as áreas.",
+  "h1": "Demakine: A Fábrica de Esteiras Transportadoras que Você Pode Confiar"
+ },
+ {
+  "path": "/fabricante-de-esteiras-transportadoras",
+  "tipo": "page",
+  "title": "Fabricante de Esteiras Transportadoras | Soluções Sob Medida",
+  "description": "Demakine, a fabricante de esteiras transportadoras líder no mercado. Equipamentos industriais personalizados com qualidade e eficiência.",
+  "h1": "Demakine: A Fabricante de Esteiras Transportadoras que Garante Resultados"
+ },
+ {
+  "path": "/empacotamento-costura",
+  "tipo": "page",
+  "title": "Empacotamento e Costura - Demakine",
+  "description": "Conheça a linha de empacotamento e costura da Demakine. Aumente sua produtividade e embale seus produtos com qualidade e excelência.",
+  "h1": "Empacotamento e Costura"
+ },
+ {
+  "path": "/linha-fio-para-costura-de-sacaria",
+  "tipo": "page",
+  "title": "Linha Fio para Costura de Sacaria",
+  "description": "Maximize a eficiência no empacotamento com a linha de fio para costura de sacaria Demakine. Qualidade superior para resultados excepcionais.",
+  "h1": "Linha Fio para Costura de Sacaria"
+ },
+ {
+  "path": "/linha-transporte",
+  "tipo": "page",
+  "title": "Linha Transporte Demakine",
+  "description": "Descubra a excelência em transporte industrial com a linha completa de Esteiras e Soluções da Demakine. Robustez, eficiência e inovação.",
+  "h1": "Linha Transporte"
+ },
+ {
+  "path": "/maquina-de-costurar-sacos-gk-26",
+  "tipo": "page",
+  "title": "Máquina de Costurar Sacos GK-26 - Demakine",
+  "description": "Otimize seu empacotamento com a máquina de costurar sacos GK-26 da Demakine. Eficiência e precisão em um equipamento robusto.",
+  "h1": "Máquina de Costurar Sacos GK-26"
+ },
+ {
+  "path": "/maquina-de-costurar-sacos-siruba-aa-6",
+  "tipo": "page",
+  "title": "Máquina de Costurar Sacos Siruba AA-6 - Demakine",
+  "description": "Eleve sua produção com a máquina de costurar sacos Siruba AA-6 da Demakine. Desempenho superior para empacotamento eficiente.",
+  "h1": "Máquina de Costurar Sacos Siruba AA-6"
+ },
+ {
+  "path": "/mini-sistema-de-costura",
+  "tipo": "page",
+  "title": "Mini Sistema de Costura - Demakine",
+  "description": "O Mini Sistema de Costura é a solução ideal para quem busca eficiência e praticidade na costura de sacos. Confira agora!",
+  "h1": "Mini Sistema de Costura"
+ },
+ {
+  "path": "/peneira-para-carvao",
+  "tipo": "page",
+  "title": "Peneira para Carvão - Demakine",
+  "description": "Otimize o processo de empacotamento de carvão com a Peneira para Carvão Demakine. Descubra mais sobre essa solução especializada agora!",
+  "h1": "Peneira para Carvão"
+ },
+ {
+  "path": "/produtos-e-servicos",
+  "tipo": "page",
+  "title": "Produtos e Serviços - Demakine",
+  "description": "Conheça nossos produtos e serviços práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Conheça nossos produtos e serviços"
+ },
+ {
+  "path": "/rosca-chupim",
+  "tipo": "page",
+  "title": "Rosca Chupim - Demakine",
+  "description": "Descubra a Rosca Chupim da Demakine: ideal para o transporte eficiente de grãos. Robusta, durável e de alta qualidade.",
+  "h1": "Rosca Chupim"
+ },
+ {
+  "path": "/rosca-helicoidal-inox",
+  "tipo": "page",
+  "title": "Rosca Helicoidal Inox - Demakine",
+  "description": "Saiba mais sobre a rosca helicoidal inox da Demakine, projetada para alta durabilidade e resistência à corrosão.",
+  "h1": "Rosca Helicoidal Inox"
+ },
+ {
+  "path": "/rosca-helicoidal-onde-comprar-e-analisar-precos",
+  "tipo": "page",
+  "title": "Rosca Helicoidal: Onde Comprar e Preços",
+  "description": "Rosca Helicoidal: Onde Comprar e Analisar Preços. Encontre as melhores ofertas e analise as opções disponíveis.",
+  "h1": "Rosca Helicoidal: Onde Comprar e Analisar Preços"
+ },
+ {
+  "path": "/rosca-transportadora",
+  "tipo": "page",
+  "title": "Rosca Transportadora - Demakine",
+  "description": "Otimize o transporte de materiais a granel com a Rosca Transportadora da Demakine. Robusta e eficiente, útil em diversas aplicações.",
+  "h1": "Rosca Transportadora"
+ },
+ {
+  "path": "/rosca-transportadora-para-graos-milho-e-racao",
+  "tipo": "page",
+  "title": "Rosca Transportadora para Grãos Milho e Ração",
+  "description": "Encontre a melhor rosca transportadora para grãos, milho e ração na Demakine. Soluções eficientes e personalizadas para o seu negócio.",
+  "h1": "Rosca Transportadora para Grãos, Milho e Ração"
+ },
+ {
+  "path": "/roscas-transportadoras-helicoidais",
+  "tipo": "page",
+  "title": "Roscas Transportadoras Helicoidais",
+  "description": "Encontre Roscas Transportadoras Helicoidais de alta qualidade na Demakine. Ideal para transporte eficiente de materiais a granel.",
+  "h1": "Roscas Transportadoras Helicoidais"
+ },
+ {
+  "path": "/trabalhe-conosco",
+  "tipo": "page",
+  "title": "Trabalhe Conosco - Demakine",
+  "description": "Trabalhe conosco! Descubra oportunidades de carreira, conheça nossa cultura e envie seu currículo para fazer parte do nosso time.",
+  "h1": "VEM SER DEMAKINE!"
+ },
+ {
+  "path": "/transportador-de-roletes",
+  "tipo": "page",
+  "title": "Transportador de Roletes | Soluções Industriais Personalizadas",
+  "description": "Conheça o transportador de roletes da Demakine. Equipamentos robustos e personalizados. Solicite um orçamento agora mesmo!",
+  "h1": "Transportador de Roletes"
+ },
+ {
+  "path": "/transportador-de-roletes-livres",
+  "tipo": "page",
+  "title": "Transportador de Roletes Livres - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Transportador de Roletes Livres"
+ },
+ {
+  "path": "/nossos-clientes",
+  "tipo": "page",
+  "title": "Nossos Clientes - Demakine",
+  "description": "Conheça os principais clientes da Demakine e descubra por que somos referência em soluções para indústrias de diversos setores.",
+  "h1": "NOSSOS CLIENTES"
+ },
+ {
+  "path": "/contato-2",
+  "tipo": "page",
+  "title": "Contato - Demakine",
+  "description": "Entre em contato com a Demakine, conheça nossas soluções inovadoras em Equipamentos Agroindustriais e faça seu orçamento.",
+  "h1": "Entre em contato conosco!"
+ },
+ {
+  "path": "/gallery",
+  "tipo": "gallery",
+  "title": "Arquivo Gallery - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Arquivo Gallery"
+ },
+ {
+  "path": "/gallery/produtos",
+  "tipo": "gallery",
+  "title": "Produtos - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Produtos"
+ },
+ {
+  "path": "/gallery/seara",
+  "tipo": "gallery",
+  "title": "Seara - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Seara"
+ },
+ {
+  "path": "/gallery/marata",
+  "tipo": "gallery",
+  "title": "Marata - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Marata"
+ },
+ {
+  "path": "/gallery/votorantim",
+  "tipo": "gallery",
+  "title": "Votorantim - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Votorantim"
+ },
+ {
+  "path": "/gallery/cromex",
+  "tipo": "gallery",
+  "title": "Cromex - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Cromex"
+ },
+ {
+  "path": "/gallery/master",
+  "tipo": "gallery",
+  "title": "Master - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Master"
+ },
+ {
+  "path": "/gallery/augusto-veloso",
+  "tipo": "gallery",
+  "title": "Augusto Veloso - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Augusto Veloso"
+ },
+ {
+  "path": "/gallery/goias",
+  "tipo": "gallery",
+  "title": "Goiás - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Goiás"
+ },
+ {
+  "path": "/gallery/umoe",
+  "tipo": "gallery",
+  "title": "Umoe - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Umoe"
+ },
+ {
+  "path": "/gallery/adecoagro",
+  "tipo": "gallery",
+  "title": "Adecoagro - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Adecoagro"
+ },
+ {
+  "path": "/gallery/interportos",
+  "tipo": "gallery",
+  "title": "Interportos - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Interportos"
+ },
+ {
+  "path": "/gallery/85",
+  "tipo": "gallery",
+  "title": "Esteira Elevatória para Sacarias - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Esteira Elevatória para Sacarias"
+ },
+ {
+  "path": "/gallery/nestle",
+  "tipo": "gallery",
+  "title": "Nestle - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Nestle"
+ },
+ {
+  "path": "/gallery/esteira-em-v",
+  "tipo": "gallery",
+  "title": "Esteira em V - Demakine",
+  "description": "Esteira em V para transporte de produtos a granel (adubo/cama de frango (aviário), areia, soja, pedra, brita, grãos, sal, pedrisco, cereais e outros.",
+  "h1": "Esteira em V"
+ },
+ {
+  "path": "/gallery/maquina-de-beneficiamento-de-batatas",
+  "tipo": "gallery",
+  "title": "Máquina de Beneficiamento de Batatas - Demakine",
+  "description": "A máquina de beneficiamento de batatas é indispensável para quem precisa de qualidade e agilidade após a colheita.",
+  "h1": "Máquina de Beneficiamento de Batatas"
+ },
+ {
+  "path": "/gallery/maquina-de-beneficiamento-de-cebolas",
+  "tipo": "gallery",
+  "title": "Máquina de Beneficiamento de Cebolas - Demakine",
+  "description": "A máquina de beneficiamento de cebolas é indispensável para quem precisa de qualidade e agilidade após a colheita.",
+  "h1": "Máquina de Beneficiamento de Cebolas"
+ },
+ {
+  "path": "/gallery/maquina-de-beneficiamento-de-cenouras",
+  "tipo": "gallery",
+  "title": "Máquina de Beneficiamento de Cenouras - Demakine",
+  "description": "A máquina de beneficiamento de cenouras é indispensável para quem precisa de qualidade e agilidade após a colheita.",
+  "h1": "Máquina de Beneficiamento de Cenouras"
+ },
+ {
+  "path": "/gallery/polidor-de-laranjas",
+  "tipo": "gallery",
+  "title": "Polidor de Laranjas - Demakine",
+  "description": "O polidor de laranjas é indispensável para quem precisa de qualidade e agilidade após a colheita.",
+  "h1": "Polidor de Laranjas"
+ },
+ {
+  "path": "/gallery/elevador-de-sacos",
+  "tipo": "gallery",
+  "title": "Elevador de Sacos - Demakine",
+  "description": "O elevador de sacos é uma máquina destinada a auxiliar no trabalho pesado e contribuindo para o bem estar do operador, reduzindo esforços e acidentes de trabalho.",
+  "h1": "Elevador de Sacos"
+ },
+ {
+  "path": "/gallery/esteira-transportadora-articulada",
+  "tipo": "gallery",
+  "title": "Esteiras transportadoras Articuladas - Demakine",
+  "description": "Fabricamos diversos modelos de esteiras transportadoras articuladas de acordo com sua necessidade ou projeto.",
+  "h1": "Esteiras transportadoras Articuladas"
+ },
+ {
+  "path": "/gallery/estufagem-de-containers",
+  "tipo": "gallery",
+  "title": "Estufagem de Containers - Demakine",
+  "description": "Fabricamos diversos modelos de esteiras transportadoras para estufagem de containers de acordo com sua necessidade ou projeto.",
+  "h1": "Estufagem de Containers"
+ },
+ {
+  "path": "/gallery/rosca-transportadora-tipo-chupim",
+  "tipo": "gallery",
+  "title": "Rosca Transportadora Tipo Chupim - Demakine",
+  "description": "A rosca transportadora tipo chupim é utilizada para agilizar o sistema de carga e descarga de moinhos, silos, caminhões, ensacadeiras, extrusoras e outros.",
+  "h1": "Rosca Transportadora Tipo Chupim"
+ },
+ {
+  "path": "/gallery/louis-dreyfus",
+  "tipo": "gallery",
+  "title": "Louis Dreyfus - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Louis Dreyfus"
+ },
+ {
+  "path": "/gallery/cartrans-carrinho-transportador",
+  "tipo": "gallery",
+  "title": "Cartrans – Carrinho Transportador - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Cartrans – Carrinho Transportador"
+ },
+ {
+  "path": "/event",
+  "tipo": "event",
+  "title": "Arquivo Events - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Arquivo Events"
+ },
+ {
+  "path": "/event/safras",
+  "tipo": "event",
+  "title": "Safras 01 - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Safras 01"
+ },
+ {
+  "path": "/event/safra-02",
+  "tipo": "event",
+  "title": "Safra 02 - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Safra 02"
+ },
+ {
+  "path": "/event/safra-03",
+  "tipo": "event",
+  "title": "Safra 03 - Demakine",
+  "description": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+  "h1": "Safra 03"
+ },
+ {
+  "path": "/event-category/safras",
+  "tipo": "event-category",
+  "title": "Arquivos Safras - Demakine",
+  "description": "Acompanhe as Safras com os eventos Demakine. Soluções eficientes para potencializar o desempenho agrícola em cada temporada.",
+  "h1": "Arquivos Safras"
+ }
+]
