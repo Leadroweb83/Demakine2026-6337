@@ -349,6 +349,14 @@
   ],
   "rewrites": [
     {
+      "source": "/wp-content/uploads/_teste/reescrito.png",
+      "destination": "/wp-content/uploads/_teste/pixel.png"
+    },
+    {
+      "source": "/arquivos/uploads/_teste/pixel.png",
+      "destination": "/wp-content/uploads/_teste/pixel.png"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api?__path=sitemap.xml"
     },
