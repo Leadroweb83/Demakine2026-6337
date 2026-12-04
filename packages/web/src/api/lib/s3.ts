@@ -34,6 +34,9 @@ export const MEDIA_BUCKET = "midia";
 export const MEDIA_TYPES = ["image/webp", "image/jpeg", "image/png"];
 export const MEDIA_MAX_BYTES = 8 * 1024 * 1024;
 
+/** Mídia do WordPress antigo (bucket público, só o script de upload grava). */
+export const LEGACY_BUCKET = "legado";
+
 /** Currículos das candidaturas (bucket privado, só PDF, 5 MB no próprio bucket). */
 export const RESUME_BUCKET = "curriculos";
 export const RESUME_MAX_BYTES = 5 * 1024 * 1024;
