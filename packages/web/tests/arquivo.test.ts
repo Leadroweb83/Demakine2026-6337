@@ -25,6 +25,9 @@ describe("33 páginas do site antigo: dados", () => {
     }
     expect(JSON.stringify(data)).not.toMatch(/[—–]/);
   });
+  test("espanhol chama ração de alimento balanceado, não de porção de comida", () => {
+    expect(JSON.stringify(data.pages.map((p) => p.es))).not.toMatch(/\braci(ón|ones)\b/i);
+  });
 });
 
 describe("33 páginas: endereços", () => {
