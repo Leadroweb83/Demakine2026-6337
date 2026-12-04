@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import content from "../../src/web/data/content.json";
+import { ANTIGO_DUPLICADOS } from "../../src/web/lib/antigo-types";
 import { buildEntries, buildSitemap } from "../../src/api/lib/sitemap";
 import { classify, expectedHreflangs, expectedSchema, isCommercialPath, isTechnical, listSitePages, prerenderPaths } from "../../src/api/lib/seo/pages";
 
@@ -121,9 +122,9 @@ describe("listSitePages", () => {
 });
 
 describe("prerenderPaths", () => {
-  test("sem regras, são exatamente as páginas do sitemap", () => {
+  test("sem regras, são as páginas do sitemap mais os 2 endereços repetidos do site antigo", () => {
     const fromSitemap = [...before.matchAll(/<loc>https:\/\/www\.demakine\.com\.br([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
-    expect(prerenderPaths([], []).sort()).toEqual(fromSitemap.sort());
+    expect(prerenderPaths([], []).sort()).toEqual([...fromSitemap, ...Object.keys(ANTIGO_DUPLICADOS)].sort());
   });
 
   test("página escondida pelo painel continua sendo pré-renderizada (para sair com noindex no HTML)", () => {

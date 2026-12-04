@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { ANTIGO_SET } from "../src/web/lib/antigo-paths";
 import vercel from "../vercel.json";
 import { buildSitemap } from "../src/api/lib/sitemap";
 import { landingPages } from "../src/web/lib/landing-pages";
@@ -51,8 +52,12 @@ const GRUPO_B: [string, string][] = [
   ["/categoria-produto/elevadores", "/elevadores"],
 ];
 
+/** 04/12: parte destes endereços voltou a abrir como página do site antigo (tests/antigo.test.ts) */
+const AINDA_REDIRECIONAM = GRUPO_B.filter(([from]) => !ANTIGO_SET.has(from));
+
 describe("redirects do grupo B (páginas novas)", () => {
-  for (const [from, to] of GRUPO_B) {
+  test("18 voltaram a abrir; 6 continuam redirecionando", () => expect([GRUPO_B.length - AINDA_REDIRECIONAM.length, AINDA_REDIRECIONAM.length]).toEqual([18, 6]));
+  for (const [from, to] of AINDA_REDIRECIONAM) {
     test(`${from} → ${to}`, () => {
       for (const url of [from, `${from}/`]) {
         const { final, hops } = follow(url);

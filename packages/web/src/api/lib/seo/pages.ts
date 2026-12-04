@@ -3,6 +3,9 @@
  * (continuam na lista, marcadas) e as técnicas. Página nova criada no painel entra sozinha, porque a fonte é a
  * mesma do sitemap. Funções puras: recebem os documentos e as regras, sem banco.
  */
+import antigo from "../../../web/data/antigo/index.json";
+import { ANTIGO_SET } from "../../../web/lib/antigo-paths";
+import { ANTIGO_DUPLICADOS } from "../../../web/lib/antigo-types";
 import arquivo from "../../../web/data/arquivo.json";
 import content from "../../../web/data/content.json";
 import landing from "../../../web/data/landing.json";
@@ -80,6 +83,7 @@ const FIXED_LABELS: Record<string, string> = {
   "/loja": "Loja técnica",
 };
 for (const p of arquivo.pages) FIXED_LABELS[`/${p.slug}`] = p.pt.name;
+for (const p of antigo) FIXED_LABELS[p.path] = p.h1;
 for (const l of landingRows) FIXED_LABELS[`/${l.slug}`] = l.breadcrumb[l.breadcrumb.length - 1]?.[0] ?? l.slug;
 
 /** Nome da página para a lista: o nome editado no painel vale mais que o do código. */
@@ -124,7 +128,7 @@ export function listSitePages(
       lang,
       area,
       label: labelOf(path, docs),
-      inSitemap: !technical && !hiddenByPanel && overrides.noSitemap !== true,
+      inSitemap: !technical && !hiddenByPanel && overrides.noSitemap !== true && !(path in ANTIGO_DUPLICADOS),
       hiddenByPanel,
       technical,
       overrides,
@@ -154,6 +158,7 @@ export function isCommercialPath(path: string): boolean {
 export function expectedSchema(path: string): string[] {
   if (isTechnical(path)) return [];
   const base = stripLang(trimEnd(path));
+  if (ANTIGO_SET.has(base)) return ["BreadcrumbList"];
   if (base === "/") return ["Organization", "WebSite"];
   if (base.startsWith("/produtos/")) return ["Product", "BreadcrumbList"];
   if (base === "/produtos") return ["ItemList", "BreadcrumbList"];
@@ -173,6 +178,6 @@ export function expectedHreflangs(path: string): string[] {
   if (isTechnical(path)) return [];
   const base = stripLang(trimEnd(path));
   if (base === "/export" || base === "/exportacion") return ["es", "en", "x-default"];
-  if (landingSlugs.has(base) || base === "/vagas" || base.startsWith("/vagas/")) return [];
+  if (ANTIGO_SET.has(base) || landingSlugs.has(base) || base === "/vagas" || base.startsWith("/vagas/")) return [];
   return ["pt-BR", "en", "es", "x-default"];
 }

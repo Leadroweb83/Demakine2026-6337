@@ -22,19 +22,20 @@ describe("posts duplicados do blog", () => {
   for (const m of MERGES) {
     describe(m.old, () => {
       test("sai do conteúdo e do sitemap; o post que fica continua nele", () => {
+        // 04/12: o endereço antigo voltou a abrir, com canonical no post que fica
         expect(post(m.old)).toBeUndefined();
         expect(post(m.keep)).toBeDefined();
         expect(sitemap).not.toContain(`/blog/${m.old}<`);
         expect(count(`<loc>https://www.demakine.com.br/blog/${m.keep}</loc>`)).toBe(1);
-        expect(existsSync(`dist/blog/${m.old}.html`)).toBe(false);
+        expect(readFileSync(`dist/blog/${m.old}.html`, "utf8")).toContain(`<link rel="canonical" href="https://www.demakine.com.br/blog/${m.keep}"`);
         expect(existsSync(`dist/blog/${m.keep}.html`)).toBe(true);
       });
       test("o post que fica tem lastmod de hoje no sitemap (o conteúdo mudou de verdade)", () => {
         const entry = sitemap.split("<url>").find((b) => b.includes(`<loc>https://www.demakine.com.br/blog/${m.keep}</loc>`))!;
         expect(entry).toContain("<lastmod>2026-11-10</lastmod>");
       });
-      test("301 direto para o post que fica, com ou sem barra final, nos 3 idiomas", () => {
-        for (const prefix of ["", "/en", "/es"]) {
+      test("em inglês e espanhol, 301 direto para o post que fica, com ou sem barra final", () => {
+        for (const prefix of ["/en", "/es"]) {
           for (const suffix of ["", "/"]) {
             const { final, hops } = follow(`${prefix}/blog/${m.old}${suffix}`);
             expect(final).toBe(`${prefix}/blog/${m.keep}`);

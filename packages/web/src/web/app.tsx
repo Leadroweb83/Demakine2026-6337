@@ -3,6 +3,8 @@ import { Redirect, Route, Switch, useLocation } from "wouter";
 import { locale, localePath } from "./lib/i18n";
 import { SHOP_OPEN } from "./lib/site";
 import { ARQUIVO_SLUGS } from "./lib/arquivo-slugs";
+import { ANTIGO_PATHS, ANTIGO_SET } from "./lib/antigo-paths";
+import { loadAntigo } from "./lib/antigo";
 import { recordView } from "./lib/visits";
 import { RedirectGate } from "./components/redirect-gate";
 import { endFirstPaint } from "./components/reveal";
@@ -52,11 +54,15 @@ const ROUTES: [pattern: RegExp, load: Loader][] = [
   [/^\/obrigado$/, () => import("./pages/obrigado")],
   [new RegExp(`^\\/(${LANDING_SLUGS.join("|")})$`), () => import("./pages/landing")],
   [new RegExp(`^\\/(${ARQUIVO_SLUGS.join("|")})$`), () => import("./pages/arquivo")],
+  // as páginas trazidas do site antigo (o endereço exato; ver preloadRoute)
+  [new RegExp(`^(${ANTIGO_PATHS.join("|")})$`), () => import("./pages/antigo")],
 ];
 const page = (i: number) => lazy(ROUTES[i]![1]);
 
 /** Baixa o código da página do endereço (antes de hidratar o HTML pré-renderizado). */
 export function preloadRoute(path: string) {
+  // vem antes da lista: dois endereços antigos moram em /blog/ e não são posts do site novo
+  if (ANTIGO_SET.has(path)) return Promise.all([ROUTES[25]![1](), loadAntigo(path)]);
   return ROUTES.find(([re]) => re.test(path))?.[1]() ?? Promise.resolve();
 }
 
@@ -92,6 +98,7 @@ const TermosDeUso = page(21);
 const Obrigado = page(22);
 const Landing = page(23);
 const Arquivo = page(24);
+const Antigo = page(25);
 // painel e loja só baixam quando alguém abre essas páginas: o visitante do site não carrega esse código
 const Admin = lazy(() => import("./pages/admin"));
 const Loja = lazy(() => import("./pages/loja"));
@@ -133,6 +140,9 @@ function Site() {
       <Suspense fallback={<div className="min-h-[60vh]" />}>
       <Switch>
         <Route path="/" component={Home} />
+        {ANTIGO_PATHS.map((path) => (
+          <Route key={path} path={path} component={pt ? Antigo : PtOnly} />
+        ))}
         <Route path="/produtos" component={Produtos} />
         <Route path="/produtos/:slug" component={Produto} />
         {LANDING_SLUGS.map((slug) => (
@@ -157,9 +167,6 @@ function Site() {
         <Route path="/contato" component={Contato} />
         <Route path="/vagas" component={pt ? Vagas : PtOnly} />
         <Route path="/vagas/:slug" component={pt ? Vaga : PtOnly} />
-        <Route path="/trabalhe-conosco">
-          <Redirect to="/vagas" replace />
-        </Route>
         <Route path="/politica-de-privacidade" component={PoliticaDePrivacidade} />
         <Route path="/termos-de-uso" component={TermosDeUso} />
         <Route path="/obrigado" component={Obrigado} />

@@ -65,6 +65,7 @@ import { CONTENT_COLLECTIONS, CONTENT_KEY_RE, CONTENT_MAX_BYTES, canEditCollecti
 import { CONTENT_CACHE_TAG } from "./lib/publish";
 import { createSeoRoutes } from "./seo-routes";
 import { dbSeoData } from "./lib/seo/data";
+import { redirectItems } from './lib/redirect-items';
 
 type Env = {
   Variables: {
@@ -308,7 +309,7 @@ const app = new Hono<Env>()
     const rows = await db.select().from(schema.redirects);
     c.header('Cache-Control', 'public, max-age=0, must-revalidate');
     c.header('CDN-Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
-    return c.json({ items: rows.map((r) => ({ from: r.fromPath, to: r.toPath, permanent: r.permanent })) }, 200);
+    return c.json({ items: redirectItems(rows) }, 200);
   })
   // -------------------------------------------------- conteúdo editável (site)
   .get('/conteudo', async (c) => {
