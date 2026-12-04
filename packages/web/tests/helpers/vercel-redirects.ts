@@ -22,7 +22,12 @@ function compile(source: string) {
     i += m[0].length;
     let pattern = "[^/]+";
     if (source[i] === "(") {
-      const end = source.indexOf(")", i);
+      // parênteses podem ter grupos dentro, como (?!...)
+      let end = i;
+      for (let depth = 0; end < source.length; end++) {
+        if (source[end] === "(") depth++;
+        else if (source[end] === ")" && --depth === 0) break;
+      }
       pattern = source.slice(i + 1, end);
       i = end + 1;
     }

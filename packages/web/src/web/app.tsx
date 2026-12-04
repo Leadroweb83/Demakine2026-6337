@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, type ComponentType } from "react";
 import { Redirect, Route, Switch, useLocation } from "wouter";
 import { locale, localePath } from "./lib/i18n";
 import { SHOP_OPEN } from "./lib/site";
+import { ARQUIVO_SLUGS } from "./lib/arquivo-slugs";
 import { recordView } from "./lib/visits";
 import { RedirectGate } from "./components/redirect-gate";
 import { endFirstPaint } from "./components/reveal";
@@ -50,6 +51,7 @@ const ROUTES: [pattern: RegExp, load: Loader][] = [
   [/^\/termos-de-uso$/, named(() => import("./pages/legal"), "TermosDeUso")],
   [/^\/obrigado$/, () => import("./pages/obrigado")],
   [new RegExp(`^\\/(${LANDING_SLUGS.join("|")})$`), () => import("./pages/landing")],
+  [new RegExp(`^\\/(${ARQUIVO_SLUGS.join("|")})$`), () => import("./pages/arquivo")],
 ];
 const page = (i: number) => lazy(ROUTES[i]![1]);
 
@@ -89,6 +91,7 @@ const PoliticaDePrivacidade = page(20);
 const TermosDeUso = page(21);
 const Obrigado = page(22);
 const Landing = page(23);
+const Arquivo = page(24);
 // painel e loja só baixam quando alguém abre essas páginas: o visitante do site não carrega esse código
 const Admin = lazy(() => import("./pages/admin"));
 const Loja = lazy(() => import("./pages/loja"));
@@ -134,6 +137,9 @@ function Site() {
         <Route path="/produtos/:slug" component={Produto} />
         {LANDING_SLUGS.map((slug) => (
           <Route key={slug} path={`/${slug}`} component={pt ? Landing : PtOnly} />
+        ))}
+        {ARQUIVO_SLUGS.map((slug) => (
+          <Route key={slug} path={`/${slug}`} component={Arquivo} />
         ))}
         <Route path="/projetos-especiais" component={ProjetosEspeciais} />
         <Route path="/a-empresa" component={AEmpresa} />

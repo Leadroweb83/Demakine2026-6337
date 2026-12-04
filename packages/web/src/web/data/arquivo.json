@@ -1,0 +1,561 @@
+{
+ "common": {
+  "pt": {
+   "meta": "Oferecemos Equipamentos Agroindustriais práticos e inovadores para indústrias que necessitam de agilidade e desempenho no processo de produção.",
+   "eyebrow": "Equipamentos agroindustriais",
+   "factory": "Fábrica própria em Limeira/SP, com mais de 14 anos fabricando equipamentos agroindustriais e entrega em todo o Brasil.",
+   "products": "Ver produtos",
+   "company": "Conhecer a Demakine",
+   "related": "Veja também",
+   "imageAlt": "Barracão da Demakine em Limeira, com a marca no muro azul e esteiras expostas"
+  },
+  "en": {
+   "meta": "Practical, innovative agro-industrial equipment for industries that need speed and performance in their production process.",
+   "eyebrow": "Agro-industrial equipment",
+   "factory": "Own factory in Limeira, Brazil, with more than 14 years building agro-industrial equipment and delivery throughout Brazil.",
+   "products": "See products",
+   "company": "About Demakine",
+   "related": "See also",
+   "imageAlt": "Demakine plant in Limeira, with the brand on the blue wall and conveyors on display"
+  },
+  "es": {
+   "meta": "Ofrecemos equipos agroindustriales prácticos e innovadores para industrias que necesitan agilidad y rendimiento en su proceso de producción.",
+   "eyebrow": "Equipos agroindustriales",
+   "factory": "Fábrica propia en Limeira, Brasil, con más de 14 años fabricando equipos agroindustriales y entrega en todo Brasil.",
+   "products": "Ver productos",
+   "company": "Conozca Demakine",
+   "related": "Vea también",
+   "imageAlt": "Nave de Demakine en Limeira, con la marca en el muro azul y cintas expuestas"
+  }
+ },
+ "pages": [
+  {
+   "slug": "balanca-eletronica-de-bancada-modelo-w-15-s",
+   "group": "balancas",
+   "pt": {
+    "name": "Balança Eletrônica de Bancada W 15 S",
+    "body": "A balança eletrônica de bancada fica sobre a mesa de trabalho e faz a pesagem de produtos antes de o pacote ser fechado. Se você procura a balança W 15 S, fale com a equipe da Demakine para saber a disponibilidade. Conte o que você pesa e como a pesagem se liga à sua linha, junto da esteira e da costura de sacos."
+   },
+   "en": {
+    "name": "W 15 S Electronic Bench Scale",
+    "body": "An electronic bench scale sits on the work table and handles product weighing before the package is closed. If you are looking for the W 15 S scale, ask the Demakine team about availability. Tell us what you weigh and how weighing connects to your line, next to the conveyor and bag sewing."
+   },
+   "es": {
+    "name": "Balanza Electrónica de Mesa W 15 S",
+    "body": "La balanza electrónica de mesa queda sobre la mesa de trabajo y hace el pesaje de productos antes de cerrar el paquete. Si busca la balanza W 15 S, consulte la disponibilidad con el equipo de Demakine. Cuéntenos qué pesa y cómo el pesaje se conecta con su línea, junto a la cinta y la costura de sacos."
+   }
+  },
+  {
+   "slug": "balanca-eletronica-de-bancada-modelo-w-30-s",
+   "group": "balancas",
+   "pt": {
+    "name": "Balança Eletrônica de Bancada W 30 S",
+    "body": "Quem embala grãos, rações ou peças precisa conferir o peso sem tirar o produto da bancada. Essa é a função de uma balança para embalagem. Para a balança W 30 S, consulte a Demakine sobre a disponibilidade. Diga o peso por volume e quantos volumes saem por turno, e a equipe avalia onde a balança de bancada eletrônica entra no seu processo."
+   },
+   "en": {
+    "name": "W 30 S Electronic Bench Scale",
+    "body": "Anyone packing grain, feed or parts needs to check weight without taking the product off the bench. That is the job of a packaging scale. For the W 30 S scale, ask Demakine about availability. Give us the weight per unit and how many units leave per shift, and the team will see where an electronic bench scale fits your process."
+   },
+   "es": {
+    "name": "Balanza Electrónica de Mesa W 30 S",
+    "body": "Quien envasa granos, alimento balanceado o piezas necesita controlar el peso sin sacar el producto de la mesa. Esa es la función de una balanza para envasado. Para la balanza W 30 S, consulte a Demakine sobre la disponibilidad. Indique el peso por bulto y cuántos bultos salen por turno, y el equipo evalúa dónde entra la balanza electrónica de mesa en su proceso."
+   }
+  },
+  {
+   "slug": "balanca-eletronica-de-bancada-wpl-20-kg",
+   "group": "balancas",
+   "pt": {
+    "name": "Balança Eletrônica de Bancada WPL 20 kg",
+    "body": "A balança de bancada 20 kg atende pacotes de produtos agrícolas, ferragens e itens de expedição. Pesar antes de fechar evita volume fora do padrão e retrabalho. Fale com a equipe para confirmar a disponibilidade da balança WPL e informe se uma balança eletrônica 20 kg cobre o seu maior volume."
+   },
+   "en": {
+    "name": "WPL 20 kg Electronic Bench Scale",
+    "body": "A 20 kg bench scale serves packages of farm products, hardware and shipping items. Weighing before closing avoids off-standard units and rework. Talk to the team to confirm availability of the WPL scale and whether a 20 kg electronic scale covers your largest unit."
+   },
+   "es": {
+    "name": "Balanza Electrónica de Mesa WPL 20 kg",
+    "body": "La balanza de mesa de 20 kg atiende paquetes de productos agrícolas, ferretería y artículos de expedición. Pesar antes de cerrar evita bultos fuera de patrón y retrabajo. Hable con el equipo para confirmar la disponibilidad de la balanza WPL y si una balanza electrónica de 20 kg cubre su bulto más grande."
+   }
+  },
+  {
+   "slug": "balanca-eletronica-de-bancada-wpl-50-kg",
+   "group": "balancas",
+   "pt": {
+    "name": "Balança Eletrônica de Bancada WPL 50 kg",
+    "body": "A balança de bancada 50 kg serve para conferir sacos e caixas mais pesados. É uma etapa comum antes da costura e do carregamento. Se você precisa de uma balança para sacos, consulte a Demakine sobre a balança WPL 50 kg e sobre a esteira que leva o volume até o caminhão."
+   },
+   "en": {
+    "name": "WPL 50 kg Electronic Bench Scale",
+    "body": "A 50 kg bench scale is used to check heavier bags and boxes. It is a common step before sewing and loading. If you need a scale for bags, ask Demakine about the WPL 50 kg scale and about the conveyor that takes the unit to the truck."
+   },
+   "es": {
+    "name": "Balanza Electrónica de Mesa WPL 50 kg",
+    "body": "La balanza de mesa de 50 kg sirve para controlar sacos y cajas más pesados. Es una etapa común antes de la costura y la carga. Si necesita una balanza para sacos, consulte a Demakine sobre la balanza WPL 50 kg y sobre la cinta que lleva el bulto hasta el camión."
+   }
+  },
+  {
+   "slug": "balanca-eletronica-pesadora-plataforma-w-100",
+   "group": "balancas",
+   "pt": {
+    "name": "Balança Eletrônica de Plataforma W 100",
+    "body": "A balança de plataforma recebe o volume direto sobre a base, no nível de trabalho. É o formato indicado quando o saco ou a caixa é grande demais para a bancada. Para a balança W 100, fale com a equipe e confirme a disponibilidade. A balança pesadora eletrônica costuma ficar entre o ensaque e a expedição."
+   },
+   "en": {
+    "name": "W 100 Electronic Platform Scale",
+    "body": "A platform scale receives the unit directly on its base, at working level. It is the right format when the bag or box is too large for a bench. For the W 100 scale, talk to the team and confirm availability. An electronic weighing scale usually sits between bagging and shipping."
+   },
+   "es": {
+    "name": "Balanza Electrónica de Plataforma W 100",
+    "body": "La balanza de plataforma recibe el bulto directamente sobre la base, al nivel de trabajo. Es el formato indicado cuando el saco o la caja es demasiado grande para la mesa. Para la balanza W 100, hable con el equipo y confirme la disponibilidad. La balanza electrónica de pesaje suele quedar entre el ensacado y la expedición."
+   }
+  },
+  {
+   "slug": "balanca-eletronica-pesadora-com-coluna",
+   "group": "balancas",
+   "pt": {
+    "name": "Balança Eletrônica Pesadora com Coluna",
+    "body": "Na balança com coluna, o visor fica elevado e o operador lê o peso em pé, com a plataforma carregada. Isso ajuda no recebimento e na expedição, onde o volume cobre a base. Consulte a Demakine sobre a disponibilidade dessa balança pesadora e diga o ambiente em que a balança eletrônica industrial vai trabalhar."
+   },
+   "en": {
+    "name": "Electronic Column Scale",
+    "body": "On a column scale the display is raised and the operator reads the weight standing, with the platform loaded. This helps in receiving and shipping, where the unit covers the base. Ask Demakine about availability of this weighing scale and tell us the environment where the industrial electronic scale will work."
+   },
+   "es": {
+    "name": "Balanza Electrónica con Columna",
+    "body": "En la balanza con columna, el visor queda elevado y el operador lee el peso de pie, con la plataforma cargada. Esto ayuda en la recepción y la expedición, donde el bulto cubre la base. Consulte a Demakine sobre la disponibilidad de esta balanza e indique el ambiente donde trabajará la balanza electrónica industrial."
+   }
+  },
+  {
+   "slug": "correia-transportadora-tipo-conrrugada-aspera",
+   "group": "pecas",
+   "pt": {
+    "name": "Correia Transportadora Corrugada Áspera",
+    "body": "A correia corrugada áspera tem a superfície que segura a carga e reduz o escorregamento. Por isso é lembrada como correia para esteira inclinada, com caixas, sacos e fardos. Antes de trocar a correia transportadora corrugada, informe largura, comprimento, inclinação e o produto transportado. A equipe confirma o que é indicado para a sua esteira."
+   },
+   "en": {
+    "name": "Rough Top Conveyor Belt",
+    "body": "A rough top belt has a surface that holds the load and reduces slipping. That is why it is considered for inclined conveyors carrying boxes, bags and bales. Before replacing a rough conveyor belt, give us width, length, incline and the product carried. The team confirms what suits your conveyor."
+   },
+   "es": {
+    "name": "Cinta Transportadora Corrugada Áspera",
+    "body": "La banda corrugada áspera tiene una superficie que sujeta la carga y reduce el deslizamiento. Por eso se considera para cintas inclinadas, con cajas, sacos y fardos. Antes de cambiar la banda transportadora corrugada, indique ancho, largo, inclinación y el producto transportado. El equipo confirma lo indicado para su cinta."
+   }
+  },
+  {
+   "slug": "correia-transportadora-tipo-piramide",
+   "group": "pecas",
+   "pt": {
+    "name": "Correia Transportadora Tipo Pirâmide",
+    "body": "A correia tipo pirâmide tem relevos que aumentam o atrito com a carga. Nas esteiras Demakine, ela é uma das opções de correia transportadora para sacaria, ao lado do modelo pneu de trator e da talisca em \"V\". Para pedir uma correia para esteira, informe largura, comprimento e o peso de cada saco."
+   },
+   "en": {
+    "name": "Pyramid Top Conveyor Belt",
+    "body": "A pyramid top belt has raised shapes that increase grip on the load. On Demakine conveyors it is one of the belt options for bag conveyors, along with the tractor tyre pattern and the V cleat. To order a conveyor belt, give us width, length and the weight of each bag."
+   },
+   "es": {
+    "name": "Banda Transportadora Tipo Pirámide",
+    "body": "La banda tipo pirámide tiene relieves que aumentan la fricción con la carga. En las cintas Demakine, es una de las opciones de banda transportadora para sacos, junto al modelo tipo neumático de tractor y a la banda con tacos en V. Para pedir una banda para cinta, indique ancho, largo y el peso de cada saco."
+   }
+  },
+  {
+   "slug": "corrente-estampada-correntao",
+   "group": "pecas",
+   "pt": {
+    "name": "Corrente Estampada (Correntão)",
+    "body": "A corrente estampada, conhecida como correntão, é formada por elos de chapa e arrasta ou eleva material em equipamentos agrícolas. Para identificar a corrente para transportador certa, meça o passo entre os elos e informe a máquina em que ela trabalha. Consulte a disponibilidade com a equipe da Demakine."
+   },
+   "en": {
+    "name": "Pressed Steel Chain",
+    "body": "Pressed steel chain is made of stamped plate links and drags or lifts material in farm equipment. To identify the right conveyor chain, measure the pitch between links and tell us which machine it runs on. Ask the Demakine team about availability."
+   },
+   "es": {
+    "name": "Cadena Estampada",
+    "body": "La cadena estampada está formada por eslabones de chapa y arrastra o eleva material en equipos agrícolas. Para identificar la cadena para transportador correcta, mida el paso entre los eslabones e informe la máquina en la que trabaja. Consulte la disponibilidad con el equipo de Demakine."
+   }
+  },
+  {
+   "slug": "corrente-estampada-correntao-2",
+   "group": "pecas",
+   "pt": {
+    "name": "Correntão: reposição e manutenção",
+    "body": "Elo gasto, estalos e corrente pulando na engrenagem pedem manutenção de corrente transportadora. Na reposição de correntão, confira também as engrenagens: dente gasto estraga a peça nova antes da hora. Envie o passo, o comprimento e uma foto do elo para pedir o orçamento de corrente estampada."
+   },
+   "en": {
+    "name": "Conveyor Chain: Replacement and Maintenance",
+    "body": "Worn links, clicking noises and a chain jumping on the sprocket call for conveyor chain maintenance. When replacing a pressed steel chain, check the sprockets too: worn teeth damage the new part early. Send the pitch, length and a photo of the link to request a chain quote."
+   },
+   "es": {
+    "name": "Cadena Estampada: Reposición y Mantenimiento",
+    "body": "Un eslabón gastado, chasquidos y la cadena saltando en el engranaje piden mantenimiento de la cadena transportadora. Al reponer la cadena estampada, revise también los engranajes: un diente gastado daña la pieza nueva antes de tiempo. Envíe el paso, el largo y una foto del eslabón para pedir la cotización."
+   }
+  },
+  {
+   "slug": "rosca-transportadora-2",
+   "group": "esteiras",
+   "pt": {
+    "name": "Rosca Transportadora para Grãos",
+    "body": "A rosca transportadora de grãos, também chamada de rosca sem fim, leva grãos, rações e farelos por um helicoide que gira dentro de um tubo. A Demakine fabrica a rosca transportadora helicoidal de 4 a 16 polegadas, com helicoide laminado, temperado ou em aço inox. Há opções com moega, carrinho com rodas ou tomada de força para trator."
+   },
+   "en": {
+    "name": "Screw Conveyor for Grain",
+    "body": "A grain screw conveyor, also called an auger, moves grain, feed and bran with a helix turning inside a tube. Demakine builds helical screw conveyors from 4 to 16 inches, with rolled, hardened or stainless steel flighting. Options include hopper, wheeled carriage or tractor power take-off."
+   },
+   "es": {
+    "name": "Tornillo Transportador para Granos",
+    "body": "El tornillo transportador de granos, también llamado tornillo sinfín, lleva granos, alimento balanceado y salvados con un helicoide que gira dentro de un tubo. Demakine fabrica el tornillo transportador helicoidal de 4 a 16 pulgadas, con helicoide laminado, templado o de acero inoxidable. Hay opciones con tolva, carro con ruedas o toma de fuerza para tractor."
+   }
+  },
+  {
+   "slug": "diversas-pecas-de-reposicao",
+   "group": "pecas",
+   "pt": {
+    "name": "Peças de Reposição para Esteiras e Roscas",
+    "body": "Uma peça quebrada interrompe a safra ou o carregamento. Para pedir peças de reposição, informe o equipamento, o ano aproximado e a medida, e envie uma foto. Com esses dados, a equipe identifica roletes e correias, mancais e outras peças para esteira transportadora ou rosca."
+   },
+   "en": {
+    "name": "Spare Parts for Conveyors and Screws",
+    "body": "A broken part stops the harvest or the loading. To order spare parts, tell us the equipment, approximate year and measurement, and send a photo. With this data the team identifies rollers and belts, bearings and other conveyor parts or screw conveyor parts."
+   },
+   "es": {
+    "name": "Repuestos para Cintas y Tornillos",
+    "body": "Una pieza rota interrumpe la cosecha o la carga. Para pedir repuestos, indique el equipo, el año aproximado y la medida, y envíe una foto. Con esos datos, el equipo identifica rodillos y bandas, rodamientos y otras piezas para cinta transportadora o tornillo."
+   }
+  },
+  {
+   "slug": "banner-pecas-de-reposicao",
+   "group": "pecas",
+   "pt": {
+    "name": "Reposição de Peças Agroindustriais",
+    "body": "A Demakine tem fábrica em Limeira/SP e assistência técnica própria. Quem usa um equipamento da marca pede a reposição de peças agroindustriais direto a quem fabricou. Faça a lista do que precisa trocar, incluindo peças para máquinas agrícolas de movimentação de carga, e peça um orçamento único para parar a linha uma vez só."
+   },
+   "en": {
+    "name": "Agro-industrial Parts Replacement",
+    "body": "Demakine has its own factory in Limeira, Brazil, and its own technical service. If you use one of its machines, you order agro-industrial replacement parts directly from the manufacturer. List what needs replacing, including parts for farm machinery used in load handling, and ask for a single quote so the line stops only once."
+   },
+   "es": {
+    "name": "Reposición de Piezas Agroindustriales",
+    "body": "Demakine tiene fábrica en Limeira, Brasil, y asistencia técnica propia. Quien usa un equipo de la marca pide la reposición de piezas agroindustriales directamente al fabricante. Haga la lista de lo que necesita cambiar, incluidas piezas para máquinas agrícolas de movimiento de carga, y pida una sola cotización para parar la línea una vez."
+   }
+  },
+  {
+   "slug": "banner-pecas-para-esteira-transportadora",
+   "group": "pecas",
+   "pt": {
+    "name": "Peças para Esteira Transportadora",
+    "body": "Correia de esteira desalinhada, rolete travado e motoredutor aquecendo são sinais de manutenção. Confira primeiro o alinhamento e a tensão da correia. Se for preciso trocar um rolete para esteira ou outras peças para esteira transportadora, informe largura, comprimento e modelo para a Demakine orçar."
+   },
+   "en": {
+    "name": "Conveyor Belt Parts",
+    "body": "A misaligned conveyor belt, a seized roller and a gear motor running hot are signs that maintenance is due. First check belt alignment and tension. If you need to replace a conveyor roller or other conveyor parts, give us width, length and model so Demakine can quote."
+   },
+   "es": {
+    "name": "Piezas para Cinta Transportadora",
+    "body": "Una banda desalineada, un rodillo trabado y un motorreductor que se calienta son señales de mantenimiento. Revise primero la alineación y la tensión de la banda. Si hace falta cambiar un rodillo para cinta u otras piezas para cinta transportadora, indique ancho, largo y modelo para que Demakine cotice."
+   }
+  },
+  {
+   "slug": "banner-pecas-para-maquina-de-costura-de-sacaria",
+   "group": "costura",
+   "pt": {
+    "name": "Peças para Máquina de Costurar Sacos",
+    "body": "A Demakine presta assistência para máquina de costura de sacaria e fornece linha, agulha para costuradeira de saco e componentes. As peças para máquina de costurar sacos dos modelos GK-26 e Siruba AA-6 têm entrega imediata. Diga o modelo da sua costuradeira e o defeito que ela apresenta."
+   },
+   "en": {
+    "name": "Bag Sewing Machine Parts",
+    "body": "Demakine provides bag sewing machine service and supplies thread, bag sewing needles and components. Bag sewing machine parts for the GK-26 and Siruba AA-6 models are available for immediate delivery. Tell us your machine model and the problem it has."
+   },
+   "es": {
+    "name": "Piezas para Máquina de Coser Sacos",
+    "body": "Demakine presta asistencia para máquinas de coser sacos y suministra hilo, agujas para cosedora de sacos y componentes. Las piezas para máquina de coser sacos de los modelos GK-26 y Siruba AA-6 tienen entrega inmediata. Indique el modelo de su cosedora y la falla que presenta."
+   }
+  },
+  {
+   "slug": "pecas-para-maquina-de-costura-de-sacaria_1",
+   "group": "costura",
+   "pt": {
+    "name": "Agulhas para Costuradeira de Saco",
+    "body": "Agulha torta ou cega causa ponto falhado e linha arrebentando. A costuradeira de saco GK-26 usa a agulha DN-1X25 e sai com dez unidades. Mantenha uma reserva de agulha para máquina de costurar saco perto da linha de ensaque e troque ao primeiro sinal de falha."
+   },
+   "en": {
+    "name": "Needles for Bag Closing Machines",
+    "body": "A bent or blunt needle causes skipped stitches and broken thread. The GK-26 bag closer uses the DN-1X25 needle and comes with ten of them. Keep spare bag sewing machine needles near the bagging line and replace at the first sign of failure."
+   },
+   "es": {
+    "name": "Agujas para Cosedora de Sacos",
+    "body": "Una aguja torcida o sin filo causa puntadas fallidas y hilo roto. La cosedora de sacos GK-26 usa la aguja DN-1X25 e incluye diez unidades. Mantenga una reserva de agujas para máquina de coser sacos cerca de la línea de ensacado y cámbielas a la primera señal de falla."
+   }
+  },
+  {
+   "slug": "pecas-para-maquina-de-costura-de-sacaria_2",
+   "group": "costura",
+   "pt": {
+    "name": "Manutenção de Costuradeira de Saco",
+    "body": "Pó de carvão, farelo e fertilizante se acumulam e atrapalham a costura. Na manutenção de máquina de costurar saco, limpe depois do uso, mantenha a lubrificação em dia e confira as escovas do motor. Para conserto de costuradeira e peças para costuradeira de saco, a Demakine conta com mecânicos experientes."
+   },
+   "en": {
+    "name": "Bag Closer Maintenance",
+    "body": "Charcoal dust, bran and fertiliser build up and disturb the stitching. For bag sewing machine maintenance, clean after use, keep lubrication up to date and check the motor brushes. For bag closer repair and parts, Demakine has experienced mechanics."
+   },
+   "es": {
+    "name": "Mantenimiento de Cosedora de Sacos",
+    "body": "El polvo de carbón, el salvado y el fertilizante se acumulan y perjudican la costura. En el mantenimiento de la máquina de coser sacos, limpie después del uso, mantenga la lubricación al día y revise las escobillas del motor. Para reparación de cosedoras y piezas, Demakine cuenta con mecánicos experimentados."
+   }
+  },
+  {
+   "slug": "pecas-para-maquina-de-costura-de-sacaria_3",
+   "group": "costura",
+   "pt": {
+    "name": "Linha para Costurar Sacaria",
+    "body": "A linha para costura de sacaria é um fio de poliéster para costuradeira, 100% poliéster, em cones de 250 g e 1 kg. Serve como linha para costurar saco de ráfia e também para nylon, papel, plástico e juta. Guardada em local seco e protegido do sol, tem validade indeterminada."
+   },
+   "en": {
+    "name": "Bag Sewing Thread",
+    "body": "Bag sewing thread is a 100% polyester thread for bag closers, in 250 g and 1 kg cones. It works as thread for woven polypropylene bags and also for nylon, paper, plastic and jute. Stored in a dry place away from sunlight, it has no expiry date."
+   },
+   "es": {
+    "name": "Hilo para Coser Sacos",
+    "body": "El hilo para costura de sacos es un hilo de poliéster para cosedora, 100% poliéster, en conos de 250 g y 1 kg. Sirve como hilo para coser sacos de rafia y también para nailon, papel, plástico y yute. Guardado en lugar seco y protegido del sol, tiene validez indeterminada."
+   }
+  },
+  {
+   "slug": "maquina-de-costurar-sacos-gk-26-2",
+   "group": "costura",
+   "pt": {
+    "name": "Máquina de Costurar Sacos GK-26",
+    "body": "A máquina de costurar sacos GK-26 costura até 10 metros por minuto e é indicada para até 500 sacos por turno, considerando dois turnos. É uma costuradeira de saco portátil, com carcaça de alumínio, tesoura automática, em 110 V ou 220 V. Muito procurada como máquina de costurar saco de carvão, fecha também ráfia, juta, nylon, plástico e papel."
+   },
+   "en": {
+    "name": "GK-26 Bag Sewing Machine",
+    "body": "The GK-26 bag sewing machine stitches up to 10 metres per minute and is rated for up to 500 bags per shift, considering two shifts. It is a portable bag closer with an aluminium housing and automatic thread cutter, in 110 V or 220 V. Often used to close charcoal bags, it also closes woven polypropylene, jute, nylon, plastic and paper."
+   },
+   "es": {
+    "name": "Máquina de Coser Sacos GK-26",
+    "body": "La máquina de coser sacos GK-26 cose hasta 10 metros por minuto y está indicada para hasta 500 sacos por turno, considerando dos turnos. Es una cosedora de sacos portátil, con carcasa de aluminio y cortahilo automático, en 110 V o 220 V. Muy buscada como máquina de coser sacos de carbón, cierra también rafia, yute, nailon, plástico y papel."
+   }
+  },
+  {
+   "slug": "maquina-de-costurar-sacos-new-long-np-7a-2",
+   "group": "costura",
+   "pt": {
+    "name": "Máquina de Costurar Sacos New Long NP-7A",
+    "body": "Para a New Long NP-7A, consulte a Demakine sobre disponibilidade, peças e manutenção da costuradeira de sacos NP-7A. Se você precisa de uma máquina para fechar sacos agora, conheça a GK-26 e a Siruba AA-6, que estão na linha atual."
+   },
+   "en": {
+    "name": "New Long NP-7A Bag Sewing Machine",
+    "body": "For the New Long NP-7A, ask Demakine about availability, parts and maintenance of the NP-7A bag closer. If you need a bag closing machine now, see the GK-26 and the Siruba AA-6, which are in the current range."
+   },
+   "es": {
+    "name": "Máquina de Coser Sacos New Long NP-7A",
+    "body": "Para la New Long NP-7A, consulte a Demakine sobre disponibilidad, piezas y mantenimiento de la cosedora de sacos NP-7A. Si necesita ahora una máquina para cerrar sacos, conozca la GK-26 y la Siruba AA-6, que están en la línea actual."
+   }
+  },
+  {
+   "slug": "maquina-de-costurar-sacos-siruba-aa-6-2",
+   "group": "costura",
+   "pt": {
+    "name": "Máquina de Costurar Sacos Siruba AA-6",
+    "body": "A Siruba AA-6 é leve, com carcaça de antimônio e peças em aço prata tungstênio. Essa máquina de costurar sacos Siruba tem regulador de tensão da linha para ráfia, papel, PP, PE, juta, algodão e lona de aviário. É usada como costuradeira de saco industrial no fechamento de sementes, rações, carvão, grãos e fertilizantes."
+   },
+   "en": {
+    "name": "Siruba AA-6 Bag Sewing Machine",
+    "body": "The Siruba AA-6 is light, with an antimony housing and tungsten silver steel parts. This Siruba bag sewing machine has a thread tension regulator for woven bags, paper, PP, PE, jute, cotton and poultry house tarpaulin. It is used as an industrial bag closer for seed, feed, charcoal, grain and fertiliser."
+   },
+   "es": {
+    "name": "Máquina de Coser Sacos Siruba AA-6",
+    "body": "La Siruba AA-6 es liviana, con carcasa de antimonio y piezas de acero plata tungsteno. Esta máquina de coser sacos Siruba tiene regulador de tensión del hilo para rafia, papel, PP, PE, yute, algodón y lona de galpón avícola. Se usa como cosedora de sacos industrial para semillas, alimento balanceado, carbón, granos y fertilizantes."
+   }
+  },
+  {
+   "slug": "maquina-para-costurar-sacos-waig-wpc-2",
+   "group": "costura",
+   "pt": {
+    "name": "Máquina para Costurar Sacos WAIG WPC",
+    "body": "Se você tem ou procura uma WAIG WPC, consulte a Demakine sobre disponibilidade e manutenção dessa costuradeira de sacaria. Informe o tipo de saco, o produto ensacado e a quantidade por dia. Com isso, a equipe indica a máquina para costurar sacos entre os modelos atuais."
+   },
+   "en": {
+    "name": "WAIG WPC Bag Sewing Machine",
+    "body": "If you own or are looking for a WAIG WPC, ask Demakine about availability and maintenance of this bag closer. Tell us the bag type, the product bagged and the daily quantity. With that, the team recommends a bag sewing machine among the current models."
+   },
+   "es": {
+    "name": "Máquina para Coser Sacos WAIG WPC",
+    "body": "Si tiene o busca una WAIG WPC, consulte a Demakine sobre disponibilidad y mantenimiento de esta cosedora de sacos. Indique el tipo de saco, el producto ensacado y la cantidad por día. Con eso, el equipo recomienda la máquina para coser sacos entre los modelos actuales."
+   }
+  },
+  {
+   "slug": "maquina-para-costurar-sacos-waig-wpc-3",
+   "group": "costura",
+   "pt": {
+    "name": "Como escolher a costuradeira de saco",
+    "body": "Para decidir qual máquina de costurar sacos comprar, comece pelo volume diário. No fechamento manual, uma costuradeira de saco portátil como a GK-26 resolve. Para um fluxo maior, o Mini Sistema de Costura é um sistema de costura de sacos com esteira, que fecha até 2.000 sacos por dia com um operador."
+   },
+   "en": {
+    "name": "How to Choose a Bag Closer",
+    "body": "To decide which bag sewing machine to buy, start with your daily volume. For manual closing, a portable bag closer such as the GK-26 is enough. For a larger flow, the Mini Sewing System is a bag sewing system with a conveyor that closes up to 2,000 bags per day with one operator."
+   },
+   "es": {
+    "name": "Cómo Elegir la Cosedora de Sacos",
+    "body": "Para decidir qué máquina de coser sacos comprar, empiece por el volumen diario. En el cierre manual, una cosedora de sacos portátil como la GK-26 resuelve. Para un flujo mayor, el Mini Sistema de Costura es un sistema de costura de sacos con cinta, que cierra hasta 2.000 sacos por día con un operador."
+   }
+  },
+  {
+   "slug": "esteira-para-cesta-basica",
+   "group": "esteiras",
+   "pt": {
+    "name": "Esteira para Montagem de Cesta Básica",
+    "body": "A esteira para cesta básica leva a caixa de um posto ao outro, e cada pessoa coloca sempre os mesmos itens. A montagem de cestas ganha ordem e ritmo. A Demakine fabrica a linha de montagem de cesta básica no tamanho do seu galpão. Informe quantos itens vão em cada cesta e quantas cestas você monta por turno."
+   },
+   "en": {
+    "name": "Conveyor for Food Basket Assembly",
+    "body": "A food basket conveyor takes the box from one station to the next, and each person always adds the same items. Basket assembly gains order and pace. Demakine builds the food basket assembly line to the size of your warehouse. Tell us how many items go in each basket and how many baskets you assemble per shift."
+   },
+   "es": {
+    "name": "Cinta para Armado de Canastas de Alimentos",
+    "body": "La cinta para canasta de alimentos lleva la caja de un puesto a otro, y cada persona coloca siempre los mismos artículos. El armado de canastas gana orden y ritmo. Demakine fabrica la línea de armado de canastas al tamaño de su galpón. Indique cuántos artículos van en cada canasta y cuántas arma por turno."
+   }
+  },
+  {
+   "slug": "esteira-tipo-escolha-com-lona-sanitaria",
+   "group": "esteiras",
+   "pt": {
+    "name": "Esteira de Escolha com Lona Sanitária",
+    "body": "A esteira de seleção de frutas passa o produto na frente da equipe, que separa o que está fora do padrão. Com lona própria para alimentos, vira uma esteira sanitária, usada também como esteira para escolha de legumes. Cooperativas, hortifrútis e CEASAs trabalham com esse formato."
+   },
+   "en": {
+    "name": "Sorting Conveyor with Sanitary Belt",
+    "body": "A fruit sorting conveyor moves the product past the team, who remove what is off standard. With a food grade belt it becomes a sanitary conveyor, also used as a vegetable sorting conveyor. Cooperatives, produce stores and wholesale markets work with this format."
+   },
+   "es": {
+    "name": "Cinta de Selección con Banda Sanitaria",
+    "body": "La cinta de selección de frutas pasa el producto frente al equipo, que separa lo que está fuera de patrón. Con banda apta para alimentos, es una cinta sanitaria, usada también como cinta para selección de verduras. Cooperativas, verdulerías y mercados mayoristas trabajan con este formato."
+   }
+  },
+  {
+   "slug": "esteira-transp-com-bica-de-saida-para-materiais-a-granel",
+   "group": "esteiras",
+   "pt": {
+    "name": "Esteira com Bica de Saída para Granel",
+    "body": "Na esteira com bica de saída, o material cai direcionado no saco, na caçamba ou no próximo equipamento. Isso reduz perda e sujeira no ponto de descarga. A Demakine fabrica a esteira transportadora para granel conforme o material e a altura de entrega. Diga o que o seu transportador de granel precisa levar."
+   },
+   "en": {
+    "name": "Bulk Conveyor with Discharge Spout",
+    "body": "On a conveyor with a discharge spout, the material drops straight into the bag, the truck bed or the next machine. This reduces loss and dirt at the discharge point. Demakine builds the bulk material conveyor according to the material and delivery height. Tell us what your bulk conveyor needs to carry."
+   },
+   "es": {
+    "name": "Cinta para Granel con Boca de Descarga",
+    "body": "En la cinta con boca de descarga, el material cae dirigido al saco, a la caja del camión o al siguiente equipo. Esto reduce pérdidas y suciedad en el punto de descarga. Demakine fabrica la cinta transportadora para granel según el material y la altura de entrega. Indique qué debe llevar su transportador de granel."
+   }
+  },
+  {
+   "slug": "esteira-transp-com-bica-de-saida-para-materiais-a-granel-2",
+   "group": "esteiras",
+   "pt": {
+    "name": "Esteira em V para Materiais a Granel",
+    "body": "Na esteira em V, a correia forma um canal que segura o material solto. Ela funciona como correia transportadora de grãos e como esteira para adubo e areia, carvão, café, pedra e outros. A bica de saída entrega a carga no ponto certo, e a equipe define o comprimento pelo seu pátio."
+   },
+   "en": {
+    "name": "V Belt Conveyor for Bulk Materials",
+    "body": "On a V conveyor the belt forms a trough that holds loose material. It works as a grain conveyor belt and as a conveyor for fertiliser and sand, charcoal, coffee, stone and more. The discharge spout delivers the load at the right point, and the team sets the length to suit your yard."
+   },
+   "es": {
+    "name": "Cinta en V para Materiales a Granel",
+    "body": "En la cinta en V, la banda forma un canal que sujeta el material suelto. Funciona como banda transportadora de granos y como cinta para fertilizante y arena, carbón, café, piedra y otros. La boca de descarga entrega la carga en el punto correcto, y el equipo define el largo según su patio."
+   }
+  },
+  {
+   "slug": "esteira-transp-com-bica-de-saida-para-materiais-a-granel-3",
+   "group": "esteiras",
+   "pt": {
+    "name": "Esteira com Moega e Bica de Descarga",
+    "body": "A esteira com moega recebe o material de um lado e entrega direcionado do outro, com menos serviço de pá. Há também a moega rasga sacos, para esvaziar a sacaria direto na esteira. Usada em carga e descarga a granel, junto ao caminhão ou no armazém. Informe o material, a distância e a altura para receber o orçamento."
+   },
+   "en": {
+    "name": "Conveyor with Hopper and Discharge Spout",
+    "body": "A conveyor with hopper takes material in at one end and delivers it directed at the other, with less shovel work. There is also a bag slitting hopper, to empty bags straight onto the belt. It is used for bulk loading and unloading, at the truck or in the warehouse. Tell us the material, distance and height to get a quote."
+   },
+   "es": {
+    "name": "Cinta con Tolva y Boca de Descarga",
+    "body": "La cinta con tolva recibe el material por un lado y lo entrega dirigido por el otro, con menos trabajo de pala. También existe la tolva rompesacos, para vaciar los sacos directo sobre la cinta. Se usa en carga y descarga a granel, junto al camión o en el depósito. Indique el material, la distancia y la altura para recibir la cotización."
+   }
+  },
+  {
+   "slug": "esteira-elevatoria-para-sacaria-e-fardos-2",
+   "group": "esteiras",
+   "pt": {
+    "name": "Esteira Elevatória para Sacaria e Fardos",
+    "body": "A esteira elevatória para sacaria leva sacos e fardos até a carroceria ou o alto da pilha. Como esteira para carregar caminhão, reduz o esforço de quem carrega e acelera o embarque. A Demakine fabrica a esteira para sacaria em aço carbono 1020, com motoredutor blindado."
+   },
+   "en": {
+    "name": "Elevating Conveyor for Bags and Bales",
+    "body": "An elevating bag conveyor takes bags and bales up to the truck bed or the top of the stack. As a truck loading conveyor, it reduces the effort of loaders and speeds up shipping. Demakine builds the bag conveyor in 1020 carbon steel, with an enclosed gear motor."
+   },
+   "es": {
+    "name": "Cinta Elevadora para Sacos y Fardos",
+    "body": "La cinta elevadora para sacos lleva sacos y fardos hasta la caja del camión o lo alto de la pila. Como cinta para cargar camiones, reduce el esfuerzo de quien carga y acelera el embarque. Demakine fabrica la cinta para sacos en acero al carbono 1020, con motorreductor blindado."
+   }
+  },
+  {
+   "slug": "esteira-elevatoria-para-sacaria-e-fardos-3",
+   "group": "esteiras",
+   "pt": {
+    "name": "Esteira para Carga e Descarga de Sacos",
+    "body": "Com o sistema de reversão da correia, a esteira reversível carrega e descarrega com o mesmo equipamento. Essa esteira para carga e descarga pode ter correia pirâmide, tipo pneu de trator ou com talisca em \"V\". Para orçar a sua esteira de sacaria, informe o peso por saco e a altura de trabalho."
+   },
+   "en": {
+    "name": "Bag Loading and Unloading Conveyor",
+    "body": "With belt reversal, a reversible conveyor loads and unloads with the same machine. This loading and unloading conveyor can have a pyramid belt, tractor tyre pattern or V cleats. To quote your bag conveyor, tell us the weight per bag and the working height."
+   },
+   "es": {
+    "name": "Cinta para Carga y Descarga de Sacos",
+    "body": "Con el sistema de reversión de la banda, la cinta reversible carga y descarga con el mismo equipo. Esta cinta para carga y descarga puede tener banda pirámide, tipo neumático de tractor o con tacos en V. Para cotizar su cinta para sacos, indique el peso por saco y la altura de trabajo."
+   }
+  },
+  {
+   "slug": "esteira-elevatoria-para-sacaria-e-fardos-4",
+   "group": "esteiras",
+   "pt": {
+    "name": "Esteira ou Elevador de Sacaria",
+    "body": "A esteira inclinada para fardos move um volume atrás do outro por uma distância. O elevador de sacaria, ou levantador de sacos, ergue o saco no mesmo ponto: o modelo Demakine leva até 100 kg a 1,70 m de altura, com produção de até 8 sacos por minuto. A equipe ajuda a escolher pelo seu fluxo de carga."
+   },
+   "en": {
+    "name": "Bag Conveyor or Bag Elevator",
+    "body": "An inclined bale conveyor moves one unit after another over a distance. A bag elevator, or bag lifter, raises the bag at a single point: the Demakine model takes up to 100 kg to a height of 1.70 m, handling up to 8 bags per minute. The team helps you choose according to your load flow."
+   },
+   "es": {
+    "name": "Cinta o Elevador de Sacos",
+    "body": "La cinta inclinada para fardos mueve un bulto tras otro a lo largo de una distancia. El elevador de sacos, o levantador de sacos, sube el saco en un mismo punto: el modelo Demakine lleva hasta 100 kg a 1,70 m de altura, con producción de hasta 8 sacos por minuto. El equipo le ayuda a elegir según su flujo de carga."
+   }
+  },
+  {
+   "slug": "limao",
+   "group": "esteiras",
+   "pt": {
+    "name": "Esteira para Limão e Citros",
+    "body": "A esteira para limão leva a fruta da descarga até a seleção e a embalagem, com cuidado para evitar batidas. A Demakine fabrica a esteira para seleção de frutas sob medida, com atenção à correia que toca o produto. Informe também se precisa de uma esteira para citros de outros tipos."
+   },
+   "en": {
+    "name": "Conveyor for Limes and Citrus",
+    "body": "A lime conveyor takes the fruit from unloading to sorting and packing, taking care to avoid knocks. Demakine builds the fruit sorting conveyor to order, paying attention to the belt that touches the product. Tell us also if you need a citrus conveyor for other types of fruit."
+   },
+   "es": {
+    "name": "Cinta para Limones y Cítricos",
+    "body": "La cinta para limón lleva la fruta desde la descarga hasta la selección y el envasado, con cuidado para evitar golpes. Demakine fabrica la cinta para selección de frutas a medida, atenta a la banda que toca el producto. Indique también si necesita una cinta para cítricos de otros tipos."
+   }
+  },
+  {
+   "slug": "agrobrasilia-site-topo-home",
+   "group": "esteiras",
+   "pt": {
+    "name": "Demakine na AgroBrasília 2026",
+    "body": "A Demakine confirmou presença na AgroBrasília 2026, feira agropecuária marcada para 19 a 23 de maio no Parque Tecnológico Ivaldo Cenci, no PAD-DF. O assunto eram equipamentos agroindustriais para propriedades de qualquer tamanho. Conheça os produtos no site e fale com a equipe."
+   },
+   "en": {
+    "name": "Demakine at AgroBrasília 2026",
+    "body": "Demakine confirmed its presence at AgroBrasília 2026, a farm show scheduled for 19 to 23 May at the Ivaldo Cenci Technology Park, in PAD-DF, Brazil. The subject was agro-industrial equipment for farms of any size. See the products on the website and talk to the team."
+   },
+   "es": {
+    "name": "Demakine en AgroBrasília 2026",
+    "body": "Demakine confirmó su presencia en AgroBrasília 2026, feria agropecuaria programada del 19 al 23 de mayo en el Parque Tecnológico Ivaldo Cenci, en el PAD-DF, Brasil. El tema eran equipos agroindustriales para propiedades de cualquier tamaño. Conozca los productos en el sitio y hable con el equipo."
+   }
+  }
+ ]
+}

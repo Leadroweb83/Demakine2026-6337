@@ -3,6 +3,7 @@
  * (continuam na lista, marcadas) e as técnicas. Página nova criada no painel entra sozinha, porque a fonte é a
  * mesma do sitemap. Funções puras: recebem os documentos e as regras, sem banco.
  */
+import arquivo from "../../../web/data/arquivo.json";
 import content from "../../../web/data/content.json";
 import landing from "../../../web/data/landing.json";
 import { DEFAULT_CASES } from "../../../web/lib/cases";
@@ -78,6 +79,7 @@ const FIXED_LABELS: Record<string, string> = {
   "/obrigado": "Obrigado",
   "/loja": "Loja técnica",
 };
+for (const p of arquivo.pages) FIXED_LABELS[`/${p.slug}`] = p.pt.name;
 for (const l of landingRows) FIXED_LABELS[`/${l.slug}`] = l.breadcrumb[l.breadcrumb.length - 1]?.[0] ?? l.slug;
 
 /** Nome da página para a lista: o nome editado no painel vale mais que o do código. */
