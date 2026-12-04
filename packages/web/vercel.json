@@ -177,13 +177,8 @@
       "permanent": true
     },
     {
-      "source": "/:old(correia-transportadora-tipo-piramide|estareia-principal-para-sacaria)",
+      "source": "/estareia-principal-para-sacaria",
       "destination": "/produtos/esteira-transportadora-para-sacaria",
-      "permanent": true
-    },
-    {
-      "source": "/esteira-transp-com-bica-de-saida-para-materiais-a-granel",
-      "destination": "/produtos/esteira-transportadora-para-granel",
       "permanent": true
     },
     {
@@ -252,7 +247,7 @@
       "permanent": true
     },
     {
-      "source": "/:banner(banner-[a-z0-9-]+)",
+      "source": "/:banner(banner-(?!pecas-)[a-z0-9-]+)",
       "destination": "/",
       "permanent": true
     },

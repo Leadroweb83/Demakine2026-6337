@@ -4,6 +4,7 @@ import { segmentLps } from "../../web/lib/segmentos-lp";
 import { WA } from "../../web/lib/landing-links";
 import { toWebp } from "../../web/lib/images";
 import landing from "../../web/data/landing.json";
+import { ARQUIVO_SLUGS } from "../../web/lib/arquivo-slugs";
 import { seoKey } from "../../web/lib/seo-pages";
 import { seoDocsFrom, type PageOverrides } from "../../web/lib/seo-overrides";
 
@@ -26,6 +27,7 @@ const PT_ONLY = new RegExp(`^\\/(vagas|${LANDING_SLUGS.join("|")})(\\/|$|\\?)`);
 export const PAGE_LASTMOD: Record<string, string> = {
   "/": "2026-11-09", // H1 novo
   ...Object.fromEntries(LANDING_SLUGS.map((slug) => [`/${slug}`, "2026-11-10"])), // texto do Marketing publicado em 10/11
+  ...Object.fromEntries(ARQUIVO_SLUGS.map((slug) => [`/${slug}`, "2026-12-04"])), // páginas do site antigo
 };
 export const PRODUCTS_LASTMOD = "2026-11-09"; // titles e schema Product com offers
 /** Posts que mudaram depois da data de publicação (valem no lugar dela). */
@@ -52,6 +54,8 @@ const STATIC_PAGES = [
   ...LANDING_SLUGS.map((slug) => `/${slug}`),
   // páginas de segmento vêm da lista do site (segmento novo entra sozinho)
   ...segmentLps.map((s) => `/segmentos/${s.slug}`),
+  // endereços do site antigo recriados como páginas próprias (fora do menu)
+  ...ARQUIVO_SLUGS.map((slug) => `/${slug}`),
 ];
 
 type Doc = { collection: string; key: string; data: unknown; deleted: boolean; updatedAt: Date };
