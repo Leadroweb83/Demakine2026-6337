@@ -52,8 +52,9 @@ describe("33 páginas: HTML pronto", () => {
         expect(existsSync(file)).toBe(true);
         const html = readFileSync(file, "utf8");
         const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
-        expect(html).toContain(`<title>${esc(p[l].name)} - Demakine</title>`);
-        expect(html).toContain(`<meta name="description" content="${esc(data.common[l].meta)}"`);
+        const seo: { title?: string; meta?: string } = p[l];
+        expect(html).toContain(`<title>${esc(seo.title ?? `${p[l].name} - Demakine`)}</title>`);
+        expect(html).toContain(`<meta name="description" content="${esc(seo.meta ?? data.common[l].meta)}"`);
         expect(html).toContain(`<link rel="canonical" href="https://www.demakine.com.br${prefix[l]}/${p.slug}"`);
         expect(html.match(/rel="alternate" hreflang=/g)?.length).toBe(4);
         expect(main.match(/<h1/g)?.length).toBe(1);

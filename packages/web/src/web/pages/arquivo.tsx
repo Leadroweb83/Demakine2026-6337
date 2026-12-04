@@ -17,6 +17,10 @@ export default function Arquivo() {
   if (!page) return null;
   const { name, body } = page[lang];
   const common = data.common[lang];
+  // título e descrição próprios só existem em português; sem eles vale o nome e a frase comum
+  const seo = page[lang] as { title?: string; meta?: string };
+  const title = seo.title ?? `${name} - Demakine`;
+  const description = seo.meta ?? common.meta;
   // as seguintes do mesmo assunto, em roda: todas recebem link de alguma outra
   const group = data.pages.filter((p) => p.group === page.group);
   const at = group.indexOf(page);
@@ -24,7 +28,7 @@ export default function Arquivo() {
 
   return (
     <>
-      <Seo title={`${name} - Demakine`} description={common.meta} path={`/${page.slug}`} crumb={name} />
+      <Seo title={title} description={description} path={`/${page.slug}`} crumb={name} />
       <PageHero eyebrow={common.eyebrow} title={name} text={common.meta} crumbs={[{ label: name }]} />
       <Section>
         <div className="max-w-3xl">

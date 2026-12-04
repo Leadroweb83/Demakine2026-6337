@@ -5,6 +5,7 @@ import { clipDescription, fitTitle } from "@/lib/seo-text";
 import { Reveal } from "@/components/reveal";
 import { Breadcrumb, BtnPrimary, CtaBand, Section } from "@/components/kit";
 import { ShareBar } from "@/components/share";
+import { AntigoLinks } from "@/components/antigo-links";
 import { CalcEsteira } from "@/components/tools/calc-esteira";
 import { CalcRoi } from "@/components/tools/calc-roi";
 import { formatDate, getPost, posts } from "@/lib/content";
@@ -186,6 +187,7 @@ export default function Post() {
             </Reveal>
           ))}
         </div>
+        <AntigoLinks path={`/blog/${post.slug}`} />
       </Section>
 
       <CtaBand />

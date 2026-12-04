@@ -23,6 +23,7 @@ import { Hotspots } from "@/components/tools/hotspots";
 import { Spin360 } from "@/components/spin-360";
 import { photoAlt } from "@/lib/product-photos";
 import { ProductVideos } from "@/components/product-videos";
+import { AntigoLinks } from "@/components/antigo-links";
 import { videosFor } from "@/lib/product-videos";
 import { ProductProcess } from "@/components/product-process";
 import { processFor } from "@/lib/product-process";
@@ -605,6 +606,7 @@ export default function Produto() {
               <ProductCard key={p.slug} product={p} i={idx % 4} />
             ))}
           </div>
+          <AntigoLinks path={`/produtos/${product.slug}`} />
         </Section>
       ),
     },
