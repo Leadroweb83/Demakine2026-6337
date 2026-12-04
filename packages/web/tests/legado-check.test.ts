@@ -35,3 +35,8 @@ test("falha quando o inexistente responde 200", async () => {
   expect(r.code).toBe(1);
   expect(r.out).toContain("nao-existe-xyz.jpg");
 });
+test("falha quando o arquivo sai com x-robots-tag none", async () => {
+  const r = await run((p) => (p.endsWith("nao-existe-xyz.jpg") ? new Response("", { status: 404 }) : new Response("abc", { headers: { "x-robots-tag": "none" } })));
+  expect(r.code).toBe(1);
+  expect(r.out).toContain("x-robots-tag");
+});

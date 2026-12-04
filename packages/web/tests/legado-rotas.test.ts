@@ -22,3 +22,8 @@ test("SVG antigo vai com sandbox, depois da regra geral de cabeçalhos", () => {
   expect(i).toBeGreaterThan(headers.findIndex((h) => h.source === "/(.*)"));
   expect(headers[i]!.headers).toContainEqual({ key: "Content-Security-Policy", value: "default-src 'none'; style-src 'unsafe-inline'; sandbox" });
 });
+test("mídia antiga pode ser indexada: troca o x-robots-tag none que vem do Storage", () => {
+  const headers = vercel.headers as { source: string; headers: { key: string; value: string }[] }[];
+  const rule = headers.find((h) => h.source === "/wp-content/uploads/(.*)");
+  expect(rule?.headers).toContainEqual({ key: "X-Robots-Tag", value: "all" });
+});

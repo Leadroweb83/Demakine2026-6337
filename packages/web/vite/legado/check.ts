@@ -33,6 +33,9 @@ await Promise.all(
         const size = statSync(join(root, file)).size;
         const got = Number(res.headers.get("content-length"));
         if (res.status !== 200 || got !== size) failures.push(`${file}: ${res.status}, ${got} de ${size} bytes`);
+        // o Storage manda "none", que tira o arquivo do Google; o vercel.json tem que trocar
+        const robots = res.headers.get("x-robots-tag");
+        if (robots?.includes("none")) failures.push(`${file}: x-robots-tag ${robots}`);
       } catch (error) {
         failures.push(`${file}: ${(error as Error).message}`);
       }

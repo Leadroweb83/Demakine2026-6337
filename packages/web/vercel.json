@@ -562,6 +562,15 @@
       ]
     },
     {
+      "source": "/wp-content/uploads/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "all"
+        }
+      ]
+    },
+    {
       "source": "/wp-content/uploads/(.*).svg",
       "headers": [
         {
