@@ -344,6 +344,74 @@
   ],
   "rewrites": [
     {
+      "source": "/wp-content/uploads/2019/04/CABE%C3%87A-ELEVADOR-8POL-1024x768.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/CABECA-ELEVADOR-8POL-1024x768.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/CABE%C3%87A-ELEVADOR-8POL-150x150.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/CABECA-ELEVADOR-8POL-150x150.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/CABE%C3%87A-ELEVADOR-8POL-300x225.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/CABECA-ELEVADOR-8POL-300x225.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/CABE%C3%87A-ELEVADOR-8POL-LADO-ESQUERDO-1024x768.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/CABECA-ELEVADOR-8POL-LADO-ESQUERDO-1024x768.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/CABE%C3%87A-ELEVADOR-8POL-LADO-ESQUERDO-150x150.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/CABECA-ELEVADOR-8POL-LADO-ESQUERDO-150x150.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/CABE%C3%87A-ELEVADOR-8POL-LADO-ESQUERDO-300x225.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/CABECA-ELEVADOR-8POL-LADO-ESQUERDO-300x225.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/CABE%C3%87A-ELEVADOR-8POL-LADO-ESQUERDO.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/CABECA-ELEVADOR-8POL-LADO-ESQUERDO.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/CABE%C3%87A-ELEVADOR-8POL.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/CABECA-ELEVADOR-8POL.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/ELEVADOR-8M-X-8POL-APRESENTA%C3%87%C3%83O-1024x768.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/ELEVADOR-8M-X-8POL-APRESENTACAO-1024x768.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/ELEVADOR-8M-X-8POL-APRESENTA%C3%87%C3%83O-150x150.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/ELEVADOR-8M-X-8POL-APRESENTACAO-150x150.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/ELEVADOR-8M-X-8POL-APRESENTA%C3%87%C3%83O-300x225.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/ELEVADOR-8M-X-8POL-APRESENTACAO-300x225.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/ELEVADOR-8M-X-8POL-APRESENTA%C3%87%C3%83O.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/ELEVADOR-8M-X-8POL-APRESENTACAO.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/PLATAFORMA-E-CABE%C3%87A-DO-ELEVADOR-1024x768.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/PLATAFORMA-E-CABECA-DO-ELEVADOR-1024x768.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/PLATAFORMA-E-CABE%C3%87A-DO-ELEVADOR-150x150.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/PLATAFORMA-E-CABECA-DO-ELEVADOR-150x150.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/PLATAFORMA-E-CABE%C3%87A-DO-ELEVADOR-300x225.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/PLATAFORMA-E-CABECA-DO-ELEVADOR-300x225.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/2019/04/PLATAFORMA-E-CABE%C3%87A-DO-ELEVADOR.jpg",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/2019/04/PLATAFORMA-E-CABECA-DO-ELEVADOR.jpg"
+    },
+    {
+      "source": "/wp-content/uploads/:path*",
+      "destination": "https://jxgzlkekxgtnkusefzlh.supabase.co/storage/v1/object/public/legado/:path*"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api?__path=sitemap.xml"
     },
@@ -485,6 +553,24 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/wp-content/uploads/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "all"
+        }
+      ]
+    },
+    {
+      "source": "/wp-content/uploads/(.*).svg",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; style-src 'unsafe-inline'; sandbox"
         }
       ]
     }
