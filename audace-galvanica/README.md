@@ -187,3 +187,13 @@ Os endereços *.vercel.app continuam com noindex (vercel.json); o domínio ofici
 No desktop (>= 1024px) todas as medidas usam `--u`: 1u = 1px da arte aprovada
 (canvas de 789px). A escala acompanha a largura da tela e trava em 1.6.
 Quebras de linha da arte usam `<br class="br-d">`, que somem abaixo de 1024px.
+
+## Rastreamento (Google Ads e GA4)
+
+- **Tag do Google:** container `GTM-K4X47S3G`, no topo do `<head>` de `index.html` e `404.html`, seguida de `tracking.js` (assíncrono).
+- **Conversões do Google Ads (conta AW-18613933293):**
+  - `wzyQCKrbsMUdEO2p6KtF`: formulário de consultoria. Dispara uma vez por envio, só depois que o FormSubmit confirma o e-mail (`script.js`), junto com o evento `generate_lead` (perfil, volume, necessidade e UF).
+  - `cErWCK3bsMUdEO2p6KtF`: clique em qualquer link de wa.me, api.whatsapp.com ou whatsapp://, inclusive links criados no futuro. Vem junto com o evento `contact` (method `whatsapp` e `link_location` = seção do clique).
+- **Eventos do GA4 (não são conversões):** `select_content` (CTAs de consultoria), `click_maps`, `click_instagram`, `view_form` (formulário 50% visível, uma vez), `faq_open` (texto da pergunta), `scroll_75` (uma vez por sessão).
+- **Origem do lead:** gclid, gbraid, wbraid, utm_* e fbclid ficam guardados no `sessionStorage` (`audace_origem`). Vão para o e-mail (campos "Origem" e "Campanha"), para o CRM e para o fim da mensagem de WhatsApp ("Origem: Google Ads / campanha").
+- **LGPD:** nome, WhatsApp e e-mail nunca entram nos eventos.

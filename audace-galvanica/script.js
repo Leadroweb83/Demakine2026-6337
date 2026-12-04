@@ -96,23 +96,38 @@
       '*Volume aproximado:* ' + f.volume.value,
       '*Principal necessidade:* ' + f.necessidade.value,
       '',
-      '_Enviado pela landing page Audace Galvânica_'
+      '_Enviado pela landing page Audace Galvânica_' + (campanha() ? ' | ' + campanha() : '')
     ].join('\n');
   }
 
-  /* Origem do pedido: landing page + parâmetros de campanha (utm_*, gclid, fbclid), se houver */
+  /* Origem do pedido: landing page + parâmetros de campanha (gclid, utm_*, fbclid) da URL ou guardados
+     na sessão por tracking.js, para saber quais leads vieram do Google Ads */
+  function dadosOrigem() {
+    if (typeof window.audaceOrigem === 'function') return window.audaceOrigem();
+    var q = new URLSearchParams(location.search), o = {};
+    ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { if (q.get(k)) o[k] = q.get(k); });
+    return o;
+  }
   function origin() {
-    var q = new URLSearchParams(location.search), parts = [];
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) {
-      if (q.get(k)) parts.push(k + '=' + q.get(k));
+    var o = dadosOrigem(), parts = [];
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach(function (k) {
+      if (o[k]) parts.push(k + '=' + o[k]);
     });
     return 'Landing page Audace Galvânica (' + location.host + ')' + (parts.length ? ' | ' + parts.join(' | ') : '');
   }
+  /* Resumo curto da campanha para a mensagem de WhatsApp (sem o código gclid inteiro) */
+  function campanha() {
+    var o = dadosOrigem();
+    if (o.gclid || o.gbraid || o.wbraid) return 'Origem: Google Ads' + (o.utm_campaign ? ' / ' + o.utm_campaign : '');
+    if (o.utm_source) return 'Origem: ' + [o.utm_source, o.utm_medium, o.utm_campaign].filter(Boolean).join(' / ');
+    return '';
+  }
 
-  /* E-mail organizado (tabela) para a caixa do cliente, sem esperar resposta: o WhatsApp abre na hora */
+  /* E-mail organizado (tabela) para a caixa do cliente. O WhatsApp abre na hora; a promessa diz,
+     depois, se o envio foi confirmado (usada para disparar a conversão só com envio concluído). */
   function sendEmail() {
     var to = (form.getAttribute('data-email') || '').trim();
-    if (!to || !window.fetch) return;
+    if (!to || !window.fetch) return Promise.resolve(false);
     var f = form.elements;
     var now = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
     var data = {
@@ -120,6 +135,7 @@
       _template: 'table',
       _captcha: 'false',
       'Origem': origin(),
+      'Campanha': campanha() || 'Sem campanha (acesso direto, orgânico ou indicação)',
       'Data e hora': now,
       'Nome completo': f.nome.value.trim(),
       'WhatsApp': f.whatsapp.value.trim(),
@@ -131,19 +147,38 @@
       'Responder pelo WhatsApp': 'https://wa.me/55' + onlyDigits(f.whatsapp.value)
     };
     try {
-      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
+      return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
-      }).catch(function () {});
-    } catch (err) { /* segue para o WhatsApp */ }
+      }).then(function (r) {
+        return r.json().then(function (j) { return r.ok && String(j && j.success) === 'true'; }, function () { return false; });
+      }).catch(function () { return false; });
+    } catch (err) { return Promise.resolve(false); }
+  }
+
+  /* Conversão do Google Ads + lead no GA4: uma única vez por envio confirmado, sem dados pessoais */
+  function ufDe(v) {
+    var m = String(v || '').toUpperCase().match(/(?:^|[\s\-\/,(])([A-Z]{2})\)?\s*$/);
+    return m ? m[1] : String(v || '').trim().slice(0, 40);
+  }
+  function registrarConversao(campos, aoTerminar) {
+    if (typeof window.gtag !== 'function') { if (aoTerminar) aoTerminar(); return; }
+    window.gtag('event', 'conversion', {
+      send_to: 'AW-18613933293/wzyQCKrbsMUdEO2p6KtF', value: 1.0, currency: 'BRL', transport_type: 'beacon',
+      event_callback: aoTerminar
+    });
+    window.gtag('event', 'generate_lead', {
+      form_name: 'consultoria', perfil: campos.perfil, volume: campos.volume, necessidade: campos.necessidade, uf: campos.uf,
+      transport_type: 'beacon'
+    });
   }
 
   /* Lead direto no Audace CRM (planilha do Google). Só envia se data-crm tiver o endereço do App da Web. */
   function sendCrm() {
     var url = (form.getAttribute('data-crm') || '').trim();
     if (!url || !window.fetch) return;
-    var f = form.elements, q = new URLSearchParams(location.search);
+    var f = form.elements, q = dadosOrigem();
     var payload = {
       acao: 'lead_site',
       dados: {
@@ -155,9 +190,9 @@
         volume: f.volume.value,
         necessidade: f.necessidade.value,
         origem: origin(),
-        utm_source: q.get('utm_source') || (q.get('gclid') ? 'google' : (q.get('fbclid') ? 'meta' : '')),
-        utm_medium: q.get('utm_medium') || '',
-        utm_campaign: q.get('utm_campaign') || ''
+        utm_source: q.utm_source || (q.gclid || q.gbraid || q.wbraid ? 'google' : (q.fbclid ? 'meta' : '')),
+        utm_medium: q.utm_medium || (q.gclid || q.gbraid || q.wbraid ? 'cpc' : ''),
+        utm_campaign: q.utm_campaign || ''
       }
     };
     try {
@@ -176,13 +211,34 @@
       return el.matches && el.matches('input, select, textarea') && !validate(el);
     });
     if (invalid.length) { invalid[0].focus(); return; }
-    sendEmail();
+    var fe = form.elements;
+    var campos = { perfil: fe.momento.value, volume: fe.volume.value, necessidade: fe.necessidade.value, uf: ufDe(fe.cidade.value) };
+    var enviado = sendEmail();
     sendCrm();
 
     var url = 'https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent(buildMessage());
     var win = window.open(url, '_blank');
-    if (win) win.opener = null;
-    else window.location.href = url;   // navegador bloqueou a nova aba: abre na mesma
+    var convertido = false;
+    var converter = function (aoTerminar) {          // trava: um envio = uma conversão
+      if (convertido) return;
+      convertido = true;
+      registrarConversao(campos, aoTerminar);
+    };
+    if (win) {
+      win.opener = null;
+      enviado.then(function (ok) { if (ok) converter(); });
+    } else {
+      // Navegador bloqueou a nova aba: abre na mesma, mas antes espera a confirmação do envio
+      // e a saída do evento (no máximo 4 s no total), para a conversão não se perder
+      var foi = false;
+      var ir = function () { if (!foi) { foi = true; window.location.href = url; } };
+      setTimeout(ir, 4000);
+      enviado.then(function (ok) {
+        if (!ok) return ir();
+        converter(ir);
+        setTimeout(ir, 1000);
+      });
+    }
     status.textContent = 'Abrimos o WhatsApp com seus dados. É só tocar em enviar para falar com nosso time.';
     var label = form.querySelector('.btn__label');
     if (label) {
