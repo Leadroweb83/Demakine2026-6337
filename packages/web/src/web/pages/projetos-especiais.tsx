@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "wouter";
 import { ArrowUpRight, Layers, Ruler, ShieldCheck, TrendingUp, X } from "lucide-react";
 import { Seo } from "@/components/seo";
 import { Reveal } from "@/components/reveal";
@@ -6,7 +7,7 @@ import { LeadForm } from "@/components/lead-form";
 import { BtnPrimary, CtaBand, PageHero, Section, SectionHead } from "@/components/kit";
 import { projects as photoProjects } from "@/lib/content";
 import { segmentList } from "@/lib/segments";
-import { tr } from "@/lib/i18n";
+import { locale, tr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const pillars = [
@@ -168,6 +169,15 @@ export default function ProjetosEspeciais() {
               <div className="mt-7">
                 <BtnPrimary to="/contato">Contar sobre o meu processo</BtnPrimary>
               </div>
+              {locale() === "pt" && (
+                <p className="mt-5 text-[14.5px] text-white/75">
+                  Saiba como funciona a{" "}
+                  <Link href="/esteira-transportadora-sob-medida" className="font-semibold text-white underline underline-offset-2">
+                    esteira transportadora sob medida
+                  </Link>
+                  .
+                </p>
+              )}
             </aside>
           </Reveal>
         </div>

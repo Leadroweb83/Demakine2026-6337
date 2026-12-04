@@ -42,7 +42,7 @@ describe.each(landingPages.map((l) => [l.slug, l] as const))("página pré-rende
     expect(t).toContain(`<link rel="canonical" href="https://www.demakine.com.br${path}"`);
     expect(t).not.toContain('name="robots" content="noindex');
   });
-  test("tem os dois chamados: WhatsApp (wa.me) e orçamento (/contato)", () => {
+  test.skipIf(l.form === "sac")("tem os dois chamados: WhatsApp (wa.me) e orçamento (/contato)", () => {
     const t = decode(html(path));
     expect(t).toContain("https://wa.me/5519998842717?text=");
     expect(t).toContain("Falar com um vendedor");
@@ -75,10 +75,10 @@ describe.each(landingPages.map((l) => [l.slug, l] as const))("página pré-rende
   test("schema: página, FAQPage e BreadcrumbList (uma de cada), com a trilha do arquivo", () => {
     const blocks = ldBlocks(html(path)).flat();
     const type = (x: string) => blocks.filter((b) => b["@type"] === x);
-    expect(type(l.kind === "categoria" ? "CollectionPage" : "Service")).toHaveLength(1);
-    expect(type("FAQPage")).toHaveLength(1);
+    expect(type(l.kind === "comercial" ? "Service" : "CollectionPage")).toHaveLength(1);
+    expect(type("FAQPage")).toHaveLength(l.faq.length ? 1 : 0);
     expect(type("BreadcrumbList")).toHaveLength(1);
-    expect(type("FAQPage")[0].mainEntity.map((q: { name: string }) => q.name)).toEqual(l.faq.map((f) => f.q));
+    if (l.faq.length) expect(type("FAQPage")[0].mainEntity.map((q: { name: string }) => q.name)).toEqual(l.faq.map((f) => f.q));
     expect(crumbs(html(path))).toEqual(l.breadcrumb);
     expect(html(path)).not.toContain("#website");
   });

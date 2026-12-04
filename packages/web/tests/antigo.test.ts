@@ -48,10 +48,10 @@ describe("97 páginas do site antigo: endereços", () => {
       expect(sitemap).not.toContain(`<loc>https://www.demakine.com.br/en${path}</loc>`);
     }
   });
-  test("cada uma entra uma vez no sitemap (390 offline); os 2 posts duplicados ficam fora", () => {
+  test("cada uma entra uma vez no sitemap (398 offline); os 2 posts duplicados ficam fora", () => {
     for (const path of ANTIGO_PATHS) expect(sitemap.split(`<loc>https://www.demakine.com.br${path}</loc>`).length).toBe(path in ANTIGO_DUPLICADOS ? 1 : 2);
     expect(Object.keys(ANTIGO_DUPLICADOS)).toHaveLength(2);
-    expect(sitemap.match(/<loc>/g)?.length).toBe(390);
+    expect(sitemap.match(/<loc>/g)?.length).toBe(398);
   });
 });
 

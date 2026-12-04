@@ -17,4 +17,13 @@ export const LANDING_SLUGS = [
   "rosca-chupim",
   "elevador-de-canecas",
   "esteira-transportadora-para-granel",
+  // lote 3 (palavra-chave)
+  "informacoes",
+  "correia-transportadora",
+  "canecas-para-elevador",
+  "rosca-transportadora-para-graos",
+  "esteira-transportadora-sob-medida",
+  "esteira-transportadora-inox",
+  "manutencao-de-esteira-transportadora",
+  "instalacao-de-esteira-transportadora",
 ] as const;

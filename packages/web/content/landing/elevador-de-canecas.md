@@ -11,7 +11,7 @@ breadcrumb: [["Início","/"],["Elevadores","/elevadores"],["Elevador de Canecas"
 
 > **Origem:** página B6 do documento "Páginas de palavra-chave" (18/11/2026). Fotos em `elevador-de-canecas.fotos.json`.
 > **Imagem:** `/img/produtos/elevador-de-canecas/1.webp`. Alt: "Elevador de canecas Demakine para grãos".
-> **Fora até o lote 3:** links para canecas para elevador, esteira inclinada e instalação de esteira transportadora.
+> **Fora até o lote 2:** link para esteira inclinada.
 
 # Elevador de canecas para grãos e granel
 
@@ -44,7 +44,7 @@ Atende também massa, produto úmido, lodo, argila, pó e material que precisa f
 - **Transmissão** por motorredutor ou polias, com opção de inversor de frequência
 - **Gavetas de limpeza** na base e **janela de manutenção** para trocar canecas
 
-Ficha técnica, fotos 360° e peças na [página do produto](/produtos/elevador-de-canecas).
+Ficha técnica, fotos 360° e peças na [página do produto](/produtos/elevador-de-canecas). Canecas de reposição em [canecas para elevador](/canecas-para-elevador).
 
 ## Como dimensionar o elevador
 
@@ -84,7 +84,7 @@ Sim. São nomes diferentes para o mesmo equipamento, também chamado de elevador
 Sim, com acabamento adequado. Produto abrasivo ou corrosivo muda a especificação de canecas e revestimento.
 
 ### O elevador chega montado?
-Chega em módulos de 2 m e é montado no local.
+Chega em módulos de 2 m e é montado no local. Veja o que preparar em [instalação de esteira transportadora](/instalacao-de-esteira-transportadora).
 
 ## Peça o orçamento do seu elevador
 

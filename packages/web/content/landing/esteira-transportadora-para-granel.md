@@ -11,7 +11,7 @@ breadcrumb: [["Início","/"],["Esteiras Transportadoras","/esteiras-transportado
 
 > **Origem:** página B2 do documento "Páginas de palavra-chave" (18/11/2026). Fotos e vídeo em `esteira-transportadora-para-granel.fotos.json`.
 > **Imagem:** `/img/produtos/esteira-transportadora-para-granel/1.webp`. Alt: "Esteira transportadora para granel com correia em V e moega".
-> **Fora até o lote 3:** links para correia transportadora e esteira transportadora sob medida.
+> **Lote 3:** links para correia transportadora e esteira transportadora sob medida devolvidos.
 
 # Esteira transportadora para granel: grãos, adubo, areia e brita
 
@@ -39,7 +39,7 @@ A capacidade real depende do tipo e do peso do material.
 - **Taliscas emborrachadas:** seguram o material em subida, sem retorno para o pé da esteira.
 - **Roletes de apoio duplos:** sustentam o formato em V da correia.
 
-Para material pesado e abrasivo em subida forte, veja a [esteira taliscada](/esteira-taliscada).
+Para material pesado e abrasivo em subida forte, veja a [esteira taliscada](/esteira-taliscada). Para escolher outro tipo de correia, veja [correia transportadora](/correia-transportadora).
 
 ## Modelos e medidas
 
@@ -72,7 +72,7 @@ Correia de 50 cm, velocidade de 60 m/min. Comprimento, largura e motor podem ser
 - **Esteira longa sobre pórticos**, com moega para pá carregadeira
 - **Galvanizada**, para operação externa
 
-Veja em [projetos especiais](/projetos-especiais).
+Veja em [projetos especiais](/projetos-especiais) e [esteira transportadora sob medida](/esteira-transportadora-sob-medida).
 
 ## Esteira ou rosca para granel?
 

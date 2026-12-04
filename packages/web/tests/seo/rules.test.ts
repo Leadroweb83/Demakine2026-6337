@@ -17,7 +17,7 @@ describe("regras da nota de SEO", () => {
   test("as páginas prioritárias padrão são as páginas com URL própria e os produtos", () => {
     expect(DEFAULT_RULES.priorityPaths).toContain("/produtos/*");
     expect(DEFAULT_RULES.priorityPaths).toContain("/esteira-transportadora-preco");
-    expect(DEFAULT_RULES.priorityPaths).toHaveLength(14);
+    expect(DEFAULT_RULES.priorityPaths).toHaveLength(22);
     expect(isPriorityPath("/produtos/rosca-transportadora", DEFAULT_RULES)).toBe(true);
     expect(isPriorityPath("/esteiras-transportadoras", DEFAULT_RULES)).toBe(true);
     expect(isPriorityPath("/blog/x", DEFAULT_RULES)).toBe(false);

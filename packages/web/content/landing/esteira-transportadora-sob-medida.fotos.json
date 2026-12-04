@@ -1,0 +1,37 @@
+[
+ {
+  "t": "img",
+  "src": "/img/projetos/esteira-em-z/1.webp",
+  "alt": "Esteira em Z",
+  "w": 1080,
+  "h": 1080
+ },
+ {
+  "t": "img",
+  "src": "/img/projetos/granel-reforcada/1.webp",
+  "alt": "Esteira para granel reforçada",
+  "w": 1080,
+  "h": 1080
+ },
+ {
+  "t": "img",
+  "src": "/img/projetos/galvanizada-correia-lisa/1.webp",
+  "alt": "Esteira galvanizada com correia lisa",
+  "w": 1080,
+  "h": 1080
+ },
+ {
+  "t": "img",
+  "src": "/img/projetos/aco-inox-fixa-correia-taliscada/1.webp",
+  "alt": "Esteira em aço inox com correia taliscada",
+  "w": 1080,
+  "h": 1080
+ },
+ {
+  "t": "img",
+  "src": "/img/projetos/dalla-com-guias-laterais/1.webp",
+  "alt": "Esteira Dalla com guias laterais",
+  "w": 1080,
+  "h": 1080
+ }
+]

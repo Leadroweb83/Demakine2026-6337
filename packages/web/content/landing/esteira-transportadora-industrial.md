@@ -5,7 +5,7 @@ title: "Esteira Transportadora Industrial para Linha | Demakine"
 description: "Esteira transportadora industrial para linha de produção, expedição e triagem: correia lisa, sanitária ou inox, com inversor de velocidade. Fábrica em SP."
 h1: "Esteira transportadora industrial para linha de produção e expedição"
 keyword: esteira transportadora industrial
-secundarias: [esteira industrial, esteira para linha de produção, esteira rolante industrial, transportador de correia industrial, esteira de inox para alimentos, esteira com inversor de velocidade]
+secundarias: [esteira industrial, esteira para linha de produção, esteira rolante industrial, transportador de correia industrial, esteira com inversor de velocidade]
 servico: Esteiras transportadoras industriais sob medida
 breadcrumb: [["Início","/"],["Esteiras Transportadoras","/esteiras-transportadoras"],["Esteira Transportadora Industrial","/esteira-transportadora-industrial"]]
 ---
@@ -43,7 +43,7 @@ Em triagem, conferência e montagem, a velocidade da esteira precisa acompanhar 
 - **Emborrachada preta:** resíduos e material abrasivo
 
 ### Estrutura para o ambiente
-Aço carbono com pintura PU para ambiente seco. **Galvanizado** para umidade e fertilizante. **Inox** para alimento, farmacêutico e lavagem.
+Aço carbono com pintura PU para ambiente seco. **Galvanizado** para umidade e fertilizante. [Esteira transportadora inox](/esteira-transportadora-inox) para alimento, farmacêutico e lavagem.
 
 ### Segurança
 As máquinas saem com proteções nas partes móveis e podem receber os dispositivos que a sua planta exige, como botão de emergência e proteções adicionais. **Informe no orçamento os requisitos de segurança e de NR-12 da sua operação**, para que entrem no projeto.

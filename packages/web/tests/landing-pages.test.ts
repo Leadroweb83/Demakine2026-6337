@@ -36,7 +36,7 @@ function mdOf(l: (typeof landingPages)[number]): string[] {
 }
 const SLOP = ["descubra", "transforme", "potencialize", "solução completa", "de ponta", "revolucion", "líder de mercado", "sem igual"];
 
-describe("as 10 páginas com URL própria (texto do Marketing)", () => {
+describe("as páginas com URL própria (texto do Marketing)", () => {
   test("são 4 categorias e 6 comerciais, com os slugs do plano do Marketing", () => {
     expect(landingPages.filter((l) => l.kind === "categoria").map((l) => l.slug).sort()).toEqual(
       ["elevadores", "esteiras-transportadoras", "maquinas-de-costurar-sacos", "roscas-transportadoras"],
@@ -46,7 +46,12 @@ describe("as 10 páginas com URL própria (texto do Marketing)", () => {
       "fabricante-de-esteira-transportadora", "maquina-de-costurar-sacos-preco", "rosca-transportadora-preco",
       // piloto do lote 4 (palavra-chave)
       "elevador-de-canecas", "esteira-transportadora-para-granel", "rosca-chupim",
+      // lote 3
+      "correia-transportadora", "canecas-para-elevador", "rosca-transportadora-para-graos", "esteira-transportadora-sob-medida",
+      "esteira-transportadora-inox", "manutencao-de-esteira-transportadora",
+      "instalacao-de-esteira-transportadora",
     ].sort());
+    expect(landingPages.filter((l) => l.kind === "indice").map((l) => l.slug)).toEqual(["informacoes"]);
   });
 
   test("data/landing.json está em dia com os arquivos de content/landing (rode: bun run landing:build)", () => {
@@ -77,7 +82,7 @@ describe("as 10 páginas com URL própria (texto do Marketing)", () => {
     for (const l of landingPages) expect(l.waMessage).toBe(WA[l.slug]!);
     expect(SOLUTIONS.map((s) => s.to.slice(1))).toEqual([
       "fabricante-de-esteira-transportadora", "esteira-transportadora-preco", "esteira-transportadora-industrial",
-      "esteira-para-carga-e-descarga-de-caminhao", "rosca-transportadora-preco", "maquina-de-costurar-sacos-preco",
+      "esteira-para-carga-e-descarga-de-caminhao", "rosca-transportadora-preco", "maquina-de-costurar-sacos-preco", "informacoes",
     ]);
   });
 
@@ -88,7 +93,8 @@ describe("as 10 páginas com URL própria (texto do Marketing)", () => {
   });
 
   test("vendor: as 10 páginas e a roletes mostram os dois chamados", () => {
-    for (const l of landingPages) {
+    expect(isVendorPage("/manutencao-de-esteira-transportadora")).toBe(false);
+    for (const l of landingPages.filter((x) => x.form !== "sac")) {
       expect(isVendorPage(`/${l.slug}`)).toBe(true);
       expect(vendorMessage(`/${l.slug}/`)).toBe(l.waMessage);
     }
@@ -123,8 +129,8 @@ describe("as 10 páginas com URL própria (texto do Marketing)", () => {
         if (l.heroImage) expect(existsSync(`public${l.heroImage}`)).toBe(true);
         if (l.heroFallback) expect(existsSync(`public${l.heroFallback}`)).toBe(true);
       });
-      test("tem FAQ, e a resposta do schema é o texto puro da resposta da página", () => {
-        expect(l.faq.length).toBeGreaterThanOrEqual(4);
+      test("tem FAQ (menos o índice), e a resposta do schema é o texto puro da resposta da página", () => {
+        expect(l.faq.length).toBeGreaterThanOrEqual(l.kind === "indice" ? 0 : 4);
         for (const f of l.faq) {
           expect(f.a).toBe(plainText(f.md));
           expect(f.a).not.toMatch(/[[\]*]/);
@@ -137,7 +143,7 @@ describe("as 10 páginas com URL própria (texto do Marketing)", () => {
       });
       test("schema: um nó de página, sem trilha nem FAQ duplicados e sem referência solta ao site", () => {
         expect(l.schema.length).toBe(1);
-        expect(l.schema[0]!["@type"]).toBe(l.kind === "categoria" ? "CollectionPage" : "Service");
+        expect(l.schema[0]!["@type"]).toBe(l.kind === "comercial" ? "Service" : "CollectionPage");
         const json = JSON.stringify(l.schema);
         expect(json).not.toContain("#website");
         expect(json).not.toContain('{"@id"');

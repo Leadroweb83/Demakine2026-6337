@@ -11,6 +11,7 @@ import { CalcRoi } from "@/components/tools/calc-roi";
 import { formatDate, getPost, posts } from "@/lib/content";
 import { quoteHref, site } from "@/lib/site";
 import { Block } from "@/components/post-block";
+import { plainText } from "@/lib/markdown-inline";
 import { tr } from "@/lib/i18n";
 
 export default function Post() {
@@ -32,7 +33,7 @@ export default function Post() {
   }
 
   const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
-  const intro = post.blocks.find((b) => !b.startsWith("#")) ?? "";
+  const intro = plainText(post.blocks.find((b) => !b.startsWith("#")) ?? "");
   const body = post.blocks.filter((b, idx) => !(idx === 0 && b.startsWith("# ")));
   const gallery = post.images.filter((img) => img !== post.cover).slice(0, 6);
   const tool =

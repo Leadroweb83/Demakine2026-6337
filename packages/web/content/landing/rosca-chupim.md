@@ -11,7 +11,7 @@ breadcrumb: [["Início","/"],["Roscas Transportadoras","/roscas-transportadoras"
 
 > **Origem:** página B4 do documento "Páginas de palavra-chave" (18/11/2026). Fotos e vídeo em `rosca-chupim.fotos.json`.
 > **Imagem:** `/img/produtos/rosca-transportadora-chupim/1.webp`. Alt: "Rosca chupim Demakine com moega e rodas".
-> **Fora até o lote 3:** frase "Veja rosca transportadora para grãos." na pergunta sobre carreta.
+> **Lote 3:** frase com link para a rosca para grãos devolvida na pergunta sobre carreta.
 
 # Rosca chupim: rosca transportadora móvel para grãos
 
@@ -85,7 +85,7 @@ Do manual técnico:
 Sim. A opção de tomada de força (cardan) dispensa motor elétrico.
 
 ### Qual rosca chupim comprar para descarregar carreta?
-O mais comum são roscas de 8″ a 10″, que movimentam de 25 a 50 t/h.
+O mais comum são roscas de 8″ a 10″, que movimentam de 25 a 50 t/h. Veja [rosca transportadora para grãos](/rosca-transportadora-para-graos).
 
 ### Qual a diferença entre rosca chupim e rosca transportadora?
 A chupim é sempre móvel e voltada ao agro. A [rosca transportadora](/rosca-transportadora) helicoidal pode ser móvel ou fixa e atende também indústria.

@@ -1,7 +1,9 @@
+import { useEffect } from "react";
+import { Link } from "wouter";
 import { Cog, MapPin, Timer, Wrench } from "lucide-react";
 import { Seo } from "@/components/seo";
 import { VideoAutoplay } from "@/components/video-autoplay";
-import { tr } from "@/lib/i18n";
+import { locale, tr } from "@/lib/i18n";
 import { Reveal } from "@/components/reveal";
 import { LeadForm } from "@/components/lead-form";
 import { BtnGhost, CtaBand, PageHero, Section } from "@/components/kit";
@@ -22,6 +24,7 @@ const services = [
     Icon: Timer,
     title: "Manutenção preventiva",
     text: "Planos de inspeção para evitar parada de linha: alinhamento de correia, lubrificação, tensionamento e conferência elétrica.",
+    more: { label: "Manutenção de esteira transportadora", to: "/manutencao-de-esteira-transportadora" },
   },
   {
     Icon: MapPin,
@@ -40,6 +43,13 @@ const checklist = [
 export default function AssistenciaTecnica() {
   const support =
     departments.find((d) => d.name.startsWith("Assist")) ?? departments[0]!;
+
+  // quem chega por "…#chamado" vai direto ao formulário (a página monta depois da navegação)
+  useEffect(() => {
+    if (window.location.hash !== "#chamado") return;
+    const t = window.setTimeout(() => document.getElementById("chamado")?.scrollIntoView({ block: "start" }), 120);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
     <>
@@ -103,7 +113,7 @@ export default function AssistenciaTecnica() {
           </Reveal>
 
           <Reveal i={1} className="grid gap-4">
-            {services.map(({ Icon, title, text }) => (
+            {services.map(({ Icon, title, text, more }) => (
               <div key={title} className="flex gap-4 rounded-2xl border border-dm-line bg-white p-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-dm-blue-soft text-dm-blue">
                   <Icon className="h-5 w-5" />
@@ -111,6 +121,11 @@ export default function AssistenciaTecnica() {
                 <div>
                   <h3 className="text-[16px] font-bold text-dm-ink">{title}</h3>
                   <p className="mt-1.5 text-[14.5px] leading-relaxed text-dm-gray">{text}</p>
+                  {more && locale() === "pt" && (
+                    <Link href={more.to} className="mt-2 inline-block text-[14.5px] font-semibold text-dm-blue hover:underline">
+                      {more.label}
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}
@@ -118,7 +133,7 @@ export default function AssistenciaTecnica() {
         </div>
       </Section>
 
-      <Section tone="surface">
+      <Section tone="surface" id="chamado">
         <div className="grid items-start gap-10 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow text-dm-blue">Abrir chamado</p>

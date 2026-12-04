@@ -33,6 +33,15 @@ export const PAGE_LASTMOD: Record<string, string> = {
   "/rosca-chupim": "2026-12-04",
   "/elevador-de-canecas": "2026-12-04",
   "/esteira-transportadora-para-granel": "2026-12-04",
+  // lote 3
+  "/informacoes": "2026-12-04",
+  "/correia-transportadora": "2026-12-04",
+  "/canecas-para-elevador": "2026-12-04",
+  "/rosca-transportadora-para-graos": "2026-12-04",
+  "/esteira-transportadora-sob-medida": "2026-12-04",
+  "/esteira-transportadora-inox": "2026-12-04",
+  "/manutencao-de-esteira-transportadora": "2026-12-04",
+  "/instalacao-de-esteira-transportadora": "2026-12-04",
   ...Object.fromEntries(ARQUIVO_SLUGS.map((slug) => [`/${slug}`, "2026-12-04"])), // páginas do site antigo
   ...Object.fromEntries(ANTIGO_PATHS.map((path) => [path, "2026-12-04"])),
 };

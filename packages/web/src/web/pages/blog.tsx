@@ -6,6 +6,7 @@ import { blogJsonLd } from "@/lib/schema";
 import { Reveal } from "@/components/reveal";
 import { CtaBand, PageHero, Section } from "@/components/kit";
 import { formatDate, posts } from "@/lib/content";
+import { plainText } from "@/lib/markdown-inline";
 import { cn } from "@/lib/utils";
 
 export default function Blog() {
@@ -84,7 +85,7 @@ export default function Blog() {
                 <span className="eyebrow text-dm-blue">{featured.category}</span>
                 <h2 className="h3 mt-3 group-hover:text-dm-blue">{featured.title}</h2>
                 <p className="mt-4 line-clamp-4 text-[15.5px] leading-relaxed text-dm-gray">
-                  {featured.blocks.find((b) => !b.startsWith("#")) ?? ""}
+                  {plainText(featured.blocks.find((b) => !b.startsWith("#")) ?? "")}
                 </p>
                 <span className="mt-6 flex items-center gap-2 text-[13px] font-bold uppercase tracking-wide text-dm-blue">
                   Ler artigo
