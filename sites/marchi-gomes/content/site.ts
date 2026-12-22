@@ -76,7 +76,7 @@ export const stats: { value: number; suffix?: string; label: string }[] = [
  * So Gisele Marchi tem OAB informada: ninguem mais e apresentado como advogado.
  */
 export const team: { name: string; role: string; oab: string; bio: string; photo: string; founder?: boolean; memoriam?: boolean }[] = [
-  { name: "João Jair Marchi", role: "Fundador · In memoriam", oab: "", bio: "", photo: "", founder: true, memoriam: true },
+  { name: "João Jair Marchi", role: "Fundador · In memoriam", oab: "", bio: "", photo: "/img/joao-jair-marchi-retrato.webp", founder: true, memoriam: true },
   { name: "Gisele Marchi", role: "Sócia fundadora", oab: "OAB/SP 519070", bio: "", photo: "", founder: true },
   { name: "Gabriel Gomes", role: "Diretor Comercial", oab: "", bio: "", photo: "", founder: true },
   { name: "Wagner Marchi", role: "CEO · Diretor Executivo", oab: "", bio: "", photo: "", founder: true },
@@ -320,10 +320,10 @@ export const legacy = {
   /** Depoimento real e identificado. Vazio = bloco escondido. */
   testimonial: { quote: "", author: "", role: "" },
   /** Foto em /public. Vazio = bloco sem imagem. */
-  photo: "",
+  photo: "/img/joao-jair-marchi.webp",
   paragraphs: [
-    "A história do escritório encontra inspiração na tradição jurídica da família Marchi, com uma referência que merece especial reconhecimento: Dr. João Jair Marchi. Após aposentar-se como Delegado de Polícia, passou a dedicar sua experiência à advocacia, construindo uma trajetória de destaque na região de Limeira e na advocacia paulista pela atuação na defesa dos direitos das pessoas.",
-    "Seu legado ocupa um lugar especial nessa construção. A seriedade no exercício profissional, a firmeza na defesa de direitos e o respeito por quem busca orientação jurídica constituem referências para os valores que a Marchi Gomes deseja preservar e transmitir às próximas gerações.",
+    "Após se aposentar como delegado de polícia, o Dr. João Jair Marchi fundou, em 1996, seu próprio escritório de advocacia em Limeira. Ao longo de sua trajetória na advocacia paulista, destacou-se em Limeira e região pela firmeza na defesa dos direitos das pessoas e pelo respeito com que recebia quem o procurava em busca de orientação jurídica.",
+    "Sua trajetória inspirou a parceria que, anos mais tarde, deu origem à atual Marchi Gomes. A seriedade no exercício da advocacia, a atenção dedicada a cada pessoa e o compromisso com a defesa de seus direitos continuam a orientar o trabalho do escritório e são valores que a Marchi Gomes busca transmitir às próximas gerações.",
   ],
 };
 
