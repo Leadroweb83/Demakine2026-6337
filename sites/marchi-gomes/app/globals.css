@@ -207,3 +207,10 @@ details[open] .faq-plus { transform: rotate(45deg); }
 .field::placeholder { color: color-mix(in srgb, var(--color-mist) 60%, transparent); }
 .field:focus { outline: none; border-color: var(--color-copper-hi); }
 select.field option { color: #111; }
+
+/* Pop-up de aviso: entra com fade e leve subida */
+@keyframes notice-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes notice-rise { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
+.notice-in { animation: notice-fade 0.4s ease-out both; }
+.notice-card { animation: notice-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+@media (prefers-reduced-motion: reduce) { .notice-in, .notice-card { animation: none; } }

@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer";
 import { visibleArticles } from "@/content/articles";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { Tracking } from "@/components/tracking";
+import { NoticePopup } from "@/components/notice-popup";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer showArticles={visibleArticles().length > 0} />
         </MotionRoot>
         <WhatsAppFloat />
+        <NoticePopup />
         <Tracking />
       </body>
     </html>
