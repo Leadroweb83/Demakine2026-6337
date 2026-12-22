@@ -8,6 +8,7 @@ import { dict, localeMeta, localeOf } from "@/content/i18n";
 import { whatsappHref } from "@/lib/site";
 import { Logo } from "./logo";
 import { WhatsAppIcon } from "./icons";
+import { Socials } from "./socials";
 
 export function Header({ showArticles = true }: { showArticles?: boolean }) {
   const ptNav = showArticles ? allNav : allNav.filter((i) => i.href !== "/artigos");
@@ -113,6 +114,7 @@ export function Header({ showArticles = true }: { showArticles?: boolean }) {
               <p>{site.contact.phone}</p>
               <p>{site.contact.street}<br />{site.contact.city} - {site.contact.state}</p>
             </address>
+            <Socials className="mt-6" tabIndex={open ? 0 : -1} />
             <div className="mt-6">{langs}</div>
           </div>
         </div>

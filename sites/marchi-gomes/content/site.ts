@@ -31,7 +31,7 @@ export const site = {
     oab: "",
   },
 
-  social: { instagram: "", linkedin: "" },
+  social: { instagram: "https://www.instagram.com/marchigomes.adv/", linkedin: "" },
 };
 
 /** Caminhos em /public. Vazio = o site usa o fundo de luz e o monograma. */

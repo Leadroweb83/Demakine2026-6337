@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { featuredAreas, nav as allNav, site } from "@/content/site";
 import { Logo } from "./logo";
+import { Socials } from "./socials";
 
 /**
  * Estatua da Justica em pe no canto direito: a base fica no fim da pagina e a
@@ -50,6 +51,7 @@ export function Footer({ showArticles = true }: { showArticles?: boolean }) {
             <p><a href={`tel:+${c.whatsapp}`}>+55 {c.phone}</a></p>
             <p><a href="/" hrefLang="pt-BR" className="text-copper">{t.footer.ptOnly} →</a></p>
           </address>
+          <Socials className="mt-6" />
         </div>
         <div className="wrap border-t hairline py-6 text-xs text-mist lg:pr-[calc(var(--statue-w)*1.06)]! xl:pr-[calc(var(--statue-w)*0.92)]!">
           <p>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>
@@ -69,6 +71,7 @@ export function Footer({ showArticles = true }: { showArticles?: boolean }) {
             {c.phone && <p><a href={`tel:+${c.whatsapp}`} className="hover:text-copper-hi">{c.phone}</a></p>}
             {c.email && <p><a href={`mailto:${c.email}`} className="hover:text-copper-hi">{c.email}</a></p>}
           </address>
+          <Socials className="mt-6" />
         </div>
         <nav aria-label="Áreas de atuação">
           <p className="eyebrow mb-4">Áreas de atuação</p>

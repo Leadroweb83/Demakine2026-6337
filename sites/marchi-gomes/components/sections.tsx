@@ -9,6 +9,7 @@ import { hasAddress, whatsappHref } from "@/lib/site";
 import { Arrow, WhatsAppIcon } from "./icons";
 import { Monogram } from "./logo";
 import { LeadForm } from "./lead-form";
+import { Socials } from "./socials";
 
 /** Fundo do hero: video (ou foto), recorte vertical no celular, parallax e brilho que segue o cursor. */
 export function HeroMedia({ strong = false, video = true }: { strong?: boolean; video?: boolean }) {
@@ -666,6 +667,7 @@ export function Contact({ defaultArea }: { defaultArea?: string }) {
               {c.hours && <p>{c.hours}</p>}
             </address>
           )}
+          <div data-reveal><Socials className="mt-8" /></div>
         </div>
         <div className="self-center" data-reveal>
           <LeadForm defaultArea={defaultArea} />
