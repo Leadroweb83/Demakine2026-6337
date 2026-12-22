@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { areaOptions, leadSchema, type Lead } from "@/lib/lead";
 import { whatsappHref } from "@/lib/site";
-import { Arrow } from "./icons";
+import { Arrow, WhatsAppIcon } from "./icons";
 import dynamic from "next/dynamic";
 
 // O calendario so e baixado quando o visitante abre o campo de data
@@ -15,6 +15,13 @@ const CalendarTwo = dynamic(() => import("./ui/calendar-02"), { ssr: false, load
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 type Status = "idle" | "sent" | "error";
+
+/**
+ * Enquanto o envio por e-mail nao esta configurado, o formulario monta a
+ * mensagem e abre o WhatsApp do escritorio. Para voltar ao envio por e-mail
+ * (rota /api/lead), mude para false.
+ */
+const SEND_TO_WHATSAPP = true;
 
 export type FormLabels = { name: string; phone: string; email: string; subject: string; select: string; message: string; consent: string; submit: string; sending: string; sent: string; sentText: string; error: string; other: string; unsure: string };
 
@@ -26,6 +33,7 @@ export function LeadForm({ defaultArea, labels: L }: { defaultArea?: string; lab
   const [calOpen, setCalOpen] = useState(false);
   const captcha = useRef<HTMLDivElement>(null);
   const token = useRef("");
+  const [waUrl, setWaUrl] = useState("");
 
   // Turnstile: so carrega quando ha chave configurada; o desafio e invisivel na maioria das visitas
   useEffect(() => {
@@ -56,6 +64,28 @@ export function LeadForm({ defaultArea, labels: L }: { defaultArea?: string; lab
   });
 
   async function onSubmit(form: Lead) {
+    if (SEND_TO_WHATSAPP) {
+      const lines = [
+        "Olá! Enviei este contato pelo formulário do site.",
+        "",
+        `*Nome:* ${form.name}`,
+        `*WhatsApp:* ${form.phone}`,
+        form.email ? `*E-mail:* ${form.email}` : "",
+        form.area ? `*Assunto:* ${form.area}` : "",
+        form.preferredDate ? `*Melhor dia para retorno:* ${form.preferredDate.split("-").reverse().join("/")}` : "",
+        form.message ? `*Mensagem:* ${form.message}` : "",
+      ].filter((l, i) => l || i === 1);
+      const url = whatsappHref(lines.join("\n"));
+      setWaUrl(url);
+      setStatus("sent");
+      (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "generate_lead", area: form.area, channel: "whatsapp" });
+      // Abre o WhatsApp; se o navegador bloquear a nova aba, segue na mesma
+      // (sem "noopener" aqui: com ele o retorno e sempre null e nao da para saber se abriu)
+      const w = window.open(url, "_blank");
+      if (w) w.opener = null;
+      else window.location.href = url;
+      return;
+    }
     let attribution: Record<string, string> = {};
     try { attribution = JSON.parse(sessionStorage.getItem("mg-attr") ?? "{}"); } catch {}
     const data = { ...form, attribution, turnstileToken: token.current || undefined };
@@ -76,8 +106,13 @@ export function LeadForm({ defaultArea, labels: L }: { defaultArea?: string; lab
   if (status === "sent") {
     return (
       <div role="status" className="border hairline p-8">
-        <p className="display text-4xl text-copper-hi">{L?.sent ?? "Mensagem recebida."}</p>
-        <p className="mt-4 text-bone/80">{L?.sentText ?? "Nossa equipe retorna o seu contato em horário comercial."}</p>
+        <p className="display text-4xl text-copper-hi">{waUrl ? (L ? "WhatsApp" : "Falta só enviar no WhatsApp.") : (L?.sent ?? "Mensagem recebida.")}</p>
+        <p className="mt-4 text-bone/80">{waUrl && !L ? "Abrimos o WhatsApp com a sua mensagem pronta. Toque em enviar para ela chegar ao escritório. Se a conversa não abriu, use o botão abaixo." : (L?.sentText ?? "Nossa equipe retorna o seu contato em horário comercial.")}</p>
+        {waUrl && (
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6" data-event="whatsapp_formulario">
+            <WhatsAppIcon /> {L ? "WhatsApp" : "Abrir o WhatsApp"}
+          </a>
+        )}
       </div>
     );
   }
@@ -147,7 +182,7 @@ export function LeadForm({ defaultArea, labels: L }: { defaultArea?: string; lab
       </label>
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <button type="submit" disabled={isSubmitting} className="btn btn-primary disabled:opacity-60" data-magnetic>
-          {isSubmitting ? (L?.sending ?? "Enviando") : (L?.submit ?? "Enviar mensagem")} <Arrow />
+          {isSubmitting ? (L?.sending ?? "Enviando") : SEND_TO_WHATSAPP && !L ? "Enviar pelo WhatsApp" : (L?.submit ?? "Enviar mensagem")} <Arrow />
         </button>
         {status === "error" && (
           <p role="alert" className="text-sm text-[#f0a48f]">
