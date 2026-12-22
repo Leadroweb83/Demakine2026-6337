@@ -76,12 +76,12 @@ export const stats: { value: number; suffix?: string; label: string }[] = [
  * So Gisele Marchi tem OAB informada: ninguem mais e apresentado como advogado.
  */
 export const team: { name: string; role: string; oab: string; bio: string; photo: string; founder?: boolean; memoriam?: boolean }[] = [
-  { name: "João Jair Marchi", role: "Fundador · In memoriam", oab: "", bio: "", photo: "/img/joao-jair-marchi-retrato.webp", founder: true, memoriam: true },
-  { name: "Gisele Marchi", role: "Sócia fundadora", oab: "OAB/SP 519070", bio: "", photo: "", founder: true },
-  { name: "Gabriel Gomes", role: "Diretor Comercial", oab: "", bio: "", photo: "", founder: true },
-  { name: "Wagner Marchi", role: "CEO · Diretor Executivo", oab: "", bio: "", photo: "", founder: true },
-  { name: "José Vidotti", role: "Diretor · Economista", oab: "", bio: "", photo: "", founder: true },
-  { name: "Ronaldo Gomes", role: "CBO · Diretor de Negócios", oab: "", bio: "", photo: "", founder: true },
+  { name: "João Jair Marchi", role: "Sócio fundador · In memoriam", oab: "", bio: "", photo: "/img/joao-jair-marchi-retrato.webp", founder: true, memoriam: true },
+  { name: "Gisele Marchi", role: "Diretora Jurídica", oab: "OAB/SP 519070", bio: "", photo: "" },
+  { name: "Gabriel Gomes", role: "Diretor Comercial", oab: "", bio: "", photo: "" },
+  { name: "Wagner Marchi", role: "CEO · Diretor Executivo", oab: "", bio: "", photo: "" },
+  { name: "José Vidotti", role: "Diretor · Economista", oab: "", bio: "", photo: "" },
+  { name: "Ronaldo Gomes", role: "CBO · Diretor de Negócios", oab: "", bio: "", photo: "" },
 ];
 
 /** Coordenadas do endereco, conforme o Google Maps. Usadas so para calcular a distancia do visitante. */
@@ -307,10 +307,10 @@ export const approach = [
 export const history = {
   title: "Duas trajetórias, um legado de responsabilidade e uma visão compartilhada da advocacia.",
   paragraphs: [
-    "A Marchi Gomes Advogados nasce da união profissional entre Gisele Marchi e Gabriel Gomes. O escritório nasceu em 1996, em Limeira, como João Jair Marchi Advogados e, em 2026, ao assumir o legado, renasce como Marchi Gomes. Ele reúne experiências complementares com um propósito definido: oferecer orientação jurídica rigorosa, atendimento próximo e estratégia alinhada à realidade de cada cliente.",
+    "O escritório surgiu em 1996, em Limeira, pelas mãos do Dr. João Jair Marchi. Em 2026, ao assumir esse legado, renasce como Marchi Gomes Advogados, com a união profissional entre Gisele Marchi e Gabriel Gomes. O escritório reúne experiências complementares com um propósito definido: oferecer orientação jurídica rigorosa, atendimento próximo e estratégia alinhada à realidade de cada cliente.",
     "Antes da constituição da sociedade, Gisele Marchi e Gabriel Gomes desenvolveram percursos próprios, com atuação em Administração Pública e bancária. A convivência profissional revelou uma afinidade de princípios e uma oportunidade concreta: reunir competências para acompanhar pessoas, famílias e empresas em decisões que exigem análise cuidadosa, capacidade de negociação e responsabilidade.",
     "A Marchi Gomes foi criada para atuar tanto na solução de conflitos quanto na organização jurídica das escolhas que os antecedem. Questões familiares, proteção patrimonial, contratos e decisões empresariais demandam uma compreensão que vai além do processo. Exigem atenção às relações envolvidas, aos objetivos do cliente e aos efeitos de cada medida.",
-    "Os sobrenomes dos fundadores expressam essa responsabilidade pessoal. Cada orientação leva consigo o compromisso de compreender o que está em jogo, apresentar os caminhos disponíveis e conduzir o trabalho com clareza e franqueza.",
+    "Os sobrenomes que dão nome ao escritório expressam essa responsabilidade pessoal. Cada orientação leva consigo o compromisso de compreender o que está em jogo, apresentar os caminhos disponíveis e conduzir o trabalho com clareza e franqueza.",
     "É sobre essa base que o escritório constrói sua identidade: respeito ao legado, independência de julgamento e uma advocacia atenta às necessidades de quem lhe confia decisões relevantes.",
   ],
 };

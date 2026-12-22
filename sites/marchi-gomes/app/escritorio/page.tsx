@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
   title: "O escritório: história, sócios e legado",
-  description: "A história da Marchi Gomes Advogados, nascida em 1996 em Limeira como escritório João Jair Marchi e, desde 2026, Marchi Gomes, com Gisele Marchi e Gabriel Gomes.",
+  description: "A história da Marchi Gomes Advogados: o escritório fundado em 1996, em Limeira, pelo Dr. João Jair Marchi e que, desde 2026, segue como Marchi Gomes.",
   alternates: { canonical: "/escritorio" },
 };
 
